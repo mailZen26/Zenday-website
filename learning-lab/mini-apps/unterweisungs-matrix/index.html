@@ -18,12 +18,10 @@
     /* Seitenspezifisch: nur var(--zd-…) */
     .um-app { padding-block: var(--zd-s-7) var(--zd-s-8); }
 
-    /* Hero-Vorschau */
-    .um-vorschau { background: var(--zd-weiss); border: 1px solid var(--zd-linie); border-radius: var(--zd-radius-l); box-shadow: var(--zd-schatten-l); padding: var(--zd-s-5); max-width: 520px; width: 100%; margin-inline: auto; }
-    .um-vorschau table { width: 100%; border-collapse: collapse; font-size: var(--zd-fs-xs); }
-    .um-vorschau th, .um-vorschau td { padding: var(--zd-s-2); text-align: left; border-bottom: 1px solid var(--zd-linie); }
-    .um-vorschau th { color: var(--zd-text-leise); font-weight: 600; }
-    .um-vorschau td:first-child { font-weight: 600; color: var(--zd-anthrazit); }
+    /* Hero-Video */
+    .um-hero-video { max-width: 520px; width: 100%; margin-inline: auto; border-radius: var(--zd-radius); overflow: hidden; border: 1px solid var(--zd-linie); box-shadow: var(--zd-schatten-l); background: var(--zd-linie); aspect-ratio: 1 / 1; }
+    .um-hero-video video { display: block; width: 100%; height: 100%; object-fit: cover; }
+    @media (max-width: 959px) { .zd-hero .zd-split { gap: var(--zd-s-6); } }
 
     /* Status-Punkte */
     .um-punkt { display: inline-block; width: 10px; height: 10px; border-radius: 50%; flex: none; }
@@ -172,16 +170,12 @@
               <span>Kalender-Export und Nachweisbögen</span>
             </div>
           </div>
-          <div class="um-vorschau" aria-hidden="true">
-            <table>
-              <thead><tr><th>Team</th><th>Gefahrstoffe</th><th>Strahlenschutz</th><th>Datenschutz</th></tr></thead>
-              <tbody>
-                <tr><td>Anna (ZFA)</td><td><span class="um-punkt um-punkt--ueber"></span> 14.11.</td><td><span class="um-punkt um-punkt--ueber"></span> 14.11.</td><td><span class="um-punkt um-punkt--ueber"></span> 14.11.</td></tr>
-                <tr><td>Ben (Azubi)</td><td><span class="um-punkt um-punkt--bald"></span> 02.01.</td><td class="um-leer">–</td><td><span class="um-punkt um-punkt--bald"></span> 02.01.</td></tr>
-                <tr><td>Clara (Empfang)</td><td class="um-leer">–</td><td class="um-leer">–</td><td><span class="um-punkt um-punkt--ok"></span> 18.09.</td></tr>
-                <tr><td>Dr. Doris (ZÄ)</td><td><span class="um-punkt um-punkt--ok"></span> 18.09.</td><td><span class="um-punkt um-punkt--ok"></span> 18.09.</td><td><span class="um-punkt um-punkt--ok"></span> 18.09.</td></tr>
-              </tbody>
-            </table>
+          <div class="um-hero-video">
+            <video id="lp-erklaervideo" muted playsinline loop controls preload="metadata"
+                   poster="/learning-lab/mini-apps/unterweisungs-matrix/assets/video-poster.jpg" width="1080" height="1080"
+                   aria-label="Erklärvideo zur Unterweisungs-Matrix (40 Sekunden)">
+              <source src="/learning-lab/mini-apps/unterweisungs-matrix/assets/erklaervideo.mp4" type="video/mp4">
+            </video>
           </div>
         </div>
       </div>
@@ -561,6 +555,7 @@
 
     /* ---------- Ansichten ---------- */
     function zeige(id) {
+      var v = document.getElementById('lp-erklaervideo'); if (v && id !== 'start') v.pause();
       ['start', 'team', 'ergebnis'].forEach(function (s) { $('#' + s).hidden = s !== id; });
       var ziel = $('#' + id); if (ziel) ziel.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
@@ -665,6 +660,35 @@
     if (zdLeadGate.frei(SLUG)) document.documentElement.classList.add('zd-lead-frei');
     if (location.hash === '#beispiel') beispiel();
     else if (daten.personen.some(function (p) { return ROLLE[p.rolle]; }) && location.hash === '#matrix') ergebnisZeigen();
+  })();
+  </script>
+  <script>
+  // Erklärvideo: startet stumm, sobald es sichtbar ist; pausiert, sobald der Assistent startet; meldet Start, 50 % und 100 % an den Meta Pixel (falls geladen)
+  (function () {
+    var v = document.getElementById('lp-erklaervideo');
+    if (!v) return;
+    var ruhig = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var gemeldet = {};
+    var melden = function (schritt) {
+      if (gemeldet[schritt]) return;
+      gemeldet[schritt] = true;
+      if (typeof window.fbq === 'function') window.fbq('trackCustom', 'Video' + schritt, { content_name: 'unterweisungs-matrix' });
+    };
+    if ('IntersectionObserver' in window && !ruhig) {
+      new IntersectionObserver(function (eintraege) {
+        eintraege.forEach(function (e) {
+          if (e.isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+          else v.pause();
+        });
+      }, { threshold: 0.5 }).observe(v);
+    }
+    v.addEventListener('play', function () { melden('Start'); });
+    v.addEventListener('timeupdate', function () {
+      if (!v.duration) return;
+      var anteil = v.currentTime / v.duration;
+      if (anteil >= 0.5) melden('50');
+      if (anteil >= 0.97) melden('100');
+    });
   })();
   </script>
 </body>
