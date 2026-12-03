@@ -41,6 +41,7 @@
 
 - [Begehungs-Check](https://www.zen-day.ai/learning-lab/mini-apps/begehungs-check/): Vorbereitung auf die Praxisbegehung, Ampel für Hygiene, Medizinprodukte, Röntgen, Arbeitsschutz und Datenschutz
 - [Fristen-Generator](https://www.zen-day.ai/learning-lab/mini-apps/fristen-generator/): persönlicher Plan aller Prüf- und Schulungsfristen einer Zahnarztpraxis mit Rechtsgrundlage
+- [Unterweisungs-Matrix](https://www.zen-day.ai/learning-lab/mini-apps/unterweisungs-matrix/): welche Person im Praxisteam welche Pflichtunterweisung bis wann braucht, mit Nachweisbögen
 - [Gefährdungsbeurteilung](https://www.zen-day.ai/learning-lab/mini-apps/gefaehrdungsbeurteilung/): Entwurf einer Gefährdungsbeurteilung für die Zahnarztpraxis
 - [Übernahme-Check](https://www.zen-day.ai/learning-lab/mini-apps/uebernahme-check/): Prüfpunkte bei der Praxisübernahme
 - [Ausfall-Risiko-Check](https://www.zen-day.ai/learning-lab/mini-apps/ausfall-risiko-check/): welche Abläufe an einer Person hängen
