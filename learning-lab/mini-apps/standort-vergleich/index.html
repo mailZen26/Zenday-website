@@ -977,7 +977,7 @@
   function reportHtml(k, e) {
     var h = '<div style="font-family:Arial,Helvetica,sans-serif;color:#2B2F38;max-width:640px;margin:0 auto;font-size:15px;line-height:1.55">';
     h += '<p>Guten Tag ' + esc(k.vorname) + ' ' + esc(k.nachname) + ',</p>';
-    h += '<p>hier ist Ihr Report aus dem zenday Standort-Vergleich. ' + e.einheitlich + ' von 10 Standards sind an allen ' + zustand.orte.length + ' Standorten gleich umgesetzt, ' + e.quote + ' % aller Felder stehen auf Standard.</p>';
+    h += '<p>hier ist Ihr Report aus dem zenday Standort-Vergleich. ' + e.einheitlich + ' von 10 Standards ' + (e.einheitlich === 1 ? 'ist' : 'sind') + ' an allen ' + zustand.orte.length + ' Standorten gleich umgesetzt, ' + e.quote + ' % aller Felder stehen auf Standard.</p>';
     h += '<h3 style="font-size:17px;margin:24px 0 8px">Ampel je Standort</h3><table role="presentation" cellpadding="0" cellspacing="0" style="width:100%;border-collapse:collapse;margin:0 0 16px">';
     e.orte.forEach(function (o) {
       h += '<tr><td style="padding:8px 0;border-bottom:1px solid #E6E8EE;width:20px"><span style="display:inline-block;width:12px;height:12px;border-radius:6px;background:' + FARBE[o.status] + '"></span></td>' +
