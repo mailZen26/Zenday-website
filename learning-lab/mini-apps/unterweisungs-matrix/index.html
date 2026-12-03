@@ -1,0 +1,695 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Unterweisungsmatrix Zahnarztpraxis: wer braucht welche Pflichtunterweisung bis wann | zenday</title>
+  <meta name="description" content="Kostenlose Unterweisungs-Matrix für Zahnarztpraxen: Team und Rollen eingeben und sofort sehen, wer welche Pflichtunterweisung bis wann braucht. Mit Rechtsgrundlage, Kalender-Export und Nachweisbögen.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://www.zen-day.ai/learning-lab/mini-apps/unterweisungs-matrix/">
+  <meta property="og:title" content="Unterweisungs-Matrix für Zahnarztpraxen">
+  <meta property="og:description" content="Team eingeben, Rollen wählen: Sie sehen sofort, wer welche Pflichtunterweisung bis wann braucht.">
+  <meta property="og:image" content="https://www.zen-day.ai/learning-lab/mini-apps/unterweisungs-matrix/assets/kachel.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/zenday.css?v=0.5.1">
+  <style>
+    /* Seitenspezifisch: nur var(--zd-…) */
+    .um-app { padding-block: var(--zd-s-7) var(--zd-s-8); }
+
+    /* Hero-Video */
+    .um-hero-video { max-width: 520px; width: 100%; margin-inline: auto; border-radius: var(--zd-radius); overflow: hidden; border: 1px solid var(--zd-linie); box-shadow: var(--zd-schatten-l); background: var(--zd-linie); aspect-ratio: 1 / 1; }
+    .um-hero-video video { display: block; width: 100%; height: 100%; object-fit: cover; }
+    @media (max-width: 959px) { .zd-hero .zd-split { gap: var(--zd-s-6); } }
+
+    /* Status-Punkte */
+    .um-punkt { display: inline-block; width: 10px; height: 10px; border-radius: 50%; flex: none; }
+    .um-punkt--ok { background: var(--zd-tuerkis); }
+    .um-punkt--bald { background: var(--zd-gelb); }
+    .um-punkt--ueber, .um-punkt--offen { background: var(--zd-koralle); }
+
+    /* Team-Editor */
+    .um-steuer { display: grid; gap: var(--zd-s-4); }
+    @media (min-width: 720px) { .um-steuer { grid-template-columns: 1fr 1fr; align-items: end; } }
+    .um-person { background: var(--zd-weiss); border: 1px solid var(--zd-linie); border-radius: var(--zd-radius); padding: var(--zd-s-5); box-shadow: var(--zd-schatten-s); display: grid; gap: var(--zd-s-4); }
+    .um-person + .um-person { margin-top: var(--zd-s-4); }
+    .um-person__kopf { display: flex; justify-content: space-between; align-items: center; gap: var(--zd-s-3); }
+    .um-person__kopf h3 { font-size: var(--zd-fs-m); }
+    .um-person__felder { display: grid; gap: var(--zd-s-4); grid-template-columns: 1fr; }
+    @media (min-width: 640px) { .um-person__felder { grid-template-columns: 1fr 1fr; } }
+    .um-person .zd-feld label { font-size: var(--zd-fs-xs); }
+    .um-flags { display: flex; flex-wrap: wrap; gap: var(--zd-s-3) var(--zd-s-5); }
+    .um-entfernen { background: none; border: 0; color: var(--zd-text-leise); font-size: var(--zd-fs-s); min-height: 44px; padding: 0 var(--zd-s-2); }
+    .um-entfernen:hover { color: var(--zd-anthrazit); text-decoration: underline; }
+    .um-fuss { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--zd-s-3); margin-top: var(--zd-s-6); }
+
+    /* Ergebnis: Matrix */
+    .um-legende { display: flex; flex-wrap: wrap; gap: var(--zd-s-2) var(--zd-s-5); font-size: var(--zd-fs-s); color: var(--zd-text-leise); }
+    .um-legende span { display: inline-flex; align-items: center; gap: var(--zd-s-2); }
+    .um-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; background: var(--zd-weiss); border: 1px solid var(--zd-linie); border-radius: var(--zd-radius); box-shadow: var(--zd-schatten-s); }
+    .um-matrix { border-collapse: separate; border-spacing: 0; width: 100%; min-width: 720px; font-size: var(--zd-fs-s); }
+    .um-matrix th, .um-matrix td { padding: var(--zd-s-3); border-bottom: 1px solid var(--zd-linie); text-align: left; vertical-align: top; }
+    .um-matrix thead th { font-size: var(--zd-fs-xs); font-weight: 600; color: var(--zd-anthrazit); background: var(--zd-grund); position: sticky; top: 0; }
+    .um-matrix thead th small { display: block; font-weight: 400; color: var(--zd-text-leise); }
+    .um-matrix tbody th { position: sticky; left: 0; background: var(--zd-weiss); font-weight: 600; color: var(--zd-anthrazit); min-width: 150px; border-right: 1px solid var(--zd-linie); }
+    .um-matrix thead th:first-child { left: 0; z-index: 2; border-right: 1px solid var(--zd-linie); }
+    .um-matrix tbody th small { display: block; font-weight: 400; font-size: var(--zd-fs-xs); color: var(--zd-text-leise); }
+    .um-matrix tbody tr:last-child > * { border-bottom: 0; }
+    .um-zelle { display: flex; align-items: center; gap: var(--zd-s-2); white-space: nowrap; color: var(--zd-anthrazit); }
+    .um-zelle small { display: block; font-size: var(--zd-fs-xs); color: var(--zd-text-leise); white-space: normal; }
+    .um-leer { color: var(--zd-linie-stark); }
+
+    /* Ergebnis: Termine */
+    .um-termine { display: grid; gap: var(--zd-s-3); list-style: none; padding: 0; }
+    .um-termin { margin: 0; background: var(--zd-weiss); border: 1px solid var(--zd-linie); border-radius: var(--zd-radius); padding: var(--zd-s-5); box-shadow: var(--zd-schatten-s); display: grid; gap: var(--zd-s-3); }
+    .um-termin + .um-termin { margin-top: 0; }
+    .um-termin__kopf { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--zd-s-2); }
+    .um-termin__kopf strong { font-size: var(--zd-fs-l); }
+    .um-termin ul { list-style: none; padding: 0; display: grid; gap: var(--zd-s-2); font-size: var(--zd-fs-s); }
+    .um-termin li + li { margin-top: 0; }
+    .um-termin li b { color: var(--zd-anthrazit); }
+
+    .um-themen { display: grid; gap: var(--zd-s-4); }
+    .um-themen .zd-karte h3 { font-size: var(--zd-fs-m); }
+    .um-zenday { background: var(--zd-verlauf-zart); border-radius: var(--zd-radius-l); padding: clamp(1.5rem, 1rem + 2vw, 2.5rem); margin-top: var(--zd-s-8); }
+
+    /* Nachweisbögen: nur im Druck */
+    .um-nachweise { display: none; }
+
+    @media print {
+      @page { size: A4 landscape; margin: 12mm; }
+      .um-noprint, .zd-header, .zd-footer, .zd-cookie, .um-zenday, #start, #team { display: none !important; }
+      .um-punkt, .zd-badge { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      #um-kennzahlen .zd-karte { padding: 8px 12px; box-shadow: none; }
+      #um-kennzahlen .zd-kennzahl__wert { font-size: 18pt; }
+      .zd-mt-8 { margin-top: 16px !important; }
+      h2 { font-size: 18pt; }
+      .zd-lead { font-size: 11pt; }
+      .um-termin { padding: 8px 12px; }
+      .um-termin__kopf strong { font-size: 11pt; }
+      .zd-sektion, .um-app { padding: 0 !important; }
+      .um-scroll { overflow: visible; box-shadow: none; }
+      .um-matrix { min-width: 0; font-size: 9pt; }
+      .um-matrix th, .um-matrix td { padding: 4px 6px; }
+      .um-matrix thead th, .um-matrix tbody th { position: static; }
+      .um-termin, .zd-karte { break-inside: avoid; box-shadow: none; }
+      .um-nachweise { display: block; }
+      .um-bogen { break-before: page; }
+      .um-bogen table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 10pt; }
+      .um-bogen th, .um-bogen td { border: 1px solid var(--zd-linie-stark); padding: 8px; text-align: left; }
+      .um-bogen td { height: 28px; }
+      .um-bogen p { max-width: none; font-size: 10pt; }
+      html:not(.zd-lead-frei) #ergebnis { display: none !important; }
+      html:not(.zd-lead-frei) body::before { content: "Ihre Unterweisungs-Matrix können Sie kostenlos auf zen-day.ai über „Drucken oder als PDF speichern“ freischalten."; display: block; padding: 2rem; font-size: 14pt; }
+    }
+  </style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://www.zen-day.ai/#organisation",
+   "name": "Ventria GmbH",
+   "url": "https://www.zen-day.ai/"
+  },
+  {
+   "@type": "WebApplication",
+   "@id": "https://www.zen-day.ai/learning-lab/mini-apps/unterweisungs-matrix/#app",
+   "name": "Unterweisungs-Matrix für Zahnarztpraxen",
+   "description": "Team und Rollen eingeben und sofort sehen, wer welche Pflichtunterweisung bis wann braucht. Mit Rechtsgrundlage, Kalender-Export und Nachweisbögen.",
+   "url": "https://www.zen-day.ai/learning-lab/mini-apps/unterweisungs-matrix/",
+   "applicationCategory": "BusinessApplication",
+   "operatingSystem": "Web",
+   "inLanguage": "de-DE",
+   "isAccessibleForFree": true,
+   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+   "publisher": { "@id": "https://www.zen-day.ai/#organisation" },
+   "audience": { "@type": "Audience", "audienceType": "Zahnarztpraxen: Praxisinhaber:innen, Praxismanager:innen, QM-Beauftragte" }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Startseite", "item": "https://www.zen-day.ai/" },
+    { "@type": "ListItem", "position": 2, "name": "Learning Lab", "item": "https://www.zen-day.ai/learning-lab/" },
+    { "@type": "ListItem", "position": 3, "name": "Unterweisungs-Matrix für Zahnarztpraxen", "item": "https://www.zen-day.ai/learning-lab/mini-apps/unterweisungs-matrix/" }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+  <a class="zd-skip-link" href="#inhalt">Zum Inhalt springen</a>
+  <header class="zd-header">
+    <div class="zd-container zd-header__innen">
+      <a class="zd-wortmarke" href="/learning-lab/"><b>zen</b><span>day</span></a>
+      <div class="zd-header__aktionen">
+        <a class="zd-btn zd-btn--sekundaer zd-btn--klein" href="/learning-lab/">Learning Lab</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="inhalt">
+    <!-- START -->
+    <section class="zd-hero zd-hero--ellipse" id="start">
+      <div class="zd-container">
+        <div class="zd-split zd-split--text-breit">
+          <div class="zd-stack">
+            <span class="zd-eyebrow">Kostenloses Werkzeug für Zahnarztpraxen</span>
+            <h1>Wer braucht welche Unterweisung? <span class="zd-text-verlauf">Und bis wann?</span></h1>
+            <p class="zd-lead">Tragen Sie Ihr Team mit Rollen ein. Die Unterweisungs-Matrix zeigt Ihnen für jede Person, welche Pflichtunterweisungen anstehen und wann sie fällig sind, mit Rechtsgrundlage.</p>
+            <div class="zd-reihe zd-reihe--stapeln">
+              <button class="zd-btn zd-btn--primaer zd-btn--gross" type="button" data-aktion="starten">Matrix erstellen</button>
+              <button class="zd-btn zd-btn--link" type="button" data-aktion="beispiel">Mit Beispielteam ausprobieren</button>
+            </div>
+            <div class="zd-vertrauen">
+              <span>9 Unterweisungen, 9 Rollen</span>
+              <span>Namen bleiben in Ihrem Browser</span>
+              <span>Kalender-Export und Nachweisbögen</span>
+            </div>
+          </div>
+          <div class="um-hero-video">
+            <video id="lp-erklaervideo" muted playsinline loop controls preload="metadata"
+                   poster="/learning-lab/mini-apps/unterweisungs-matrix/assets/video-poster.jpg" width="1080" height="1080"
+                   aria-label="Erklärvideo zur Unterweisungs-Matrix (40 Sekunden)">
+              <source src="/learning-lab/mini-apps/unterweisungs-matrix/assets/erklaervideo.mp4" type="video/mp4">
+            </video>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TEAM-EINGABE -->
+    <section class="um-app" id="team" hidden>
+      <div class="zd-container zd-container--schmal">
+        <div class="zd-stack">
+          <span class="zd-eyebrow">Schritt 1 von 2</span>
+          <h2 class="zd-h3">Wann war die letzte gemeinsame Unterweisung?</h2>
+          <p class="zd-leise">Viele Praxen unterweisen das ganze Team in einem Termin. Das Datum gilt für alle, außer Sie tragen bei einer Person etwas anderes ein.</p>
+        </div>
+        <div class="um-steuer zd-mt-6">
+          <div class="zd-feld">
+            <label for="um-teamdatum">Letzte Team-Unterweisung</label>
+            <input class="zd-input" type="date" id="um-teamdatum">
+          </div>
+          <label class="zd-check"><input type="checkbox" id="um-nie"><span>Weiß ich nicht oder hat noch nicht stattgefunden</span></label>
+        </div>
+
+        <div class="zd-stack zd-mt-8">
+          <span class="zd-eyebrow">Schritt 2 von 2</span>
+          <h2 class="zd-h3">Ihr Team</h2>
+          <p class="zd-leise">Die Rolle bestimmt, welche Unterweisungen nötig sind. Statt Namen genügen Kürzel. Die Angaben bleiben in Ihrem Browser und werden nicht übertragen.</p>
+        </div>
+
+        <form id="um-form" class="zd-mt-6" novalidate>
+          <div id="um-personen"></div>
+          <div class="um-fuss">
+            <button class="zd-btn zd-btn--sekundaer" type="button" data-aktion="hinzu">+ Person hinzufügen</button>
+            <button class="zd-btn zd-btn--primaer" type="submit">Matrix anzeigen</button>
+          </div>
+          <p class="zd-feld__fehler zd-mt-4" id="um-fehler" role="alert" hidden>Bitte legen Sie mindestens eine Person mit Rolle an.</p>
+        </form>
+      </div>
+    </section>
+
+    <!-- ERGEBNIS -->
+    <section class="um-app" id="ergebnis" hidden>
+      <div class="zd-container">
+        <div class="zd-stack">
+          <span class="zd-eyebrow">Ihre Unterweisungs-Matrix</span>
+          <h2 id="um-titel">Wer braucht welche Unterweisung bis wann</h2>
+          <p class="zd-lead" id="um-zusammenfassung"></p>
+        </div>
+
+        <div class="zd-grid zd-grid--4 zd-grid--kompakt zd-mt-6" id="um-kennzahlen"></div>
+
+        <div class="zd-reihe zd-mt-6 um-noprint">
+          <button class="zd-btn zd-btn--sekundaer zd-btn--klein" type="button" data-aktion="drucken">Drucken oder als PDF (mit Nachweisbögen)</button>
+          <button class="zd-btn zd-btn--sekundaer zd-btn--klein" type="button" data-aktion="ics">Termine in den Kalender (.ics)</button>
+          <button class="zd-btn zd-btn--sekundaer zd-btn--klein" type="button" data-aktion="csv">Als Tabelle herunterladen (.csv)</button>
+          <button class="zd-btn zd-btn--link" type="button" data-aktion="bearbeiten">Team bearbeiten</button>
+        </div>
+
+        <div class="zd-stack zd-mt-8">
+          <h3>Matrix</h3>
+          <div class="um-legende">
+            <span><i class="um-punkt um-punkt--ueber"></i>überfällig oder kein Nachweis</span>
+            <span><i class="um-punkt um-punkt--bald"></i>fällig in den nächsten 60 Tagen</span>
+            <span><i class="um-punkt um-punkt--ok"></i>aktuell</span>
+            <span><b class="um-leer">–</b>&nbsp;nicht nötig für diese Rolle</span>
+          </div>
+          <div class="um-scroll" tabindex="0" role="region" aria-label="Unterweisungs-Matrix, seitlich scrollbar">
+            <table class="um-matrix" id="um-matrix"></table>
+          </div>
+        </div>
+
+        <div class="zd-stack zd-mt-8">
+          <h3>Nächste Termine</h3>
+          <p class="zd-leise zd-klein">Sortiert nach Fälligkeit. Tipp: Legen Sie alles, was in den nächsten Wochen fällig wird, in einen gemeinsamen Teamtermin. Rechnen Sie mit 60 bis 90 Minuten.</p>
+          <ol class="um-termine" id="um-termine"></ol>
+        </div>
+
+        <div class="zd-stack zd-mt-8 um-noprint">
+          <h3>Die Unterweisungen und ihre Grundlage</h3>
+          <div class="zd-grid zd-grid--2 um-themen" id="um-themen"></div>
+        </div>
+
+        <div class="zd-hinweis zd-hinweis--info zd-mt-8">
+          <span>Hinweis: Die Matrix fasst bundesweite Vorgaben zusammen (Stand Dezember 2026) und ersetzt keine Rechtsberatung. Ihre Gefährdungsbeurteilung kann weitere oder häufigere Unterweisungen vorsehen. Zusätzlich gilt immer: Unterweisung vor Aufnahme der Tätigkeit und bei wesentlichen Änderungen, etwa einem neuen Gerät oder Gefahrstoff.</span>
+        </div>
+
+        <div class="um-nachweise" id="um-nachweise"></div>
+
+        <aside class="um-zenday">
+          <div class="zd-split zd-split--text-breit">
+            <div class="zd-stack">
+              <span class="zd-badge zd-badge--violett zd-badge--punkt">So läuft es mit zenday</span>
+              <h2 class="zd-h3">Diese Matrix führt zenday für Sie. Ohne Listen.</h2>
+              <ul class="zd-checkliste">
+                <li>Jede Pflichtunterweisung liegt fertig im System, Sie tragen sie vor oder das Team liest sie digital.</li>
+                <li>zenday erinnert rechtzeitig und fasst nach, auch bei neuen Mitarbeitenden vor dem ersten Arbeitstag.</li>
+                <li>Bestätigungen werden automatisch dokumentiert. In der Begehung zeigen Sie den Stand mit einem Klick.</li>
+              </ul>
+            </div>
+            <div class="zd-stack zd-mitte">
+              <p>Sehen Sie in 15 Minuten, wie zenday Ihre Unterweisungen übernimmt.</p>
+              <a class="zd-btn zd-btn--primaer zd-btn--gross" href="https://calendly.com/digitalesqm/demo-praesentation" target="_blank" rel="noopener">Demo buchen</a>
+              <a class="zd-btn zd-btn--link" href="/ebooks/pflichtunterweisungen/">Leitfaden mit Inhalten zum Vortragen</a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="zd-footer">
+    <div class="zd-container">
+      <a class="zd-wortmarke" href="/"><b>zen</b><span>day</span></a>
+      <p class="zd-mt-4">Qualitätsmanagement für Zahnarztpraxen. Ruhe im Kopf.</p>
+      <div class="zd-footer__unten">
+        <span>© 2026 Ventria GmbH</span>
+        <ul class="zd-footer__links">
+          <li><a href="/impressum">Impressum</a></li>
+          <li><a href="/datenschutz">Datenschutz</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/zenday.js?v=0.5.1" defer></script>
+  <script src="/learning-lab/mini-apps/lead-gate.js?v=1"></script>
+  <script>
+  (function () {
+    'use strict';
+    var SLUG = 'unterweisungs-matrix';
+    var SPEICHER = 'zd-um-daten';
+    var BALD_TAGE = 60;
+    var $ = function (s) { return document.querySelector(s); };
+    var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+
+    /* ---------- Fachliche Grundlage ---------- */
+    // art: 'pflicht' = Turnus gesetzlich festgelegt · 'empfehlung' = Unterweisung Pflicht, Turnus nicht festgelegt, jährlich empfohlen
+    var THEMEN = [
+      { id: 'as', kurz: 'Arbeitsschutz', titel: 'Allgemeiner Arbeitsschutz und Notfall', art: 'pflicht',
+        basis: '§ 12 ArbSchG, § 4 DGUV Vorschrift 1: vor Aufnahme der Tätigkeit, danach mindestens einmal jährlich.',
+        inhalt: 'Gefährdungen am Arbeitsplatz, Erste Hilfe und Notfallablauf, Ergebnisse der Gefährdungsbeurteilung einschließlich Mutterschutz (§ 14 MuSchG).' },
+      { id: 'bs', kurz: 'Brandschutz', titel: 'Brandschutz, Flucht- und Rettungswege', art: 'pflicht',
+        basis: 'ASR A2.2, § 10 ArbSchG: vor Aufnahme der Tätigkeit, danach mindestens einmal jährlich.',
+        inhalt: 'Brände verhüten, Verhalten im Brandfall, Feuerlöscher einsetzen, Sammelplatz.' },
+      { id: 'gs', kurz: 'Gefahrstoffe', titel: 'Umgang mit Gefahrstoffen', art: 'pflicht',
+        basis: '§ 14 GefStoffV: mündlich und arbeitsplatzbezogen anhand der Betriebsanweisungen, vor Aufnahme der Tätigkeit, danach mindestens jährlich.',
+        inhalt: 'Kennzeichnung, Sicherheitsdatenblatt, Betriebsanweisungen, Hautschutz, Erste Hilfe.' },
+      { id: 'bio', kurz: 'Biostoffe', titel: 'Biostoffe und Infektionsschutz', art: 'pflicht',
+        basis: '§ 14 BioStoffV, TRBA 250: vor Aufnahme der Tätigkeit, danach mindestens jährlich, mit allgemeiner arbeitsmedizinischer Beratung.',
+        inhalt: 'Hygieneplan, persönliche Schutzausrüstung, Verhalten nach Stich- und Schnittverletzung, Impfangebot und Pflichtvorsorge.' },
+      { id: 'rx', kurz: 'Strahlenschutz', titel: 'Strahlenschutz (Röntgen)', art: 'pflicht',
+        basis: '§ 63 StrlSchV: vor der ersten Tätigkeit, danach mindestens einmal im Jahr. Aufzeichnungen 5 Jahre aufbewahren.',
+        inhalt: 'Schutzmaßnahmen bei der Aufnahme, rechtfertigende Indikation, Verhalten bei Störungen, Aufzeichnungspflichten.' },
+      { id: 'las', kurz: 'Laser', titel: 'Laserschutz', art: 'pflicht',
+        basis: '§ 8 OStrV: vor Aufnahme der Tätigkeit, danach mindestens jährlich.',
+        inhalt: 'Laserbereich, Schutzbrillen, Zugangsregelung, Verhalten bei Zwischenfällen.' },
+      { id: 'dg', kurz: 'Druckgeräte', titel: 'Druckgeräte und Gasflaschen', art: 'empfehlung',
+        basis: '§ 12 BetrSichV: vor der ersten Verwendung, danach in regelmäßigen Abständen. Üblich ist jährlich.',
+        inhalt: 'Kompressor, Sterilisator, Sauerstoffflasche: sicher bedienen, lagern und transportieren.' },
+      { id: 'mp', kurz: 'Medizinprodukte', titel: 'Medizinprodukte und Aufbereitung', art: 'empfehlung',
+        basis: 'MPBetreibV: Einweisung vor der ersten Anwendung (Geräte nach Anlage 1 mit Nachweis). Jährliche Auffrischung empfohlen.',
+        inhalt: 'Einweisung in Geräte, Funktionsprüfung vor Anwendung, Aufbereitung nach Ihren Arbeitsanweisungen, Meldung von Vorkommnissen.' },
+      { id: 'ds', kurz: 'Datenschutz', titel: 'Datenschutz und Schweigepflicht', art: 'empfehlung',
+        basis: 'Art. 29, Art. 32 Abs. 4 DSGVO, § 203 StGB: Verpflichtung bei Einstellung, regelmäßige Sensibilisierung. Üblich ist jährlich.',
+        inhalt: 'Umgang mit Patientendaten am Empfang, am Telefon und in der Software, Passwörter, Meldung von Datenpannen.' }
+    ];
+    var THEMA = {}; THEMEN.forEach(function (t) { THEMA[t.id] = t; });
+    // Bei Jugendlichen gilt für Unfall- und Gesundheitsgefahren mindestens halbjährlich (§ 29 JArbSchG)
+    var JUGEND_HALBJAHR = ['as', 'bs', 'gs', 'bio', 'rx', 'las', 'dg'];
+
+    var KLINIK = ['as', 'bs', 'gs', 'bio', 'dg', 'mp', 'ds'];
+    var ROLLEN = [
+      { id: 'za', titel: 'Zahnärzt:in (angestellt)', kurz: 'ZA', themen: KLINIK, roe: true, laser: true },
+      { id: 'zfa', titel: 'ZFA / Stuhlassistenz', kurz: 'ZFA', themen: KLINIK, roe: true, laser: true },
+      { id: 'prophy', titel: 'Prophylaxe (ZMP, DH)', kurz: 'Prophylaxe', themen: KLINIK, roe: true, laser: true },
+      { id: 'azubi', titel: 'Auszubildende:r ZFA', kurz: 'Azubi', themen: KLINIK, roe: false, laser: false, jugend: true },
+      { id: 'steri', titel: 'Aufbereitung / Steri', kurz: 'Steri', themen: KLINIK },
+      { id: 'empfang', titel: 'Empfang / Verwaltung', kurz: 'Empfang', themen: ['as', 'bs', 'ds'] },
+      { id: 'pm', titel: 'Praxismanagement', kurz: 'PM', themen: ['as', 'bs', 'ds'] },
+      { id: 'reinigung', titel: 'Reinigungskraft (angestellt)', kurz: 'Reinigung', themen: ['as', 'bs', 'gs', 'bio', 'ds'] },
+      { id: 'labor', titel: 'Zahntechnik / Praxislabor', kurz: 'Labor', themen: ['as', 'bs', 'gs', 'bio', 'dg', 'ds'] }
+    ];
+    var ROLLE = {}; ROLLEN.forEach(function (r) { ROLLE[r.id] = r; });
+
+    /* ---------- Zustand ---------- */
+    var daten = { teamdatum: '', nie: false, personen: [] };
+    var naechsteId = 1;
+
+    function neuePerson(rolle) {
+      var r = ROLLE[rolle] || null;
+      return { id: naechsteId++, name: '', rolle: rolle || '', eintritt: '', zuletzt: '', roe: r ? !!r.roe : false, laser: false, jugend: false };
+    }
+    function speichern() { try { localStorage.setItem(SPEICHER, JSON.stringify(daten)); } catch (e) {} }
+    function laden() {
+      try {
+        var d = JSON.parse(localStorage.getItem(SPEICHER) || 'null');
+        if (d && Array.isArray(d.personen)) {
+          daten = d;
+          daten.personen.forEach(function (p) { p.id = naechsteId++; });
+        }
+      } catch (e) {}
+    }
+
+    /* ---------- Datum ---------- */
+    function heute() { var d = new Date(); d.setHours(0, 0, 0, 0); return d; }
+    function parse(iso) { if (!iso) return null; var p = iso.split('-'); var d = new Date(+p[0], +p[1] - 1, +p[2]); return isNaN(d) ? null : d; }
+    function plusMonate(d, m) { var n = new Date(d.getFullYear(), d.getMonth() + m, d.getDate()); if (n.getDate() !== d.getDate()) n.setDate(0); return n; }
+    function txt(d) { return ('0' + d.getDate()).slice(-2) + '.' + ('0' + (d.getMonth() + 1)).slice(-2) + '.' + d.getFullYear(); }
+    function iso(d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+    function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+
+    /* ---------- Berechnung ---------- */
+    function anzeigeName(p, i) {
+      if (p.name.trim()) return p.name.trim();
+      var r = ROLLE[p.rolle]; return (r ? r.kurz : 'Person') + ' ' + (i + 1);
+    }
+    function themenFuer(p) {
+      var r = ROLLE[p.rolle]; if (!r) return [];
+      var t = r.themen.slice();
+      if (p.roe && r.roe !== undefined) t.push('rx');
+      if (p.laser && r.laser !== undefined) t.push('las');
+      return THEMEN.map(function (x) { return x.id; }).filter(function (id) { return t.indexOf(id) > -1; });
+    }
+    function intervall(p, themaId) { return p.jugend && JUGEND_HALBJAHR.indexOf(themaId) > -1 ? 6 : 12; }
+
+    // Liefert { faellig: Date|null, status, grund }
+    function zelle(p, themaId) {
+      var h = heute();
+      var m = intervall(p, themaId);
+      var zuletzt = parse(p.zuletzt) || (daten.nie ? null : parse(daten.teamdatum));
+      var eintritt = parse(p.eintritt);
+      var faellig = null, grund = '';
+      if (eintritt && (!zuletzt || eintritt > zuletzt)) { faellig = eintritt; grund = eintritt > h ? 'Erstunterweisung vor Arbeitsbeginn' : 'Erstunterweisung fehlt'; }
+      else if (zuletzt) { faellig = plusMonate(zuletzt, m); grund = m === 6 ? 'Wiederholung halbjährlich (§ 29 JArbSchG)' : 'Wiederholung jährlich'; }
+      else { grund = 'Kein Datum der letzten Unterweisung'; }
+      var status = !faellig ? 'offen' : faellig < h ? 'ueber' : (faellig - h) / 864e5 <= BALD_TAGE ? 'bald' : 'ok';
+      if (eintritt && faellig === eintritt && eintritt <= h) status = 'ueber';
+      return { faellig: faellig, status: status, grund: grund, monate: m };
+    }
+
+    function auswerten() {
+      var zeilen = [], k = { personen: 0, gesamt: 0, ueber: 0, bald: 0 };
+      daten.personen.forEach(function (p, i) {
+        if (!ROLLE[p.rolle]) return;
+        k.personen++;
+        var z = { p: p, name: anzeigeName(p, i), zellen: {} };
+        themenFuer(p).forEach(function (t) {
+          var c = zelle(p, t); z.zellen[t] = c; k.gesamt++;
+          if (c.status === 'ueber' || c.status === 'offen') k.ueber++;
+          else if (c.status === 'bald') k.bald++;
+        });
+        zeilen.push(z);
+      });
+      return { zeilen: zeilen, k: k };
+    }
+
+    /* ---------- Team-Editor ---------- */
+    function rolleOptionen(sel) {
+      return '<option value="">Bitte wählen</option>' + ROLLEN.map(function (r) { return '<option value="' + r.id + '"' + (r.id === sel ? ' selected' : '') + '>' + r.titel + '</option>'; }).join('');
+    }
+    function personHtml(p, i) {
+      var r = ROLLE[p.rolle] || {};
+      var flags = '';
+      if (r.roe !== undefined) flags += '<label class="zd-check"><input type="checkbox" data-feld="roe"' + (p.roe ? ' checked' : '') + '><span>Röntgt oder arbeitet im Kontrollbereich</span></label>';
+      if (r.laser !== undefined) flags += '<label class="zd-check"><input type="checkbox" data-feld="laser"' + (p.laser ? ' checked' : '') + '><span>Arbeitet mit Laser</span></label>';
+      if (p.rolle) flags += '<label class="zd-check"><input type="checkbox" data-feld="jugend"' + (p.jugend ? ' checked' : '') + '><span>Unter 18 Jahre</span></label>';
+      var pid = 'p' + p.id;
+      return '<div class="um-person" data-id="' + p.id + '">' +
+        '<div class="um-person__kopf"><h3>Person ' + (i + 1) + '</h3>' +
+        (daten.personen.length > 1 ? '<button type="button" class="um-entfernen" data-aktion="entfernen">Entfernen</button>' : '') + '</div>' +
+        '<div class="um-person__felder">' +
+          '<div class="zd-feld"><label for="' + pid + '-name">Name oder Kürzel <span class="zd-leise">(optional)</span></label><input class="zd-input" id="' + pid + '-name" data-feld="name" value="' + esc(p.name) + '" autocomplete="off" placeholder="z. B. Anna M."></div>' +
+          '<div class="zd-feld"><label for="' + pid + '-rolle">Rolle<span class="zd-pflicht">*</span></label><select class="zd-select" id="' + pid + '-rolle" data-feld="rolle">' + rolleOptionen(p.rolle) + '</select></div>' +
+          '<div class="zd-feld"><label for="' + pid + '-eintritt">Eintritt <span class="zd-leise">(nur wenn neu oder geplant)</span></label><input class="zd-input" type="date" id="' + pid + '-eintritt" data-feld="eintritt" value="' + esc(p.eintritt) + '"></div>' +
+          '<div class="zd-feld"><label for="' + pid + '-zuletzt">Zuletzt unterwiesen <span class="zd-leise">(falls abweichend)</span></label><input class="zd-input" type="date" id="' + pid + '-zuletzt" data-feld="zuletzt" value="' + esc(p.zuletzt) + '" max="' + iso(heute()) + '"></div>' +
+        '</div>' +
+        (flags ? '<div class="um-flags">' + flags + '</div>' : '') +
+      '</div>';
+    }
+    function editorZeichnen() {
+      $('#um-personen').innerHTML = daten.personen.map(personHtml).join('');
+      $('#um-teamdatum').value = daten.teamdatum || '';
+      $('#um-teamdatum').max = iso(heute());
+      $('#um-teamdatum').disabled = !!daten.nie;
+      $('#um-nie').checked = !!daten.nie;
+    }
+    function personVon(el) { var box = el.closest('.um-person'); if (!box) return null; var id = +box.getAttribute('data-id'); return daten.personen.filter(function (p) { return p.id === id; })[0]; }
+
+    $('#um-personen').addEventListener('input', function (e) {
+      var p = personVon(e.target), f = e.target.getAttribute('data-feld'); if (!p || !f) return;
+      if (e.target.type === 'checkbox') p[f] = e.target.checked; else p[f] = e.target.value;
+      if (f !== 'rolle') speichern();
+    });
+    $('#um-personen').addEventListener('change', function (e) {
+      var p = personVon(e.target); if (!p || e.target.getAttribute('data-feld') !== 'rolle') return;
+      var r = ROLLE[p.rolle] || {};
+      p.roe = !!r.roe; p.laser = false;
+      speichern(); editorZeichnen();
+      var sel = document.getElementById('p' + p.id + '-rolle'); if (sel) sel.focus();
+    });
+    $('#um-teamdatum').addEventListener('input', function (e) { daten.teamdatum = e.target.value; speichern(); });
+    $('#um-nie').addEventListener('change', function (e) { daten.nie = e.target.checked; $('#um-teamdatum').disabled = daten.nie; speichern(); });
+
+    $('#um-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var ok = daten.personen.some(function (p) { return ROLLE[p.rolle]; });
+      $$('#um-personen [data-feld="rolle"]').forEach(function (s) { s.setAttribute('aria-invalid', s.value ? 'false' : 'true'); });
+      $('#um-fehler').hidden = ok;
+      if (!ok) return;
+      daten.personen = daten.personen.filter(function (p) { return ROLLE[p.rolle] || p.name.trim(); });
+      speichern();
+      ergebnisZeigen();
+    });
+
+    /* ---------- Ergebnis ---------- */
+    var STATUS_TXT = { ueber: 'überfällig', offen: 'kein Nachweis', bald: 'bald fällig', ok: 'aktuell' };
+    var STATUS_BADGE = { ueber: 'koralle', offen: 'koralle', bald: 'gelb', ok: 'tuerkis' };
+
+    function ergebnisZeichnen() {
+      var a = auswerten();
+      var benutzt = THEMEN.filter(function (t) { return a.zeilen.some(function (z) { return z.zellen[t.id]; }); });
+
+      // Zusammenfassung
+      var s = a.k.ueber ? a.k.ueber + ' von ' + a.k.gesamt + ' Unterweisungen sind überfällig oder ohne Nachweis.' : 'Alle ' + a.k.gesamt + ' Unterweisungen sind aktuell.';
+      if (a.k.bald) s += ' ' + a.k.bald + ' werden in den nächsten 60 Tagen fällig.';
+      $('#um-zusammenfassung').textContent = s;
+
+      $('#um-kennzahlen').innerHTML = [
+        [a.k.personen, 'Personen im Team'], [a.k.gesamt, 'Unterweisungen im Team'],
+        [a.k.ueber, 'überfällig oder ohne Nachweis'], [a.k.bald, 'fällig in 60 Tagen']
+      ].map(function (x) { return '<div class="zd-karte zd-kennzahl"><span class="zd-kennzahl__wert">' + x[0] + '</span><span class="zd-kennzahl__label">' + x[1] + '</span></div>'; }).join('');
+
+      // Matrix
+      var kopf = '<thead><tr><th scope="col">Person</th>' + benutzt.map(function (t) { return '<th scope="col">' + t.kurz + '<small>' + (t.art === 'pflicht' ? 'mind. jährlich' : 'jährlich empfohlen') + '</small></th>'; }).join('') + '</tr></thead>';
+      var rumpf = '<tbody>' + a.zeilen.map(function (z) {
+        return '<tr><th scope="row">' + esc(z.name) + '<small>' + ROLLE[z.p.rolle].kurz + (z.p.jugend ? ', unter 18' : '') + '</small></th>' + benutzt.map(function (t) {
+          var c = z.zellen[t.id];
+          if (!c) return '<td class="um-leer" aria-label="nicht nötig">–</td>';
+          var wann = c.faellig ? txt(c.faellig) : 'sofort';
+          return '<td><span class="um-zelle"><i class="um-punkt um-punkt--' + c.status + '" aria-hidden="true"></i><span>' + wann + '<small>' + STATUS_TXT[c.status] + (c.monate === 6 ? ' · halbjährlich' : '') + '</small></span></span></td>';
+        }).join('') + '</tr>';
+      }).join('') + '</tbody>';
+      $('#um-matrix').innerHTML = kopf + rumpf;
+
+      // Termine: nach Fälligkeit gruppiert
+      var gruppen = {};
+      a.zeilen.forEach(function (z) {
+        Object.keys(z.zellen).forEach(function (t) {
+          var c = z.zellen[t];
+          var key = c.faellig ? iso(c.faellig) : '0000-sofort';
+          gruppen[key] = gruppen[key] || { datum: c.faellig, themen: {} };
+          (gruppen[key].themen[t] = gruppen[key].themen[t] || []).push(z.name);
+        });
+      });
+      termine = Object.keys(gruppen).sort().map(function (k) { return gruppen[k]; });
+      $('#um-termine').innerHTML = termine.map(function (g) {
+        var titel = g.datum ? (g.datum < heute() ? 'Seit ' + txt(g.datum) : 'Bis ' + txt(g.datum)) : 'Sofort nachholen';
+        var st = g.datum ? (g.datum < heute() ? 'ueber' : (g.datum - heute()) / 864e5 <= BALD_TAGE ? 'bald' : 'ok') : 'offen';
+        return '<li class="um-termin"><div class="um-termin__kopf"><strong>' + titel + '</strong><span class="zd-badge zd-badge--' + STATUS_BADGE[st] + ' zd-badge--punkt">' + STATUS_TXT[st] + '</span></div><ul>' +
+          THEMEN.filter(function (t) { return g.themen[t.id]; }).map(function (t) { return '<li><b>' + t.titel + ':</b> ' + g.themen[t.id].map(esc).join(', ') + '</li>'; }).join('') + '</ul></li>';
+      }).join('');
+
+      // Themen
+      $('#um-themen').innerHTML = benutzt.map(function (t) {
+        var n = a.zeilen.filter(function (z) { return z.zellen[t.id]; }).length;
+        return '<div class="zd-karte"><div class="zd-reihe"><span class="zd-badge zd-badge--' + (t.art === 'pflicht' ? 'violett' : 'blau') + '">' + (t.art === 'pflicht' ? 'Turnus gesetzlich' : 'Turnus empfohlen') + '</span><span class="zd-badge">' + n + (n === 1 ? ' Person' : ' Personen') + '</span></div><h3>' + t.titel + '</h3><p class="zd-klein">' + t.basis + '</p><p class="zd-klein zd-leise">Inhalt: ' + t.inhalt + '</p></div>';
+      }).join('') + (a.zeilen.some(function (z) { return z.p.jugend; }) ? '<div class="zd-karte"><div class="zd-reihe"><span class="zd-badge zd-badge--violett">Turnus gesetzlich</span></div><h3>Jugendliche unter 18</h3><p class="zd-klein">§ 29 JArbSchG: Unterweisung über Unfall- und Gesundheitsgefahren vor Beginn der Beschäftigung, danach mindestens halbjährlich. In der Matrix bereits berücksichtigt.</p></div>' : '');
+
+      // Nachweisbögen (nur Druck)
+      $('#um-nachweise').innerHTML = benutzt.map(function (t) {
+        var namen = a.zeilen.filter(function (z) { return z.zellen[t.id]; }).map(function (z) { return z.name; });
+        return '<section class="um-bogen"><h2 class="zd-h3">Nachweis: ' + t.titel + '</h2><p>' + t.basis + '</p><p>Inhalt: ' + t.inhalt + '</p><p>Datum: ____________ &nbsp; Unterweisende Person: ______________________ &nbsp; Dauer: ________</p>' +
+          '<table><thead><tr><th>Name</th><th>Datum</th><th>Unterschrift</th></tr></thead><tbody>' +
+          namen.concat(['', '']).map(function (n) { return '<tr><td>' + esc(n) + '</td><td></td><td></td></tr>'; }).join('') + '</tbody></table></section>';
+      }).join('');
+      return a;
+    }
+    var termine = [];
+
+    /* ---------- Ansichten ---------- */
+    function zeige(id) {
+      var v = document.getElementById('lp-erklaervideo'); if (v && id !== 'start') v.pause();
+      ['start', 'team', 'ergebnis'].forEach(function (s) { $('#' + s).hidden = s !== id; });
+      var ziel = $('#' + id); if (ziel) ziel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    function teamZeigen() {
+      if (!daten.personen.length) daten.personen = [neuePerson(''), neuePerson(''), neuePerson('')];
+      editorZeichnen(); zeige('team');
+      var erstes = $('#um-personen select'); if (erstes) setTimeout(function () { erstes.focus({ preventScroll: true }); }, 300);
+    }
+    function ergebnisZeigen() { ergebnisZeichnen(); zeige('ergebnis'); }
+
+    function beispiel() {
+      var vorJahr = plusMonate(heute(), -11); vorJahr.setDate(vorJahr.getDate() - 20);
+      var neu = new Date(heute()); neu.setDate(neu.getDate() + 21);
+      var halb = plusMonate(heute(), -5);
+      naechsteId = 1;
+      daten = { teamdatum: iso(vorJahr), nie: false, personen: [] };
+      [['Dr. Doris K.', 'za'], ['Anna M.', 'zfa'], ['Selin T.', 'prophy'], ['Ben R.', 'azubi'], ['Clara W.', 'empfang'], ['Marta P.', 'reinigung']].forEach(function (x) {
+        daten.personen.push(neuePerson(x[1])); var p = daten.personen[daten.personen.length - 1]; p.name = x[0];
+      });
+      daten.personen[0].laser = true;
+      daten.personen[3].jugend = true; daten.personen[3].zuletzt = iso(halb);
+      daten.personen[5].eintritt = iso(plusMonate(heute(), -4));
+      var lena = neuePerson('zfa'); lena.name = 'Lena S. (neu)'; lena.eintritt = iso(neu); daten.personen.push(lena);
+      speichern(); ergebnisZeigen();
+    }
+
+    /* ---------- Exporte (mit Lead-Gate) ---------- */
+    function leadExtra() {
+      var a = auswerten();
+      var rollen = {}; a.zeilen.forEach(function (z) { rollen[z.p.rolle] = (rollen[z.p.rolle] || 0) + 1; });
+      // Keine Namen: nur Anzahl und Rollen
+      return { teamgroesse: a.k.personen, rollen: Object.keys(rollen).map(function (r) { return ROLLE[r].kurz + ' ' + rollen[r]; }).join(', '), ueberfaellig: a.k.ueber, unterweisungen: a.k.gesamt };
+    }
+    function gate(aktion, fn) {
+      zdLeadGate({
+        slug: SLUG, aktion: aktion,
+        titel: 'Ihre Unterweisungs-Matrix freischalten',
+        text: 'Kostenlos. Danach können Sie die Matrix drucken, als PDF mit Nachweisbögen speichern und alle Termine in Ihren Kalender übernehmen. Die Namen Ihres Teams werden nicht übertragen.',
+        button: 'Matrix freischalten',
+        extra: leadExtra()
+      }).then(fn);
+    }
+    function datei(name, text, mime) {
+      var blob = new Blob([text], { type: mime });
+      var url = URL.createObjectURL(blob), l = document.createElement('a');
+      l.href = url; l.download = name; document.body.appendChild(l); l.click();
+      setTimeout(function () { URL.revokeObjectURL(url); l.remove(); }, 500);
+    }
+    function csv() {
+      var a = auswerten(), q = function (v) { return '"' + String(v).replace(/"/g, '""') + '"'; };
+      var z = [['Person', 'Rolle', 'Unterweisung', 'Turnus', 'Fällig bis', 'Status', 'Grundlage'].map(q).join(';')];
+      a.zeilen.forEach(function (r) {
+        THEMEN.forEach(function (t) {
+          var c = r.zellen[t.id]; if (!c) return;
+          z.push([r.name, ROLLE[r.p.rolle].titel, t.titel, c.monate === 6 ? 'halbjährlich' : 'jährlich', c.faellig ? txt(c.faellig) : 'sofort', STATUS_TXT[c.status], t.basis].map(q).join(';'));
+        });
+      });
+      datei('zenday-unterweisungs-matrix.csv', '\ufeff' + z.join('\r\n'), 'text/csv;charset=utf-8');
+    }
+    function ics() {
+      ergebnisZeichnen();
+      var stamp = new Date().toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+      var zeilenUmbruch = function (s) { return s.replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n'); };
+      var out = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//zenday//Unterweisungs-Matrix//DE', 'CALSCALE:GREGORIAN'];
+      termine.forEach(function (g, i) {
+        var d = g.datum && g.datum >= heute() ? g.datum : (function () { var x = heute(); x.setDate(x.getDate() + 7); return x; })();
+        var ende = new Date(d); ende.setDate(ende.getDate() + 1);
+        var titel = g.datum && g.datum >= heute() ? 'Unterweisung fällig' : 'Unterweisung nachholen';
+        var text = THEMEN.filter(function (t) { return g.themen[t.id]; }).map(function (t) { return t.titel + ': ' + g.themen[t.id].join(', '); }).join('\n');
+        out.push('BEGIN:VEVENT', 'UID:zd-um-' + iso(d) + '-' + i + '@zen-day.ai', 'DTSTAMP:' + stamp,
+          'DTSTART;VALUE=DATE:' + iso(d).replace(/-/g, ''), 'DTEND;VALUE=DATE:' + iso(ende).replace(/-/g, ''),
+          'SUMMARY:' + zeilenUmbruch(titel + ' (' + Object.keys(g.themen).length + ' Themen)'),
+          'DESCRIPTION:' + zeilenUmbruch(text + '\n\nErstellt mit der zenday Unterweisungs-Matrix'),
+          'BEGIN:VALARM', 'TRIGGER:-P14D', 'ACTION:DISPLAY', 'DESCRIPTION:' + zeilenUmbruch(titel), 'END:VALARM', 'END:VEVENT');
+      });
+      out.push('END:VCALENDAR');
+      datei('zenday-unterweisungen.ics', out.join('\r\n'), 'text/calendar;charset=utf-8');
+    }
+
+    /* ---------- Aktionen ---------- */
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-aktion]'); if (!b) return;
+      var a = b.getAttribute('data-aktion');
+      if (a === 'starten') teamZeigen();
+      else if (a === 'beispiel') beispiel();
+      else if (a === 'bearbeiten') teamZeigen();
+      else if (a === 'hinzu') {
+        daten.personen.push(neuePerson(''));
+        speichern(); editorZeichnen();
+        var sel = $$('#um-personen select'); sel[sel.length - 1].focus();
+      }
+      else if (a === 'entfernen') {
+        var p = personVon(b); daten.personen = daten.personen.filter(function (x) { return x !== p; });
+        speichern(); editorZeichnen();
+      }
+      else if (a === 'drucken') gate('drucken', function () { ergebnisZeichnen(); window.print(); });
+      else if (a === 'csv') gate('csv', csv);
+      else if (a === 'ics') gate('ics', ics);
+    });
+
+    laden();
+    if (zdLeadGate.frei(SLUG)) document.documentElement.classList.add('zd-lead-frei');
+    if (location.hash === '#beispiel') beispiel();
+    else if (daten.personen.some(function (p) { return ROLLE[p.rolle]; }) && location.hash === '#matrix') ergebnisZeigen();
+  })();
+  </script>
+  <script>
+  // Erklärvideo: startet stumm, sobald es sichtbar ist; pausiert, sobald der Assistent startet; meldet Start, 50 % und 100 % an den Meta Pixel (falls geladen)
+  (function () {
+    var v = document.getElementById('lp-erklaervideo');
+    if (!v) return;
+    var ruhig = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var gemeldet = {};
+    var melden = function (schritt) {
+      if (gemeldet[schritt]) return;
+      gemeldet[schritt] = true;
+      if (typeof window.fbq === 'function') window.fbq('trackCustom', 'Video' + schritt, { content_name: 'unterweisungs-matrix' });
+    };
+    if ('IntersectionObserver' in window && !ruhig) {
+      new IntersectionObserver(function (eintraege) {
+        eintraege.forEach(function (e) {
+          if (e.isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+          else v.pause();
+        });
+      }, { threshold: 0.5 }).observe(v);
+    }
+    v.addEventListener('play', function () { melden('Start'); });
+    v.addEventListener('timeupdate', function () {
+      if (!v.duration) return;
+      var anteil = v.currentTime / v.duration;
+      if (anteil >= 0.5) melden('50');
+      if (anteil >= 0.97) melden('100');
+    });
+  })();
+  </script>
+</body>
+</html>
