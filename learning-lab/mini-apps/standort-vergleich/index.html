@@ -8,6 +8,7 @@
 <link rel="canonical" href="https://www.zen-day.ai/learning-lab/mini-apps/standort-vergleich/">
 <meta property="og:title" content="Standort-Vergleich: Wie einheitlich arbeiten Ihre Standorte?">
 <meta property="og:description" content="10 Standards, bis zu 10 Standorte: Ampel je Standort und Ihr Report, wo Sie zuerst vereinheitlichen sollten.">
+<meta property="og:image" content="https://www.zen-day.ai/learning-lab/mini-apps/standort-vergleich/assets/video-poster.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
@@ -21,8 +22,14 @@
 
   /* ---------- Landing ---------- */
   .lp-hero h1 { max-width: 15ch; }
-  .lp-vorschau { width: 100%; max-width: 520px; justify-self: end; }
-  @media (max-width: 959px) { .lp-vorschau { justify-self: center; margin-inline: auto; } }
+  .lp-hero-video { position: relative; max-width: 520px; width: 100%; justify-self: end; border-radius: var(--zd-radius); overflow: hidden; border: 1px solid var(--zd-linie); box-shadow: var(--zd-schatten-l); background: var(--zd-linie); aspect-ratio: 1 / 1; }
+  .lp-hero-video video { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .lp-ton { position: absolute; right: var(--zd-s-3); bottom: var(--zd-s-3); width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--zd-linie); background: var(--zd-weiss); color: var(--zd-anthrazit); display: grid; place-items: center; box-shadow: var(--zd-schatten-s); }
+  .lp-ton svg { width: 20px; height: 20px; stroke: currentColor; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .lp-ton .lp-ton__an { display: none; }
+  .lp-ton[aria-pressed="true"] .lp-ton__an { display: block; }
+  .lp-ton[aria-pressed="true"] .lp-ton__aus { display: none; }
+  @media (max-width: 959px) { .lp-hero-video { justify-self: center; margin-inline: auto; } }
   .lp-vorschau__kopf { display: flex; justify-content: space-between; align-items: center; gap: var(--zd-s-3); flex-wrap: wrap; }
   .lp-zeilen { list-style: none; padding: 0; display: grid; gap: 0; }
   .lp-zeilen li { margin: 0; display: grid; grid-template-columns: auto 1fr auto; gap: var(--zd-s-3); align-items: center; padding: var(--zd-s-3) 0; border-top: 1px solid var(--zd-linie); font-size: var(--zd-fs-s); }
@@ -208,14 +215,16 @@
           </div>
         </div>
 
-        <div class="zd-karte zd-karte--gross zd-stack lp-vorschau" aria-label="Beispielergebnis">
-          <div class="lp-vorschau__kopf"><strong>Beispielergebnis</strong><span class="zd-badge">Beispiel</span></div>
-          <ul class="lp-zeilen">
-            <li><span class="lp-punkt" data-status="gruen"></span><b>Standort Mitte</b><span class="zd-leise">9 von 10 Standards</span></li>
-            <li><span class="lp-punkt" data-status="gelb"></span><b>Standort Nord</b><span class="zd-leise">6 von 10 Standards</span></li>
-            <li><span class="lp-punkt" data-status="rot"></span><b>Standort Süd</b><span class="zd-leise">3 von 10 Standards</span></li>
-          </ul>
-          <p class="zd-klein zd-leise">Nur 4 von 10 Standards sind überall gleich umgesetzt. Der Report zeigt, wo Sie zuerst ansetzen.</p>
+        <div class="lp-hero-video">
+          <video id="lp-erklaervideo" muted playsinline loop preload="metadata"
+                 poster="/learning-lab/mini-apps/standort-vergleich/assets/video-poster.jpg" width="1080" height="1080"
+                 aria-label="Kurzvideo (40 Sekunden): Wie der Standort-Vergleich Abweichungen zwischen Ihren Standorten sichtbar macht">
+            <source src="/learning-lab/mini-apps/standort-vergleich/assets/erklaervideo.mp4" type="video/mp4">
+          </video>
+          <button type="button" class="lp-ton" id="lp-ton" aria-pressed="false" aria-label="Ton einschalten">
+            <svg class="lp-ton__aus" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4V5z"/><path d="M22 9l-6 6M16 9l6 6"/></svg>
+            <svg class="lp-ton__an" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+          </button>
         </div>
       </div>
     </div>
@@ -250,6 +259,14 @@
           <h2>10 Standards, die jeder Standort gleich erfüllen sollte</h2>
           <p>Für jeden Standard wählen Sie je Standort: <b>Standard</b> (zentrale Vorlage, umgesetzt), <b>eigene Lösung</b>, <b>fehlt</b> oder <b>unklar</b>. Mit einem Klick können Sie eine Antwort für alle Standorte übernehmen.</p>
           <p class="zd-klein zd-leise">Je nach Zahl der Standorte dauert das 5 bis 10 Minuten. Ihre Antworten bleiben in Ihrem Browser gespeichert.</p>
+        <div class="zd-karte zd-karte--gross zd-stack" aria-label="Beispielergebnis" style="margin-top: var(--zd-s-5);">
+          <div class="lp-vorschau__kopf"><strong>Beispielergebnis</strong><span class="zd-badge">Beispiel</span></div>
+          <ul class="lp-zeilen">
+            <li><span class="lp-punkt" data-status="gruen"></span><b>Standort Mitte</b><span class="zd-leise">9 von 10 Standards</span></li>
+            <li><span class="lp-punkt" data-status="gelb"></span><b>Standort Nord</b><span class="zd-leise">6 von 10 Standards</span></li>
+            <li><span class="lp-punkt" data-status="rot"></span><b>Standort Süd</b><span class="zd-leise">3 von 10 Standards</span></li>
+          </ul>
+          <p class="zd-klein zd-leise">Nur 4 von 10 Standards sind überall gleich umgesetzt. Der Report zeigt, wo Sie zuerst ansetzen.</p>
         </div>
         <ol class="sv-standards" id="standard-liste"></ol>
       </div>
@@ -282,12 +299,12 @@
           <p>Auch sinnvoll vor einer <b>Übernahme oder Eröffnung</b>: Der Vergleich zeigt, welcher Standort als Vorlage für den nächsten taugt.</p>
         </div>
         <div class="zd-karte zd-karte--gross zd-stack">
-          <h3>Einmal festlegen, an jedem Standort umsetzen</h3>
+          <h3>Ein QM für alle Standorte, mit lokalen Angaben</h3>
           <p>Der Vergleich zeigt, wo Ihre Standorte auseinanderlaufen. zenday hilft, dass sie danach zusammenbleiben.</p>
           <ul class="zd-checkliste">
-            <li><b>Gemeinsame Vorlagen:</b> Hygieneplan, Arbeitsanweisungen und Unterweisungen kommen aus einer Quelle.</li>
+            <li><b>Dieselben Dokumente an jedem Standort:</b> Hygieneplan, Arbeitsanweisungen und Unterweisungen kommen aus einer Quelle. Updates durch das zenday-Team erreichen alle Standorte.</li>
             <li><b>Smart Fields:</b> Standortdaten wie Verantwortliche und Geräte tragen Sie 1× ein – zenday füllt sie in die Dokumente des jeweiligen Standorts ein.</li>
-            <li><b>Status je Standort:</b> Offene und überfällige Aufgaben werden sichtbar, erinnert und eskaliert.</li>
+            <li><b>Aufgaben am Standort:</b> Prüfungen und Fristen sind am Standort klar zugeordnet. Offene und überfällige Aufgaben werden sichtbar, erinnert und eskaliert.</li>
             <li><b>Unterweisungen digital unterschreiben</b> – die Nachweise aller Standorte an einem Ort.</li>
           </ul>
         </div>
@@ -494,8 +511,8 @@
           <div class="zd-stack" id="je-standort"></div>
         </div>
         <div class="zd-karte zd-karte--akzent zd-stack">
-          <h3>Standards einmal festlegen, an jedem Standort umsetzen</h3>
-          <p>In 15 Minuten zeigen wir Ihnen an Ihrem Ergebnis, wie Sie in zenday gemeinsame Vorlagen für alle Standorte nutzen, Standortdaten über Smart Fields einsetzen und den Status je Standort sehen. Auf Wunsch besprechen wir, wie ein Start mit einem Pilotstandort aussehen kann.</p>
+          <h3>Ein QM für alle Standorte, mit lokalen Angaben</h3>
+          <p>In 15 Minuten zeigen wir Ihnen an Ihrem Ergebnis, wie Sie mit zenday an jedem Standort dieselben Dokumente nutzen, mit den eigenen Verantwortlichen und Geräten über Smart Fields. Und wir besprechen, wie ein Start mit einem Pilotstandort aussieht. Gruppenfunktionen für Verbünde wie der Status je Standort sind in Planung, als Pilot gestalten Sie sie mit.</p>
           <div><a class="zd-btn zd-btn--primaer" id="btn-demo" href="https://calendly.com/digitalesqm/demo-praesentation" target="_blank" rel="noopener">15-Minuten-Gespräch buchen</a></div>
         </div>
       </div>
@@ -528,6 +545,42 @@
 
 <script src="/zenday.js?v=0.5.1" defer></script>
 <script>
+// Hero-Video: startet stumm, wenn sichtbar; Ton-Button; meldet Start, 50 % und 100 % an den Meta Pixel (falls geladen)
+(function () {
+  var v = document.getElementById('lp-erklaervideo'), ton = document.getElementById('lp-ton');
+  if (!v) return;
+  var ruhig = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var gemeldet = {};
+  var melden = function (schritt) {
+    if (gemeldet[schritt]) return; gemeldet[schritt] = true;
+    if (typeof window.fbq === 'function') window.fbq('trackCustom', 'Video' + schritt, { content_name: 'standort-vergleich' });
+  };
+  if (ruhig) { v.controls = true; }
+  else if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (eintraege) {
+      eintraege.forEach(function (e) {
+        if (e.isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+        else v.pause();
+      });
+    }, { threshold: 0.5 }).observe(v);
+  }
+  ton.addEventListener('click', function () {
+    v.muted = !v.muted;
+    ton.setAttribute('aria-pressed', String(!v.muted));
+    ton.setAttribute('aria-label', v.muted ? 'Ton einschalten' : 'Ton ausschalten');
+    if (!v.muted && v.paused) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+  });
+  document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('.js-start, #btn-fortsetzen')) v.pause(); });
+  v.addEventListener('play', function () { melden('Start'); });
+  v.addEventListener('timeupdate', function () {
+    if (!v.duration) return;
+    var anteil = v.currentTime / v.duration;
+    if (anteil >= 0.5) melden('50');
+    if (anteil >= 0.97) melden('100');
+  });
+})();
+</script>
+<script>
 (function () {
   /* ===================== KONFIGURATION ===================== */
   // Zapier „Catch Hook“ wie Übernahme-Check (Sheet „FB Leads“, Slack #leads, E-Mail aus report_html). Leer = Vorschau ohne Versand.
@@ -542,14 +595,14 @@
       frage: 'QM-Handbuch und Dokumentenlenkung',
       standard: 'Alle Standorte arbeiten mit derselben, zentral freigegebenen Version des QM-Handbuchs. Alte Fassungen sind eingezogen.',
       hilfe: 'Gibt es mehrere Versionen, weiß niemand sicher, welche gilt. Bei einer Begehung zählt, was am Standort ausliegt.',
-      grundlage: 'QM-Richtlinie G-BA (§ 4: Dokumentation, Regelung von Verantwortlichkeiten)',
+      grundlage: 'QM-Richtlinie G-BA (§ 4 Abs. 1: Regelung von Verantwortlichkeiten, Prozessbeschreibungen; § 5 Dokumentation)',
       massnahme: 'Eine Vorlage zentral freigeben, an jedem Standort einführen und alte Fassungen einziehen. Änderungen nur noch über die Zentrale.',
-      zenday: 'Ein Praxishandbuch für alle Standorte, Freigaben und Versionen an einem Ort.' },
+      zenday: 'Dieselben Dokumente an jedem Standort, Updates durch das zenday-Team erreichen alle Standorte.' },
     { id: 's2', kurz: 'Hygieneplan', bereich: 'Hygiene',
       frage: 'Hygieneplan und Reinigungs-/Desinfektionsplan',
       standard: 'Jeder Standort hat einen aktuellen Hygieneplan nach derselben Vorlage, angepasst an Räume, Produkte und Geräte vor Ort.',
       hilfe: 'Der Hygieneplan ist bei Begehungen eines der ersten Dokumente, nach denen gefragt wird. Eigene Fassungen veralten meist unbemerkt.',
-      grundlage: 'TRBA 250, Hygieneverordnung des Landes, KRINKO-Empfehlungen, DAHZ-Hygieneleitfaden',
+      grundlage: 'TRBA 250, Hygieneverordnung des Landes, KRINKO-Empfehlungen, QM-Richtlinie G-BA (§ 4 Abs. 2 Hygienemanagement)',
       massnahme: 'Zentrale Vorlage festlegen, Standortangaben (Produkte, Räume, Verantwortliche) je Standort eintragen, jährliche Prüfung als feste Aufgabe.',
       zenday: 'Hygieneplan als Vorlage, Standortdaten über Smart Fields eingesetzt.' },
     { id: 's3', kurz: 'Aufbereitung', bereich: 'Hygiene',
@@ -563,7 +616,7 @@
       frage: 'Bestandsverzeichnis und Prüffristen der Geräte',
       standard: 'Alle Geräte aller Standorte stehen im selben System mit Prüfplan: STK, MTK, Validierung, Elektroprüfung, jeweils mit Fälligkeit und Nachweis.',
       hilfe: 'Laufen die Fristen in eigenen Listen, sieht die Zentrale nicht, was an welchem Standort überfällig ist.',
-      grundlage: '§§ 8, 12–14 MPBetreibV, DGUV Vorschrift 3',
+      grundlage: '§§ 8, 12–15 MPBetreibV, DGUV Vorschrift 3',
       massnahme: 'Bestandsverzeichnisse zusammenführen, für jedes Gerät Fälligkeit und verantwortliche Person eintragen, überfällige Prüfungen sofort beauftragen.',
       zenday: 'Geräteeinträge je Standort mit Fristen. Der Smart Fill Service legt Geräte und Geräteaufgaben beim Onboarding an.' },
     { id: 's5', kurz: 'Röntgen', bereich: 'Geräte',
@@ -577,7 +630,7 @@
       frage: 'Jährliche Pflichtunterweisungen',
       standard: 'Alle Standorte unterweisen nach demselben Jahresplan mit denselben Inhalten. Jeder Nachweis ist unterschrieben und auffindbar.',
       hilfe: 'Ohne Unterschrift gibt es keinen Nachweis. Unterschiedliche Rhythmen führen dazu, dass einzelne Standorte Fristen reißen.',
-      grundlage: '§ 12 ArbSchG, § 4 DGUV Vorschrift 1, § 63 StrlSchV, § 4 MPBetreibV',
+      grundlage: '§ 12 ArbSchG, § 4 DGUV Vorschrift 1, § 63 StrlSchV, § 4 Abs. 3 MPBetreibV',
       massnahme: 'Einen Unterweisungsplan für alle Standorte festlegen, Termine je Standort verteilen, Nachweise zentral ablegen.',
       zenday: 'Pflichtunterweisungen automatisch verteilen, Nachweis per digitaler Unterschrift.' },
     { id: 's7', kurz: 'Gefährdungsbeurteilung', bereich: 'Arbeitsschutz',
@@ -591,21 +644,21 @@
       frage: 'Notfallmanagement',
       standard: 'Notfallplan, Ersthelfer, Prüfung des Notfallkoffers und Notfallübungen sind an allen Standorten gleich geregelt.',
       hilfe: 'Wer an mehreren Standorten arbeitet, muss im Notfall überall gleich handeln können. Abgelaufene Notfallmedikamente fallen sonst erst im Ernstfall auf.',
-      grundlage: '§ 10 ArbSchG, §§ 24–26 DGUV Vorschrift 1, QM-Richtlinie G-BA (Notfallmanagement)',
+      grundlage: '§ 10 ArbSchG, §§ 24–26 DGUV Vorschrift 1, QM-Richtlinie G-BA (§ 4 Abs. 2 Notfallmanagement)',
       massnahme: 'Einen Notfallplan für alle Standorte festlegen, Ersthelfer je Standort benennen, Prüfung des Notfallkoffers als monatliche Aufgabe.',
       zenday: 'Notfallplan als Vorlage, Kontrolle des Notfallkoffers als wiederkehrende Aufgabe je Standort.' },
     { id: 's9', kurz: 'Einarbeitung', bereich: 'Personal',
       frage: 'Einarbeitung neuer Mitarbeitender',
       standard: 'Neue Mitarbeitende werden an jedem Standort nach demselben Einarbeitungsplan eingearbeitet, inklusive Erstunterweisungen vor Arbeitsaufnahme.',
       hilfe: 'Ohne gemeinsamen Plan lernen Neue „wie wir das hier machen“. Wechselt jemand den Standort, fängt die Einarbeitung von vorn an.',
-      grundlage: '§ 12 ArbSchG, § 4 MPBetreibV, QM-Richtlinie G-BA (Mitarbeiterorientierung)',
+      grundlage: '§ 12 ArbSchG, § 4 Abs. 3 MPBetreibV, QM-Richtlinie G-BA (§ 3 Mitarbeiterorientierung)',
       massnahme: 'Einen Einarbeitungsplan mit Checkliste für alle Standorte festlegen, Patenschaft je Standort benennen.',
       zenday: 'Einarbeitung als Aufgabenpaket, Erstunterweisungen per digitaler Unterschrift.' },
     { id: 's10', kurz: 'Datenschutz', bereich: 'Datenschutz',
       frage: 'Datenschutz-Grundlagen',
       standard: 'Verzeichnis der Verarbeitungstätigkeiten, Verpflichtung auf Vertraulichkeit und Datenschutz-Schulung sind für alle Standorte gleich geregelt.',
       hilfe: 'Der Verbund ist für alle Standorte verantwortlich. Abweichende Regeln an einzelnen Standorten sind schwer nachzuweisen.',
-      grundlage: 'Art. 5, 30, 32 DSGVO, § 203 StGB',
+      grundlage: 'Art. 5, 30, 32 DSGVO, § 203 StGB, QM-Richtlinie G-BA (§ 3 Informationssicherheit und Datenschutz)',
       massnahme: 'Ein Verzeichnis und eine Verpflichtungserklärung für alle Standorte, jährliche Schulung für alle Teams.',
       zenday: 'Datenschutz-Dokumente als Vorlage, Schulung als Pflichtunterweisung mit Nachweis.' }
   ];
@@ -861,7 +914,7 @@
       h += '<p style="margin:12px 0 4px"><b>' + esc(o.name) + '</b> · ' + STATUS_TEXT[o.status] + '</p>';
       h += o.abweichungen.length ? '<ul style="margin:0;padding-left:18px;font-size:14px">' + o.abweichungen.map(function (a) { return '<li>' + esc(a.standard.kurz) + ' (' + ANTWORT_TEXT[a.antwort] + ')</li>'; }).join('') + '</ul>' : '<p style="margin:0;font-size:14px">Alle Standards umgesetzt.</p>';
     });
-    h += '<p style="margin-top:24px">In einem 15-minütigen Gespräch zeigen wir Ihnen an Ihrem Ergebnis, wie Sie in zenday gemeinsame Vorlagen für alle Standorte nutzen und den Status je Standort sehen:</p>';
+    h += '<p style="margin-top:24px">In einem 15-minütigen Gespräch zeigen wir Ihnen an Ihrem Ergebnis, wie Sie mit zenday an jedem Standort dieselben Dokumente nutzen, mit den eigenen Verantwortlichen und Geräten über Smart Fields, und wie ein Start mit einem Pilotstandort aussieht:</p>';
     h += '<p><a href="' + DEMO_URL + '" style="display:inline-block;background:#2B2F38;color:#ffffff;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:bold">15-Minuten-Gespräch buchen</a></p>';
     h += '<p style="color:#6B6F78;font-size:12px;margin-top:24px">Selbsteinschätzung, keine Rechtsberatung und kein internes Audit. Anforderungen können je Bundesland abweichen.<br>Ventria GmbH · Malkastenstraße 8 · 40211 Düsseldorf · support@zen-day.de</p>';
     return h + '</div>';
