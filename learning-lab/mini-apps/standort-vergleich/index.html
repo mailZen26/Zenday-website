@@ -552,7 +552,7 @@
   var ruhig = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var gemeldet = {};
   var melden = function (schritt) {
-    if (gemeldet[schritt]) return; gemeldet[schritt] = true;
+    if (gemeldet[schritt] || typeof window.fbq !== 'function') return; gemeldet[schritt] = true;
     if (typeof window.fbq === 'function') window.fbq('trackCustom', 'Video' + schritt, { content_name: 'standort-vergleich' });
   };
   if (ruhig) { v.controls = true; }
@@ -573,7 +573,7 @@
   document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('.js-start, #btn-fortsetzen')) v.pause(); });
   v.addEventListener('play', function () { melden('Start'); });
   v.addEventListener('timeupdate', function () {
-    if (!v.duration) return;
+    melden('Start'); if (!v.duration) return;
     var anteil = v.currentTime / v.duration;
     if (anteil >= 0.5) melden('50');
     if (anteil >= 0.97) melden('100');

@@ -984,7 +984,7 @@
     var ruhig = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var gemeldet = {};
     var melden = function (schritt) {
-      if (gemeldet[schritt]) return;
+      if (gemeldet[schritt] || typeof window.fbq !== 'function') return;
       gemeldet[schritt] = true;
       if (typeof window.fbq === 'function') window.fbq('trackCustom', 'Video' + schritt, { content_name: 'ausfall-risiko-check' });
     };
@@ -998,6 +998,7 @@
     }
     v.addEventListener('play', function () { melden('Start'); });
     v.addEventListener('timeupdate', function () {
+      melden('Start');
       if (!v.duration) return;
       var anteil = v.currentTime / v.duration;
       if (anteil >= 0.5) melden('50');
