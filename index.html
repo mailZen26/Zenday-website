@@ -824,7 +824,7 @@
   document.querySelectorAll('video.js-erklaervideo').forEach(function (v) {
     var name = v.dataset.name || v.id, gemeldet = {};
     var melden = function (schritt) {
-      if (gemeldet[schritt]) return;
+      if (gemeldet[schritt] || typeof window.fbq !== 'function') return;
       gemeldet[schritt] = true;
       if (typeof window.fbq === 'function') window.fbq('trackCustom', 'Video' + schritt, { content_name: name });
     };
@@ -840,6 +840,7 @@
     v.addEventListener('timeupdate', function () {
       if (!v.duration) return;
       var anteil = v.currentTime / v.duration;
+      melden('Start');
       if (anteil >= 0.5) melden('50');
       if (anteil >= 0.97) melden('100');
     });
