@@ -1,0 +1,1061 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Standort-Vergleich: Wie einheitlich arbeiten Ihre Standorte? | zenday</title>
+<meta name="description" content="Für Praxisverbünde und MVZ mit mehreren Standorten: 10 QM-Standards je Standort bewerten, Ampel pro Standort und Übersicht, wo jeder Standort eigene Wege geht.">
+<link rel="canonical" href="https://www.zen-day.ai/learning-lab/mini-apps/standort-vergleich/">
+<meta property="og:title" content="Standort-Vergleich: Wie einheitlich arbeiten Ihre Standorte?">
+<meta property="og:description" content="10 Standards, bis zu 10 Standorte: Ampel je Standort und Ihr Report, wo Sie zuerst vereinheitlichen sollten.">
+<meta property="og:image" content="https://www.zen-day.ai/learning-lab/mini-apps/standort-vergleich/assets/video-poster.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/zenday.css?v=0.5.1">
+<style>
+  /* Standort-Vergleich: Landingpage + Check auf derselben Seite, Aufbau wie Übernahme-Check */
+  :root { color-scheme: light; }
+  .zd-header { top: env(safe-area-inset-top, 0px); }
+  body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 60; background: var(--zd-grund); }
+  .zd-hinweis[hidden], .zd-cta-leiste[hidden] { display: none !important; }
+
+  /* ---------- Landing ---------- */
+  .lp-hero h1 { max-width: 15ch; }
+  .lp-hero-video { position: relative; max-width: 520px; width: 100%; justify-self: end; border-radius: var(--zd-radius); overflow: hidden; border: 1px solid var(--zd-linie); box-shadow: var(--zd-schatten-l); background: var(--zd-linie); aspect-ratio: 1 / 1; }
+  .lp-hero-video video { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .lp-ton { position: absolute; right: var(--zd-s-3); bottom: var(--zd-s-3); width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--zd-linie); background: var(--zd-weiss); color: var(--zd-anthrazit); display: grid; place-items: center; box-shadow: var(--zd-schatten-s); }
+  .lp-ton svg { width: 20px; height: 20px; stroke: currentColor; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .lp-ton .lp-ton__an { display: none; }
+  .lp-ton[aria-pressed="true"] .lp-ton__an { display: block; }
+  .lp-ton[aria-pressed="true"] .lp-ton__aus { display: none; }
+  @media (max-width: 959px) { .lp-hero-video { justify-self: center; margin-inline: auto; } }
+  .lp-vorschau__kopf { display: flex; justify-content: space-between; align-items: center; gap: var(--zd-s-3); flex-wrap: wrap; }
+  .lp-zeilen { list-style: none; padding: 0; display: grid; gap: 0; }
+  .lp-zeilen li { margin: 0; display: grid; grid-template-columns: auto 1fr auto; gap: var(--zd-s-3); align-items: center; padding: var(--zd-s-3) 0; border-top: 1px solid var(--zd-linie); font-size: var(--zd-fs-s); }
+  .lp-zeilen li:first-child { border-top: 0; }
+  .lp-zeilen .zd-leise { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .lp-punkt { width: 12px; height: 12px; border-radius: 50%; }
+  .lp-punkt[data-status="rot"] { background: var(--zd-koralle); }
+  .lp-punkt[data-status="gelb"] { background: var(--zd-gelb); }
+  .lp-punkt[data-status="gruen"] { background: var(--zd-tuerkis); }
+
+  .lp-reframe { font-size: var(--zd-fs-h3); line-height: 1.35; color: var(--zd-anthrazit); font-weight: 600; max-width: 30ch; text-wrap: balance; }
+  .lp-befunde { list-style: none; padding: 0; display: grid; gap: var(--zd-s-3); }
+  .lp-befunde li { margin: 0; display: grid; grid-template-columns: 4px 1fr; gap: var(--zd-s-4); background: var(--zd-weiss); border: 1px solid var(--zd-linie); border-radius: var(--zd-radius-s); padding: var(--zd-s-4) var(--zd-s-5); }
+  .lp-befunde li::before { content: ""; border-radius: var(--zd-radius-pill); background: var(--zd-koralle); }
+  .lp-befunde span { display: block; font-size: var(--zd-fs-s); color: var(--zd-text-leise); }
+
+  .sv-standards { list-style: none; padding: 0; display: grid; gap: 0; background: var(--zd-weiss); border: 1px solid var(--zd-linie); border-radius: var(--zd-radius); overflow: hidden; counter-reset: sv; }
+  .sv-standards li { margin: 0; counter-increment: sv; display: grid; grid-template-columns: 32px 1fr; gap: var(--zd-s-3); align-items: baseline; padding: var(--zd-s-3) var(--zd-s-5); font-size: var(--zd-fs-s); }
+  .sv-standards li + li { border-top: 1px solid var(--zd-linie); }
+  .sv-standards li::before { content: counter(sv); font-weight: 700; color: var(--zd-violett); font-variant-numeric: tabular-nums; }
+  .sv-standards strong { display: block; font-size: var(--zd-fs-m); }
+  .sv-standards span { color: var(--zd-text-leise); }
+
+  /* ---------- App ---------- */
+  .bc-app { padding-block: var(--zd-s-7) var(--zd-s-8); }
+  .bc-fortschritt { height: 6px; border-radius: var(--zd-radius-pill); background: var(--zd-linie); overflow: hidden; }
+  .bc-fortschritt span { display: block; height: 100%; width: 0; background: var(--zd-verlauf); border-radius: inherit; transition: width var(--zd-dauer) var(--zd-kurve); }
+  .bc-meta { display: flex; justify-content: space-between; align-items: center; gap: var(--zd-s-3); flex-wrap: wrap; font-size: var(--zd-fs-s); color: var(--zd-text-leise); font-variant-numeric: tabular-nums; }
+  .bc-frage { font-size: var(--zd-fs-h3); outline: none; }
+  #ergebnis-titel, #standorte-titel { outline: none; }
+  .bc-aktionen { display: flex; flex-wrap: wrap; gap: var(--zd-s-2) var(--zd-s-5); align-items: center; }
+  .bc-warum { background: var(--zd-weiss); border: 1px solid var(--zd-linie); border-radius: var(--zd-radius-s); padding: 0 var(--zd-s-5); }
+  .bc-warum summary { min-height: 52px; display: flex; align-items: center; cursor: pointer; font-weight: 600; font-size: var(--zd-fs-s); color: var(--zd-anthrazit); }
+  .bc-warum > div { padding-bottom: var(--zd-s-5); display: grid; gap: var(--zd-s-2); font-size: var(--zd-fs-s); }
+  .bc-grundlage { color: var(--zd-text-leise); }
+  .bc-hinweis-rechtlich { font-size: var(--zd-fs-xs); color: var(--zd-text-leise); }
+
+  /* Standorte anlegen */
+  .sv-orte { display: grid; gap: var(--zd-s-3); }
+  .sv-ort { display: grid; grid-template-columns: 1fr 44px; gap: var(--zd-s-2); align-items: center; }
+  .sv-entfernen { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--zd-linie); background: var(--zd-weiss); color: var(--zd-text-leise); font-size: 1.4rem; line-height: 1; display: grid; place-items: center; }
+  .sv-entfernen:hover { color: var(--zd-anthrazit); border-color: var(--zd-linie-stark); }
+  .sv-entfernen:disabled { visibility: hidden; }
+
+  /* Standard-Frage: eine Zeile je Standort */
+  .sv-standard-text { background: var(--zd-weiss); border: 1px solid var(--zd-linie); border-left: 4px solid var(--zd-violett); border-radius: var(--zd-radius-s); padding: var(--zd-s-4) var(--zd-s-5); color: var(--zd-anthrazit); }
+  .sv-legende { display: flex; flex-wrap: wrap; gap: var(--zd-s-2) var(--zd-s-4); font-size: var(--zd-fs-xs); color: var(--zd-text-leise); }
+  .sv-legende b { color: var(--zd-anthrazit); }
+  .sv-alle { display: flex; flex-wrap: wrap; align-items: center; gap: var(--zd-s-2); font-size: var(--zd-fs-s); color: var(--zd-text-leise); }
+  .sv-alle button { min-height: 44px; padding: 0 var(--zd-s-4); border-radius: var(--zd-radius-pill); border: 1px dashed var(--zd-linie-stark); background: transparent; font-size: var(--zd-fs-s); font-weight: 600; color: var(--zd-anthrazit); }
+  .sv-alle button:hover { border-style: solid; }
+  .sv-zeilen { display: grid; gap: var(--zd-s-3); }
+  .sv-zeile { border: 1px solid var(--zd-linie); border-radius: var(--zd-radius-s); background: var(--zd-weiss); padding: var(--zd-s-3) var(--zd-s-4) var(--zd-s-4); margin: 0; min-width: 0; }
+  .sv-zeile[data-fehlt="true"] { border-color: var(--zd-koralle); }
+  .sv-zeile legend { padding: 0 var(--zd-s-2); margin-left: calc(-1 * var(--zd-s-2)); font-weight: 600; color: var(--zd-anthrazit); font-size: var(--zd-fs-s); }
+  .sv-optionen { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--zd-s-2); }
+  @media (min-width: 560px) { .sv-optionen { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .sv-option { position: relative; }
+  .sv-option input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+  .sv-option span { display: flex; align-items: center; justify-content: center; gap: 0.45em; min-height: 44px; padding: var(--zd-s-2) var(--zd-s-3); border: 1.5px solid var(--zd-linie-stark); border-radius: var(--zd-radius-pill); font-size: var(--zd-fs-s); font-weight: 600; color: var(--zd-anthrazit); text-align: center; line-height: 1.2; transition: border-color var(--zd-dauer), background var(--zd-dauer); }
+  .sv-option span::before { content: ""; flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--sv-farbe); }
+  .sv-option:hover span { border-color: var(--zd-anthrazit); }
+  .sv-option input:checked + span { border-color: var(--zd-anthrazit); background: var(--sv-hell); }
+  .sv-option input:focus-visible + span { outline: 3px solid rgba(59, 130, 246, 0.55); outline-offset: 2px; }
+  [data-wert="standard"] { --sv-farbe: var(--zd-tuerkis); --sv-hell: var(--zd-tuerkis-hell); }
+  [data-wert="eigen"] { --sv-farbe: var(--zd-gelb); --sv-hell: var(--zd-gelb-hell); }
+  [data-wert="fehlt"] { --sv-farbe: var(--zd-koralle); --sv-hell: var(--zd-koralle-hell); }
+  [data-wert="unklar"] { --sv-farbe: var(--zd-linie-stark); --sv-hell: var(--zd-grund); }
+
+  /* Ergebnis */
+  .bc-kennzahlen { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--zd-s-3); }
+  .bc-kennzahlen > div { background: var(--zd-weiss); border: 1px solid var(--zd-linie); border-radius: var(--zd-radius-s); padding: var(--zd-s-4); }
+  .bc-kennzahlen .zd-kennzahl__wert { font-size: clamp(1.5rem, 1.2rem + 1.5vw, 2.25rem); font-variant-numeric: tabular-nums; }
+  @media (max-width: 479px) { .bc-kennzahlen { gap: var(--zd-s-2); } .bc-kennzahlen > div { padding: var(--zd-s-3); } .bc-kennzahlen .zd-kennzahl__label { font-size: var(--zd-fs-xs); } }
+  .bc-ampel-liste { list-style: none; padding: 0; display: grid; gap: var(--zd-s-3); }
+  .bc-ampel-liste li { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: var(--zd-s-4); align-items: center; background: var(--zd-weiss); border: 1px solid var(--zd-linie); border-radius: var(--zd-radius); padding: var(--zd-s-4) var(--zd-s-5); }
+  .bc-lampe { display: grid; gap: 4px; padding: 6px; border-radius: var(--zd-radius-pill); background: var(--zd-anthrazit); }
+  .bc-lampe i { display: block; width: 14px; height: 14px; border-radius: 50%; background: rgba(255, 255, 255, 0.14); }
+  .bc-lampe[data-status="rot"] i:nth-child(1) { background: var(--zd-koralle); box-shadow: 0 0 10px var(--zd-koralle); }
+  .bc-lampe[data-status="gelb"] i:nth-child(2) { background: var(--zd-gelb); box-shadow: 0 0 10px var(--zd-gelb); }
+  .bc-lampe[data-status="gruen"] i:nth-child(3) { background: var(--zd-tuerkis); box-shadow: 0 0 10px var(--zd-tuerkis); }
+  .bc-ampel-kopf { display: flex; justify-content: space-between; align-items: baseline; gap: var(--zd-s-2) var(--zd-s-3); flex-wrap: wrap; }
+  .bc-ampel-kopf strong { font-size: var(--zd-fs-m); }
+  .bc-ampel-liste .zd-klein { color: var(--zd-text-leise); font-variant-numeric: tabular-nums; }
+  .sv-mini { display: flex; gap: 3px; margin-top: var(--zd-s-2); }
+  .sv-mini i { flex: 1; height: 6px; border-radius: var(--zd-radius-pill); background: var(--sv-farbe); }
+
+  .sv-matrix-box { background: var(--zd-weiss); border: 1px solid var(--zd-linie); border-radius: var(--zd-radius); overflow: hidden; }
+  .sv-matrix-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .sv-matrix { border-collapse: collapse; width: 100%; font-size: var(--zd-fs-s); }
+  .sv-matrix th, .sv-matrix td { padding: var(--zd-s-3); border-top: 1px solid var(--zd-linie); text-align: center; vertical-align: middle; }
+  .sv-matrix thead th { border-top: 0; font-size: var(--zd-fs-xs); font-weight: 600; color: var(--zd-text-leise); max-width: 9rem; overflow-wrap: anywhere; }
+  .sv-matrix th[scope="row"] { text-align: left; font-weight: 600; color: var(--zd-anthrazit); min-width: 11rem; position: sticky; left: 0; background: var(--zd-weiss); z-index: 1; }
+  .sv-matrix thead th:first-child { text-align: left; position: sticky; left: 0; background: var(--zd-weiss); z-index: 1; }
+  .sv-zelle { display: inline-block; width: 16px; height: 16px; border-radius: 50%; background: var(--sv-farbe); }
+  .sv-zelle[data-wert="unklar"] { background: repeating-linear-gradient(45deg, var(--zd-linie-stark) 0 2px, transparent 2px 5px); border: 1px solid var(--zd-linie-stark); }
+  .sv-matrix td.sv-quote { font-weight: 600; color: var(--zd-anthrazit); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .sv-matrix-legende { padding: var(--zd-s-3) var(--zd-s-4); border-top: 1px solid var(--zd-linie); }
+  .sv-matrix-legende span { display: inline-flex; align-items: center; gap: 0.4em; }
+  .sv-matrix-legende .sv-zelle { width: 10px; height: 10px; }
+
+  .bc-fragen { display: grid; gap: var(--zd-s-5); }
+  .bc-frage-eintrag { border-left: 3px solid var(--zd-gelb); padding-left: var(--zd-s-4); display: grid; gap: var(--zd-s-1); }
+  .bc-frage-eintrag[data-schwere="hoch"] { border-left-color: var(--zd-koralle); }
+  .bc-frage-eintrag p { font-size: var(--zd-fs-s); }
+  .bc-frage-eintrag .bc-zitat { font-size: var(--zd-fs-m); color: var(--zd-anthrazit); font-weight: 600; }
+  .bc-loesung { color: var(--zd-anthrazit); }
+  .bc-loesung b { color: var(--zd-violett); }
+  .sv-ort-report { display: grid; gap: var(--zd-s-2); padding-top: var(--zd-s-4); border-top: 1px solid var(--zd-linie); }
+  .sv-ort-report ul { padding-left: 1.1em; font-size: var(--zd-fs-s); }
+  .sv-ort-report li + li { margin-top: var(--zd-s-1); }
+
+  @media print {
+    .zd-header, .zd-footer, .zd-cta-leiste, #ansicht-start, .bc-aktionen, #report-box, .zd-karte--akzent { display: none !important; }
+    #danke .zd-karte { border: 0; padding: 0; }
+    .sv-matrix-scroll { overflow: visible; }
+  }
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  { "@type": "Organization", "@id": "https://www.zen-day.ai/#organisation", "name": "Ventria GmbH", "url": "https://www.zen-day.ai/" },
+  {
+   "@type": "WebApplication",
+   "@id": "https://www.zen-day.ai/learning-lab/mini-apps/standort-vergleich/#app",
+   "name": "Standort-Vergleich für Zahnarztpraxen mit mehreren Standorten",
+   "description": "10 QM-Standards je Standort bewerten: Ampel pro Standort, Übersicht der Abweichungen und Report, wo Sie zuerst vereinheitlichen sollten.",
+   "url": "https://www.zen-day.ai/learning-lab/mini-apps/standort-vergleich/",
+   "applicationCategory": "BusinessApplication",
+   "operatingSystem": "Web",
+   "inLanguage": "de-DE",
+   "isAccessibleForFree": true,
+   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+   "publisher": { "@id": "https://www.zen-day.ai/#organisation" },
+   "audience": { "@type": "Audience", "audienceType": "Praxisverbünde und MVZ: Geschäftsführung, operative Leitung, zentrale QM-Leitung, Standortleitungen" }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Startseite", "item": "https://www.zen-day.ai/" },
+    { "@type": "ListItem", "position": 2, "name": "Learning Lab", "item": "https://www.zen-day.ai/learning-lab/" },
+    { "@type": "ListItem", "position": 3, "name": "Standort-Vergleich", "item": "https://www.zen-day.ai/learning-lab/mini-apps/standort-vergleich/" }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body class="zd-mit-cta-leiste">
+
+<a class="zd-skip-link" href="#inhalt">Zum Inhalt springen</a>
+<header class="zd-header">
+  <div class="zd-container zd-header__innen">
+    <a class="zd-wortmarke" href="https://www.zen-day.ai/"><b>zen</b><span>day</span></a>
+    <div class="zd-header__aktionen">
+      <button type="button" class="zd-btn zd-btn--dunkel zd-btn--klein js-start">Vergleich starten</button>
+    </div>
+  </div>
+</header>
+
+<main id="inhalt">
+
+<!-- ======================= LANDING ======================= -->
+<div id="ansicht-start">
+
+  <!-- 1 HERO -->
+  <section class="zd-hero zd-hero--ellipse lp-hero">
+    <div class="zd-container">
+      <div class="zd-split zd-split--text-breit">
+        <div class="zd-stack">
+          <span class="zd-badge zd-badge--violett zd-badge--punkt">Kostenloser Check für Praxen mit mehreren Standorten</span>
+          <h1>Wie <span class="zd-text-verlauf">einheitlich</span> arbeiten Ihre Standorte?</h1>
+          <p class="zd-lead">Sie bewerten <b>10 Standards</b> – von Hygieneplan bis Einarbeitung – für <b>jeden Ihrer Standorte</b>. Sie sehen sofort eine <b>Ampel je Standort</b> und auf einen Blick, wo ein Standort eigene Wege geht.</p>
+          <div class="zd-reihe zd-reihe--stapeln">
+            <button type="button" class="zd-btn zd-btn--primaer zd-btn--gross js-start">Standort-Vergleich starten</button>
+            <button type="button" id="btn-fortsetzen" class="zd-btn zd-btn--sekundaer zd-btn--gross" hidden>Fortsetzen</button>
+          </div>
+          <div class="zd-vertrauen">
+            <span>2 bis 10 Standorte</span>
+            <span>Ampel ohne Anmeldung</span>
+            <span>Speziell für Zahnarztpraxen entwickelt</span>
+          </div>
+        </div>
+
+        <div class="lp-hero-video">
+          <video id="lp-erklaervideo" muted playsinline loop preload="metadata"
+                 poster="/learning-lab/mini-apps/standort-vergleich/assets/video-poster.jpg" width="1080" height="1080"
+                 aria-label="Kurzvideo (40 Sekunden): Wie der Standort-Vergleich Abweichungen zwischen Ihren Standorten sichtbar macht">
+            <source src="/learning-lab/mini-apps/standort-vergleich/assets/erklaervideo.mp4" type="video/mp4">
+          </video>
+          <button type="button" class="lp-ton" id="lp-ton" aria-pressed="false" aria-label="Ton einschalten">
+            <svg class="lp-ton__aus" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4V5z"/><path d="M22 9l-6 6M16 9l6 6"/></svg>
+            <svg class="lp-ton__an" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 REFRAME -->
+  <section class="zd-sektion zd-sektion--weiss">
+    <div class="zd-container">
+      <div class="zd-split">
+        <div class="zd-stack">
+          <span class="zd-eyebrow">Das kennen viele Verbünde</span>
+          <p class="lp-reframe">Jeder Standort macht es ein bisschen anders. Und Sie <span class="zd-text-verlauf">erfahren es zu spät</span>.</p>
+          <p>Ein Standort führt den Hygieneplan von 2021 weiter, der nächste hat einen eigenen Unterweisungsordner, der dritte eine Excel-Liste für die Gerätefristen. Solange die Standortleitung da ist, läuft es.</p>
+          <p><b>Fällt sie aus oder wechselt, steht der Standort ohne Überblick da.</b> Und Sie merken es oft erst bei der Begehung.</p>
+        </div>
+        <ul class="lp-befunde" aria-label="Typische Abweichungen zwischen Standorten">
+          <li><div><b>Drei Versionen vom Hygieneplan</b><span>welche gilt, weiß nur die jeweilige Standortleitung</span></div></li>
+          <li><div><b>Gerätefristen in eigenen Listen</b><span>die Zentrale sieht nicht, was überfällig ist</span></div></li>
+          <li><div><b>Unterweisungen nach eigenem Rhythmus</b><span>Nachweise liegen in verschiedenen Ordnern</span></div></li>
+          <li><div><b>Neue Mitarbeitende lernen „wie wir das hier machen“</b><span>statt nach einem gemeinsamen Einarbeitungsplan</span></div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 WAS DER CHECK ABFRAGT -->
+  <section class="zd-sektion">
+    <div class="zd-container">
+      <div class="zd-split">
+        <div class="zd-stack">
+          <span class="zd-eyebrow">Was der Vergleich abfragt</span>
+          <h2>10 Standards, die jeder Standort gleich erfüllen sollte</h2>
+          <p>Für jeden Standard wählen Sie je Standort: <b>Standard</b> (zentrale Vorlage, umgesetzt), <b>eigene Lösung</b>, <b>fehlt</b> oder <b>unklar</b>. Mit einem Klick können Sie eine Antwort für alle Standorte übernehmen.</p>
+          <p class="zd-klein zd-leise">Je nach Zahl der Standorte dauert das 5 bis 10 Minuten. Ihre Antworten bleiben in Ihrem Browser gespeichert.</p>
+        <div class="zd-karte zd-karte--gross zd-stack" aria-label="Beispielergebnis" style="margin-top: var(--zd-s-5);">
+          <div class="lp-vorschau__kopf"><strong>Beispielergebnis</strong><span class="zd-badge">Beispiel</span></div>
+          <ul class="lp-zeilen">
+            <li><span class="lp-punkt" data-status="gruen"></span><b>Standort Mitte</b><span class="zd-leise">9 von 10 Standards</span></li>
+            <li><span class="lp-punkt" data-status="gelb"></span><b>Standort Nord</b><span class="zd-leise">6 von 10 Standards</span></li>
+            <li><span class="lp-punkt" data-status="rot"></span><b>Standort Süd</b><span class="zd-leise">3 von 10 Standards</span></li>
+          </ul>
+          <p class="zd-klein zd-leise">Nur 4 von 10 Standards sind überall gleich umgesetzt. Der Report zeigt, wo Sie zuerst ansetzen.</p>
+        </div>
+        <ol class="sv-standards" id="standard-liste"></ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 SO FUNKTIONIERT ES -->
+  <section class="zd-sektion zd-sektion--weiss">
+    <div class="zd-container">
+      <div class="zd-sektion-kopf zd-sektion-kopf--mitte">
+        <span class="zd-eyebrow">So funktioniert es</span>
+        <h2>In 3 Schritten zum Standort-Report</h2>
+      </div>
+      <ol class="zd-schritte">
+        <li class="zd-schritt"><h3>Standorte anlegen</h3><p>2 bis 10 Standorte, mit Namen oder einfach durchnummeriert.</p></li>
+        <li class="zd-schritt"><h3>10 Standards bewerten</h3><p>Je Standard eine Ansicht mit allen Standorten. Sie sehen sofort die Ampel je Standort und die Übersicht.</p></li>
+        <li class="zd-schritt"><h3>Report erhalten</h3><p>Wo Sie zuerst vereinheitlichen, was jeder Standort konkret nachziehen sollte, mit Rechtsgrundlage. Zum Ausdrucken und per E-Mail.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 5 FÜR WEN + BRÜCKE ZU ZENDAY -->
+  <section class="zd-sektion">
+    <div class="zd-container">
+      <div class="zd-split">
+        <div class="zd-stack">
+          <span class="zd-eyebrow">Für wen</span>
+          <h2>Für Praxisverbünde, MVZ und Praxen mit Zweigstelle</h2>
+          <p>Für Geschäftsführung, operative Leitung und zentrale QM-Leitung, die gemeinsame Standards wollen und trotzdem jedem Standort seine Zuständigkeiten lassen.</p>
+          <p>Auch sinnvoll vor einer <b>Übernahme oder Eröffnung</b>: Der Vergleich zeigt, welcher Standort als Vorlage für den nächsten taugt.</p>
+        </div>
+        <div class="zd-karte zd-karte--gross zd-stack">
+          <h3>Ein QM für alle Standorte, mit lokalen Angaben</h3>
+          <p>Der Vergleich zeigt, wo Ihre Standorte auseinanderlaufen. zenday hilft, dass sie danach zusammenbleiben.</p>
+          <ul class="zd-checkliste">
+            <li><b>Dieselben Dokumente an jedem Standort:</b> Hygieneplan, Arbeitsanweisungen und Unterweisungen kommen aus einer Quelle. Updates durch das zenday-Team erreichen alle Standorte.</li>
+            <li><b>Smart Fields:</b> Standortdaten wie Verantwortliche und Geräte tragen Sie 1× ein – zenday füllt sie in die Dokumente des jeweiligen Standorts ein.</li>
+            <li><b>Aufgaben am Standort:</b> Prüfungen und Fristen sind am Standort klar zugeordnet. Offene und überfällige Aufgaben werden sichtbar, erinnert und eskaliert.</li>
+            <li><b>Unterweisungen digital unterschreiben</b> – die Nachweise aller Standorte an einem Ort.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 BEWEIS + FAQ -->
+  <section class="zd-sektion zd-sektion--weiss">
+    <div class="zd-container">
+      <div class="zd-sektion-kopf zd-sektion-kopf--mitte">
+        <span class="zd-eyebrow">Von zenday</span>
+        <h2>Aus der Praxis für die Praxis</h2>
+        <p>zenday ist das digitale QM speziell für Zahnarztpraxen. Die Standards im Vergleich stammen aus unseren QM-Fachdokumenten.</p>
+      </div>
+      <div class="zd-grid zd-grid--4 zd-grid--kompakt">
+        <div class="zd-kennzahl"><span class="zd-kennzahl__wert">200+</span><span class="zd-kennzahl__label">Praxisstandorte nutzen zenday</span></div>
+        <div class="zd-kennzahl"><span class="zd-kennzahl__wert">2.000+</span><span class="zd-kennzahl__label">Nutzerinnen und Nutzer</span></div>
+        <div class="zd-kennzahl"><span class="zd-kennzahl__wert">25+</span><span class="zd-kennzahl__label">Begehungen mit Praxen begleitet</span></div>
+        <div class="zd-kennzahl"><span class="zd-kennzahl__wert">3 Wochen</span><span class="zd-kennzahl__label">bis neue Praxen begehungsbereit sind, seit den Smart Fields</span></div>
+      </div>
+
+      <div class="zd-container--schmal zd-mt-8" style="margin-inline: auto; padding: 0;">
+        <h3 class="zd-mb-6">Fragen und Antworten</h3>
+        <div class="zd-faq">
+          <details><summary>Wer sollte den Vergleich ausfüllen?</summary><p>Am besten die Person, die alle Standorte im Blick hat, etwa die zentrale QM-Leitung oder die operative Leitung. Wenn Sie bei einem Standort unsicher sind, wählen Sie „unklar“. Genau das ist oft schon ein Ergebnis.</p></details>
+          <details><summary>Was heißt „Standard“?</summary><p>Es gibt eine zentrale Vorlage oder Regel, und der Standort setzt sie nachweisbar um. Standortbezogene Angaben wie Geräte oder Verantwortliche dürfen abweichen, der Aufbau nicht.</p></details>
+          <details><summary>Wir haben nur eine Zweigstelle. Lohnt sich das?</summary><p>Ja. Schon bei zwei Standorten zeigt der Vergleich, wo die Zweigstelle eigene Wege geht.</p></details>
+          <details><summary>Was kostet der Vergleich?</summary><p>Nichts. Die Ampel und die Übersicht sehen Sie ohne Anmeldung. Für den ausführlichen Report fragen wir Ihre Kontaktdaten ab.</p></details>
+          <details><summary>Was passiert mit meinen Daten?</summary><p>Wir nutzen sie, um Ihnen den Report zu senden und uns einmal bei Ihnen zu melden. Details finden Sie in der <a href="https://www.zen-day.ai/datenschutz" target="_blank" rel="noopener">Datenschutzerklärung</a>.</p></details>
+          <details><summary>Ersetzt der Vergleich ein internes Audit?</summary><p>Nein. Er ist eine Selbsteinschätzung und zeigt, wo Sie genauer hinschauen sollten. Anforderungen können je Bundesland abweichen.</p></details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABSCHLUSS-CTA -->
+  <section class="zd-sektion zd-sektion--dunkel">
+    <div class="zd-container zd-container--schmal zd-mitte zd-stack">
+      <h2>Sehen Sie, wo Ihre Standorte auseinanderlaufen.</h2>
+      <p>10 Standards, alle Standorte, eine Ampel je Standort und Ihr Report, wo Sie zuerst ansetzen.</p>
+      <div class="zd-reihe zd-reihe--mitte zd-reihe--stapeln"><button type="button" class="zd-btn zd-btn--primaer zd-btn--gross js-start">Standort-Vergleich starten</button></div>
+    </div>
+  </section>
+</div>
+
+<!-- ======================= APP ======================= -->
+<div class="bc-app" id="check" hidden>
+  <div class="zd-container zd-container--schmal">
+
+    <!-- Schritt 1: Standorte -->
+    <section id="ansicht-standorte" class="zd-stack zd-stack--weit" hidden>
+      <div class="zd-stack">
+        <span class="zd-eyebrow">Schritt 1 von 2</span>
+        <h2 id="standorte-titel" tabindex="-1">Welche Standorte vergleichen Sie?</h2>
+        <p>Geben Sie 2 bis 10 Standorte an. Namen sind optional, sie erscheinen nur in Ihrem Ergebnis.</p>
+      </div>
+      <div class="sv-orte" id="orte"></div>
+      <div class="bc-aktionen">
+        <button type="button" class="zd-btn zd-btn--sekundaer zd-btn--klein" id="btn-ort-plus">+ Standort hinzufügen</button>
+      </div>
+      <div class="zd-reihe zd-reihe--stapeln zd-reihe--zwischen">
+        <button type="button" class="zd-btn zd-btn--link" id="btn-orte-zurueck">← Zur Übersicht</button>
+        <button type="button" class="zd-btn zd-btn--primaer" id="btn-orte-weiter">Weiter zu den Standards</button>
+      </div>
+    </section>
+
+    <!-- Schritt 2: Standards -->
+    <section id="ansicht-frage" class="zd-stack zd-stack--weit" hidden>
+      <div class="zd-stack zd-stack--eng">
+        <div class="bc-meta">
+          <span class="zd-badge zd-badge--blau" id="frage-bereich">Bereich</span>
+          <span id="frage-zaehler">Standard 1 von 10</span>
+        </div>
+        <div class="bc-fortschritt" role="progressbar" aria-label="Fortschritt" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" id="fortschritt"><span id="fortschritt-balken"></span></div>
+      </div>
+      <div class="zd-stack">
+        <h2 class="bc-frage" id="frage-text" tabindex="-1">…</h2>
+        <p class="sv-standard-text"><b>Der Standard:</b> <span id="frage-standard"></span></p>
+      </div>
+      <div class="sv-legende" aria-hidden="true">
+        <span><b>Standard</b> zentrale Vorlage, umgesetzt</span>
+        <span><b>Eigene Lösung</b> geregelt, aber anders</span>
+        <span><b>Fehlt</b> nicht vorhanden oder veraltet</span>
+        <span><b>Unklar</b> weiß ich nicht</span>
+      </div>
+      <div class="sv-alle" id="alle-setzen" aria-label="Antwort für alle Standorte übernehmen">
+        <span>Für alle Standorte:</span>
+      </div>
+      <div class="sv-zeilen" id="zeilen"></div>
+      <p class="zd-hinweis zd-hinweis--warnung" id="frage-fehler" role="alert" hidden>Bitte wählen Sie für jeden Standort eine Antwort.</p>
+      <details class="bc-warum" id="frage-warum">
+        <summary>Warum sollte das an jedem Standort gleich sein?</summary>
+        <div>
+          <p id="frage-hilfe"></p>
+          <p class="bc-grundlage">Grundlage: <span id="frage-grundlage"></span></p>
+        </div>
+      </details>
+      <div class="zd-reihe zd-reihe--stapeln zd-reihe--zwischen">
+        <button type="button" class="zd-btn zd-btn--link" id="btn-zurueck">← Zurück</button>
+        <button type="button" class="zd-btn zd-btn--primaer" id="btn-weiter">Weiter</button>
+      </div>
+    </section>
+
+    <!-- Ergebnis -->
+    <section id="ansicht-ergebnis" class="zd-stack zd-stack--weit" hidden>
+      <div class="zd-stack">
+        <span class="zd-eyebrow">Ihr Ergebnis</span>
+        <h2 id="ergebnis-titel" tabindex="-1">…</h2>
+        <p class="zd-lead" id="ergebnis-text"></p>
+      </div>
+      <div class="bc-kennzahlen">
+        <div class="zd-kennzahl"><span class="zd-kennzahl__wert" id="kz-einheitlich">0</span><span class="zd-kennzahl__label">Standards überall gleich</span></div>
+        <div class="zd-kennzahl"><span class="zd-kennzahl__wert" id="kz-quote">0 %</span><span class="zd-kennzahl__label">aller Felder auf Standard</span></div>
+        <div class="zd-kennzahl"><span class="zd-kennzahl__wert" id="kz-rot">0</span><span class="zd-kennzahl__label">Standorte auf Rot</span></div>
+      </div>
+
+      <div class="zd-stack">
+        <h3 class="zd-h4">Ampel je Standort</h3>
+        <ul class="bc-ampel-liste" id="ampel-liste"></ul>
+      </div>
+
+      <div class="zd-stack">
+        <h3 class="zd-h4">Übersicht: Standards × Standorte</h3>
+        <div class="sv-matrix-box">
+          <div class="sv-matrix-scroll" tabindex="0" role="region" aria-label="Übersicht aller Standards je Standort">
+            <table class="sv-matrix" id="matrix"></table>
+          </div>
+          <div class="sv-matrix-legende sv-legende">
+            <span><i class="sv-zelle" data-wert="standard"></i>Standard</span>
+            <span><i class="sv-zelle" data-wert="eigen"></i>Eigene Lösung</span>
+            <span><i class="sv-zelle" data-wert="fehlt"></i>Fehlt</span>
+            <span><i class="sv-zelle" data-wert="unklar"></i>Unklar</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="zd-formular-box" id="report-box">
+        <h3>Ihr Standort-Report</h3>
+        <p>Wo Sie zuerst vereinheitlichen sollten, was jeder Standort konkret nachziehen muss und auf welcher Rechtsgrundlage. Direkt hier auf der Seite und per E-Mail.</p>
+        <form class="zd-formular" id="report-formular" novalidate>
+          <div class="zd-grid zd-grid--2">
+            <div class="zd-feld"><label for="f-vorname">Vorname<span class="zd-pflicht">*</span></label><input class="zd-input" id="f-vorname" name="vorname" autocomplete="given-name" required></div>
+            <div class="zd-feld"><label for="f-nachname">Nachname<span class="zd-pflicht">*</span></label><input class="zd-input" id="f-nachname" name="nachname" autocomplete="family-name" required></div>
+          </div>
+          <div class="zd-grid zd-grid--2">
+            <div class="zd-feld">
+              <label for="f-rolle">Ihre Rolle</label>
+              <select class="zd-select" id="f-rolle" name="rolle">
+                <option value="Geschäftsführung/Inhaber:in">Geschäftsführung / Inhaber:in</option>
+                <option value="Operative Leitung/COO">Operative Leitung / COO</option>
+                <option value="Zentrale QM-Leitung">Zentrale QM-Leitung</option>
+                <option value="Standortleitung/Praxismanagement">Standortleitung / Praxismanagement</option>
+                <option value="Andere">Andere</option>
+              </select>
+            </div>
+            <div class="zd-feld">
+              <label for="f-standorte">Standorte insgesamt</label>
+              <select class="zd-select" id="f-standorte" name="standorte_gesamt">
+                <option value="2">2</option>
+                <option value="3–5">3 bis 5</option>
+                <option value="6–10">6 bis 10</option>
+                <option value="über 10">mehr als 10</option>
+              </select>
+            </div>
+          </div>
+          <div class="zd-grid zd-grid--2">
+            <div class="zd-feld">
+              <label for="f-email">E-Mail<span class="zd-pflicht">*</span></label>
+              <input class="zd-input" id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required>
+              <span class="zd-feld__fehler" id="f-email-fehler" hidden>Bitte geben Sie eine gültige E-Mail-Adresse ein.</span>
+            </div>
+            <div class="zd-feld">
+              <label for="f-telefon">Telefon<span class="zd-pflicht">*</span></label>
+              <input class="zd-input" id="f-telefon" name="telefon" type="tel" autocomplete="tel" inputmode="tel" required>
+              <span class="zd-feld__hilfe">Für Rückfragen zu Ihrem Report.</span>
+            </div>
+          </div>
+          <div class="zd-sr-only" aria-hidden="true"><label for="f-website">Website</label><input id="f-website" name="website" tabindex="-1" autocomplete="off"></div>
+          <label class="zd-check">
+            <input type="checkbox" id="f-einwilligung" name="einwilligung" required>
+            <span>Ich möchte den Standort-Report per E-Mail erhalten und bin einverstanden, dass zenday mich dazu kontaktiert. Hinweise in der <a href="https://www.zen-day.ai/datenschutz" target="_blank" rel="noopener">Datenschutzerklärung</a>.</span>
+          </label>
+          <label class="zd-check">
+            <input type="checkbox" id="f-tipps" name="tipps">
+            <span>Ich möchte gelegentlich QM-Tipps für Praxen mit mehreren Standorten per E-Mail erhalten (jederzeit abbestellbar).</span>
+          </label>
+          <p class="zd-hinweis zd-hinweis--warnung" id="formular-fehler" role="alert" hidden></p>
+          <button type="submit" class="zd-btn zd-btn--primaer zd-btn--voll" id="btn-senden">Report anzeigen und senden</button>
+        </form>
+      </div>
+
+      <div class="zd-stack zd-stack--weit" id="danke" hidden>
+        <p class="zd-hinweis zd-hinweis--erfolg" id="danke-hinweis" role="status"></p>
+        <div class="zd-karte zd-stack">
+          <div class="zd-reihe zd-reihe--zwischen">
+            <h3 class="zd-h4">Wo Sie zuerst vereinheitlichen</h3>
+            <button type="button" class="zd-btn zd-btn--sekundaer zd-btn--klein" id="btn-drucken">Drucken / als PDF speichern</button>
+          </div>
+          <div class="bc-fragen" id="prioritaeten"></div>
+        </div>
+        <div class="zd-karte zd-stack">
+          <h3 class="zd-h4">Was jeder Standort nachziehen sollte</h3>
+          <div class="zd-stack" id="je-standort"></div>
+        </div>
+        <div class="zd-karte zd-karte--akzent zd-stack">
+          <h3>Ein QM für alle Standorte, mit lokalen Angaben</h3>
+          <p>In 15 Minuten zeigen wir Ihnen an Ihrem Ergebnis, wie Sie mit zenday an jedem Standort dieselben Dokumente nutzen, mit den eigenen Verantwortlichen und Geräten über Smart Fields. Und wir besprechen, wie ein Start mit einem Pilotstandort aussieht. Gruppenfunktionen für Verbünde wie der Status je Standort sind in Planung, als Pilot gestalten Sie sie mit.</p>
+          <div><a class="zd-btn zd-btn--primaer" id="btn-demo" href="https://calendly.com/digitalesqm/demo-praesentation" target="_blank" rel="noopener">15-Minuten-Gespräch buchen</a></div>
+        </div>
+      </div>
+
+      <div class="bc-aktionen">
+        <button type="button" class="zd-btn zd-btn--link" id="btn-aendern">Antworten ändern</button>
+        <button type="button" class="zd-btn zd-btn--link" id="btn-neu">Vergleich neu starten</button>
+      </div>
+      <p class="bc-hinweis-rechtlich">Selbsteinschätzung, keine Rechtsberatung und kein internes Audit. Anforderungen können je Bundesland, Praxisgröße und Ausstattung abweichen.</p>
+    </section>
+  </div>
+</div>
+</main>
+
+<footer class="zd-footer">
+  <div class="zd-container">
+    <a class="zd-wortmarke" href="https://www.zen-day.ai/"><b>zen</b><span>day</span></a>
+    <p class="zd-mt-4">Digitales QM speziell für Zahnarztpraxen. Ventria GmbH, Malkastenstraße 8, 40211 Düsseldorf.</p>
+    <div class="zd-footer__unten">
+      <span>© 2026 Ventria GmbH</span>
+      <ul class="zd-footer__links">
+        <li><a href="https://www.zen-day.ai/impressum" target="_blank" rel="noopener">Impressum</a></li>
+        <li><a href="https://www.zen-day.ai/datenschutz" target="_blank" rel="noopener">Datenschutz</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<div class="zd-cta-leiste" id="cta-leiste"><button type="button" class="zd-btn zd-btn--primaer js-start">Standort-Vergleich starten</button></div>
+
+<script src="/zenday.js?v=0.5.1" defer></script>
+<script>
+// Hero-Video: startet stumm, wenn sichtbar; Ton-Button; meldet Start, 50 % und 100 % an den Meta Pixel (falls geladen)
+(function () {
+  var v = document.getElementById('lp-erklaervideo'), ton = document.getElementById('lp-ton');
+  if (!v) return;
+  var ruhig = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var gemeldet = {};
+  var melden = function (schritt) {
+    if (gemeldet[schritt]) return; gemeldet[schritt] = true;
+    if (typeof window.fbq === 'function') window.fbq('trackCustom', 'Video' + schritt, { content_name: 'standort-vergleich' });
+  };
+  if (ruhig) { v.controls = true; }
+  else if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (eintraege) {
+      eintraege.forEach(function (e) {
+        if (e.isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+        else v.pause();
+      });
+    }, { threshold: 0.5 }).observe(v);
+  }
+  ton.addEventListener('click', function () {
+    v.muted = !v.muted;
+    ton.setAttribute('aria-pressed', String(!v.muted));
+    ton.setAttribute('aria-label', v.muted ? 'Ton einschalten' : 'Ton ausschalten');
+    if (!v.muted && v.paused) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+  });
+  document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('.js-start, #btn-fortsetzen')) v.pause(); });
+  v.addEventListener('play', function () { melden('Start'); });
+  v.addEventListener('timeupdate', function () {
+    if (!v.duration) return;
+    var anteil = v.currentTime / v.duration;
+    if (anteil >= 0.5) melden('50');
+    if (anteil >= 0.97) melden('100');
+  });
+})();
+</script>
+<script>
+(function () {
+  /* ===================== KONFIGURATION ===================== */
+  // Zapier „Catch Hook“ wie Übernahme-Check (Sheet „FB Leads“, Slack #leads, E-Mail aus report_html). Leer = Vorschau ohne Versand.
+  var WEBHOOK_URL = 'https://hooks.zapier.com/hooks/catch/5504389/CAjYzJVj0W6huP7Gl/';
+  var DEMO_URL = 'https://calendly.com/digitalesqm/demo-praesentation';
+  var SLUG = 'standort-vergleich';
+  var MIN_ORTE = 2, MAX_ORTE = 10;
+
+  /* ===================== INHALT ===================== */
+  var STANDARDS = [
+    { id: 's1', kurz: 'QM-Handbuch', bereich: 'Organisation',
+      frage: 'QM-Handbuch und Dokumentenlenkung',
+      standard: 'Alle Standorte arbeiten mit derselben, zentral freigegebenen Version des QM-Handbuchs. Alte Fassungen sind eingezogen.',
+      hilfe: 'Gibt es mehrere Versionen, weiß niemand sicher, welche gilt. Bei einer Begehung zählt, was am Standort ausliegt.',
+      grundlage: 'QM-Richtlinie G-BA (§ 4 Abs. 1: Regelung von Verantwortlichkeiten, Prozessbeschreibungen; § 5 Dokumentation)',
+      massnahme: 'Eine Vorlage zentral freigeben, an jedem Standort einführen und alte Fassungen einziehen. Änderungen nur noch über die Zentrale.',
+      zenday: 'Dieselben Dokumente an jedem Standort, Updates durch das zenday-Team erreichen alle Standorte.' },
+    { id: 's2', kurz: 'Hygieneplan', bereich: 'Hygiene',
+      frage: 'Hygieneplan und Reinigungs-/Desinfektionsplan',
+      standard: 'Jeder Standort hat einen aktuellen Hygieneplan nach derselben Vorlage, angepasst an Räume, Produkte und Geräte vor Ort.',
+      hilfe: 'Der Hygieneplan ist bei Begehungen eines der ersten Dokumente, nach denen gefragt wird. Eigene Fassungen veralten meist unbemerkt.',
+      grundlage: 'TRBA 250, Hygieneverordnung des Landes, KRINKO-Empfehlungen, QM-Richtlinie G-BA (§ 4 Abs. 2 Hygienemanagement)',
+      massnahme: 'Zentrale Vorlage festlegen, Standortangaben (Produkte, Räume, Verantwortliche) je Standort eintragen, jährliche Prüfung als feste Aufgabe.',
+      zenday: 'Hygieneplan als Vorlage, Standortdaten über Smart Fields eingesetzt.' },
+    { id: 's3', kurz: 'Aufbereitung', bereich: 'Hygiene',
+      frage: 'Arbeitsanweisungen zur Aufbereitung von Medizinprodukten',
+      standard: 'Aufbereitung, Risikoeinstufung und Chargenfreigabe sind an allen Standorten nach denselben Arbeitsanweisungen geregelt, mit den Geräten und Programmen vor Ort.',
+      hilfe: 'Aufbereitung gilt nur mit validierten, dokumentierten Verfahren als ordnungsgemäß. Unterschiedliche Abläufe erschweren Vertretungen zwischen Standorten.',
+      grundlage: '§ 8 MPBetreibV, KRINKO-/BfArM-Empfehlung',
+      massnahme: 'Arbeitsanweisungen zentral festlegen, je Standort mit den eigenen Geräten und Programmen ergänzen, Team unterweisen.',
+      zenday: 'Arbeitsanweisungen zur Aufbereitung mit Ihren Geräten je Standort über Smart Fields.' },
+    { id: 's4', kurz: 'Gerätefristen', bereich: 'Geräte',
+      frage: 'Bestandsverzeichnis und Prüffristen der Geräte',
+      standard: 'Alle Geräte aller Standorte stehen im selben System mit Prüfplan: STK, MTK, Validierung, Elektroprüfung, jeweils mit Fälligkeit und Nachweis.',
+      hilfe: 'Laufen die Fristen in eigenen Listen, sieht die Zentrale nicht, was an welchem Standort überfällig ist.',
+      grundlage: '§§ 8, 12–15 MPBetreibV, DGUV Vorschrift 3',
+      massnahme: 'Bestandsverzeichnisse zusammenführen, für jedes Gerät Fälligkeit und verantwortliche Person eintragen, überfällige Prüfungen sofort beauftragen.',
+      zenday: 'Geräteeinträge je Standort mit Fristen. Der Smart Fill Service legt Geräte und Geräteaufgaben beim Onboarding an.' },
+    { id: 's5', kurz: 'Röntgen', bereich: 'Geräte',
+      frage: 'Konstanzprüfung und Unterlagen im Röntgen',
+      standard: 'Konstanzprüfungen laufen an allen Standorten im selben Rhythmus, Abnahme- und Sachverständigenberichte liegen nach derselben Ablage vor.',
+      hilfe: 'Die Zahnärztliche Stelle fordert die Unterlagen standortbezogen an. Lücken fallen dann pro Standort auf.',
+      grundlage: '§§ 88, 115, 116, 130 StrlSchV',
+      massnahme: 'Einheitlichen Prüfrhythmus und eine Ablage festlegen, Verantwortliche je Standort benennen, fehlende Protokolle nachholen.',
+      zenday: 'Konstanzprüfung als wiederkehrende Aufgabe mit Prüfliste je Standort.' },
+    { id: 's6', kurz: 'Unterweisungen', bereich: 'Personal',
+      frage: 'Jährliche Pflichtunterweisungen',
+      standard: 'Alle Standorte unterweisen nach demselben Jahresplan mit denselben Inhalten. Jeder Nachweis ist unterschrieben und auffindbar.',
+      hilfe: 'Ohne Unterschrift gibt es keinen Nachweis. Unterschiedliche Rhythmen führen dazu, dass einzelne Standorte Fristen reißen.',
+      grundlage: '§ 12 ArbSchG, § 4 DGUV Vorschrift 1, § 63 StrlSchV, § 4 Abs. 3 MPBetreibV',
+      massnahme: 'Einen Unterweisungsplan für alle Standorte festlegen, Termine je Standort verteilen, Nachweise zentral ablegen.',
+      zenday: 'Pflichtunterweisungen automatisch verteilen, Nachweis per digitaler Unterschrift.' },
+    { id: 's7', kurz: 'Gefährdungsbeurteilung', bereich: 'Arbeitsschutz',
+      frage: 'Gefährdungsbeurteilung und Betriebsanweisungen',
+      standard: 'Jeder Standort hat eine dokumentierte Gefährdungsbeurteilung nach derselben Methode, mit Maßnahmen und Betriebsanweisungen.',
+      hilfe: 'Die Gefährdungsbeurteilung ist je Arbeitsstätte zu erstellen. Eine gemeinsame Methode macht sie vergleichbar und leichter aktuell zu halten.',
+      grundlage: '§§ 5, 6 ArbSchG, § 6 GefStoffV, § 3 BetrSichV',
+      massnahme: 'Methode und Vorlage zentral festlegen, je Standort durchführen, Maßnahmen mit Frist und Verantwortlicher nachverfolgen.',
+      zenday: 'Gefährdungsbeurteilungen als Vorlagen je Arbeitsbereich, Maßnahmen als Aufgaben.' },
+    { id: 's8', kurz: 'Notfall', bereich: 'Notfall',
+      frage: 'Notfallmanagement',
+      standard: 'Notfallplan, Ersthelfer, Prüfung des Notfallkoffers und Notfallübungen sind an allen Standorten gleich geregelt.',
+      hilfe: 'Wer an mehreren Standorten arbeitet, muss im Notfall überall gleich handeln können. Abgelaufene Notfallmedikamente fallen sonst erst im Ernstfall auf.',
+      grundlage: '§ 10 ArbSchG, §§ 24–26 DGUV Vorschrift 1, QM-Richtlinie G-BA (§ 4 Abs. 2 Notfallmanagement)',
+      massnahme: 'Einen Notfallplan für alle Standorte festlegen, Ersthelfer je Standort benennen, Prüfung des Notfallkoffers als monatliche Aufgabe.',
+      zenday: 'Notfallplan als Vorlage, Kontrolle des Notfallkoffers als wiederkehrende Aufgabe je Standort.' },
+    { id: 's9', kurz: 'Einarbeitung', bereich: 'Personal',
+      frage: 'Einarbeitung neuer Mitarbeitender',
+      standard: 'Neue Mitarbeitende werden an jedem Standort nach demselben Einarbeitungsplan eingearbeitet, inklusive Erstunterweisungen vor Arbeitsaufnahme.',
+      hilfe: 'Ohne gemeinsamen Plan lernen Neue „wie wir das hier machen“. Wechselt jemand den Standort, fängt die Einarbeitung von vorn an.',
+      grundlage: '§ 12 ArbSchG, § 4 Abs. 3 MPBetreibV, QM-Richtlinie G-BA (§ 3 Mitarbeiterorientierung)',
+      massnahme: 'Einen Einarbeitungsplan mit Checkliste für alle Standorte festlegen, Patenschaft je Standort benennen.',
+      zenday: 'Einarbeitung als Aufgabenpaket, Erstunterweisungen per digitaler Unterschrift.' },
+    { id: 's10', kurz: 'Datenschutz', bereich: 'Datenschutz',
+      frage: 'Datenschutz-Grundlagen',
+      standard: 'Verzeichnis der Verarbeitungstätigkeiten, Verpflichtung auf Vertraulichkeit und Datenschutz-Schulung sind für alle Standorte gleich geregelt.',
+      hilfe: 'Der Verbund ist für alle Standorte verantwortlich. Abweichende Regeln an einzelnen Standorten sind schwer nachzuweisen.',
+      grundlage: 'Art. 5, 30, 32 DSGVO, § 203 StGB, QM-Richtlinie G-BA (§ 3 Informationssicherheit und Datenschutz)',
+      massnahme: 'Ein Verzeichnis und eine Verpflichtungserklärung für alle Standorte, jährliche Schulung für alle Teams.',
+      zenday: 'Datenschutz-Dokumente als Vorlage, Schulung als Pflichtunterweisung mit Nachweis.' }
+  ];
+
+  var ANTWORTEN = [
+    { id: 'standard', label: 'Standard', punkte: 2 },
+    { id: 'eigen', label: 'Eigene Lösung', punkte: 1 },
+    { id: 'fehlt', label: 'Fehlt', punkte: 0 },
+    { id: 'unklar', label: 'Unklar', punkte: 0 }
+  ];
+  var ANTWORT_TEXT = { standard: 'Standard', eigen: 'Eigene Lösung', fehlt: 'Fehlt', unklar: 'Unklar' };
+  var STATUS_TEXT = { gruen: 'Auf Standard', gelb: 'Abweichungen', rot: 'Lücken' };
+
+  /* ===================== ZUSTAND ===================== */
+  var SPEICHER = 'zd-standort-vergleich-v1';
+  function leer() { return { orte: ['', '', ''], antworten: {}, index: 0 }; }
+  var zustand = leer();
+  var gesendet = false;
+  function laden() { try { var s = JSON.parse(localStorage.getItem(SPEICHER) || 'null'); if (s && s.orte && s.antworten) zustand = s; } catch (e) {} }
+  function speichern() { try { localStorage.setItem(SPEICHER, JSON.stringify(zustand)); } catch (e) {} }
+  function $(id) { return document.getElementById(id); }
+  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function ortName(i) { var n = (zustand.orte[i] || '').trim(); return n || 'Standort ' + (i + 1); }
+  function antwort(sid, i) { return (zustand.antworten[sid] || {})[i]; }
+  function standardKomplett(sid) { for (var i = 0; i < zustand.orte.length; i++) if (!antwort(sid, i)) return false; return true; }
+  function alleKomplett() { return STANDARDS.every(function (s) { return standardKomplett(s.id); }); }
+  function begonnen() { return Object.keys(zustand.antworten).length > 0; }
+
+  /* ===================== ANSICHTEN ===================== */
+  var ANSICHTEN = ['start', 'standorte', 'frage', 'ergebnis'];
+  function zeige(name) {
+    ANSICHTEN.forEach(function (a) { $('ansicht-' + a).hidden = a !== name; });
+    var landing = name === 'start';
+    $('check').hidden = landing;
+    $('cta-leiste').hidden = !landing;
+    document.body.classList.toggle('zd-mit-cta-leiste', landing);
+    document.querySelectorAll('.zd-header .js-start').forEach(function (b) { b.hidden = !landing; });
+    window.scrollTo(0, 0);
+  }
+
+  function startListe() {
+    $('standard-liste').innerHTML = STANDARDS.map(function (s) {
+      return '<li><div><strong>' + esc(s.frage) + '</strong><span>' + esc(s.bereich) + '</span></div></li>';
+    }).join('');
+    $('btn-fortsetzen').hidden = !(begonnen() && !alleKomplett());
+  }
+
+  /* ----- Schritt 1: Standorte ----- */
+  function orteZeigen() {
+    var box = $('orte');
+    box.innerHTML = zustand.orte.map(function (n, i) {
+      return '<div class="sv-ort"><div class="zd-feld"><label class="zd-sr-only" for="ort-' + i + '">Name Standort ' + (i + 1) + '</label>' +
+        '<input class="zd-input" id="ort-' + i + '" data-ort="' + i + '" value="' + esc(n) + '" placeholder="Standort ' + (i + 1) + ' (z. B. Ort oder Stadtteil)" maxlength="40" autocomplete="off"></div>' +
+        '<button type="button" class="sv-entfernen" data-weg="' + i + '" aria-label="Standort ' + (i + 1) + ' entfernen"' + (zustand.orte.length <= MIN_ORTE ? ' disabled' : '') + '>×</button></div>';
+    }).join('');
+    $('btn-ort-plus').hidden = zustand.orte.length >= MAX_ORTE;
+    zeige('standorte');
+    $('standorte-titel').focus({ preventScroll: true });
+  }
+  function ortEntfernen(i) {
+    if (zustand.orte.length <= MIN_ORTE) return;
+    zustand.orte.splice(i, 1);
+    // Antworten der folgenden Standorte nachrücken
+    STANDARDS.forEach(function (s) {
+      var a = zustand.antworten[s.id]; if (!a) return;
+      var neu = {};
+      Object.keys(a).forEach(function (k) { var n = +k; if (n < i) neu[n] = a[k]; else if (n > i) neu[n - 1] = a[k]; });
+      zustand.antworten[s.id] = neu;
+    });
+    speichern(); orteZeigen();
+  }
+
+  /* ----- Schritt 2: Standards ----- */
+  function frageZeigen(i) {
+    zustand.index = Math.max(0, Math.min(STANDARDS.length - 1, i));
+    var s = STANDARDS[zustand.index];
+    $('frage-bereich').textContent = s.bereich;
+    $('frage-zaehler').textContent = 'Standard ' + (zustand.index + 1) + ' von ' + STANDARDS.length;
+    $('fortschritt').setAttribute('aria-valuenow', String(zustand.index));
+    $('fortschritt-balken').style.width = (zustand.index / STANDARDS.length * 100) + '%';
+    $('frage-text').textContent = s.frage;
+    $('frage-standard').textContent = s.standard;
+    $('frage-hilfe').textContent = s.hilfe;
+    $('frage-grundlage').textContent = s.grundlage;
+    $('frage-warum').open = false;
+    $('frage-fehler').hidden = true;
+    $('alle-setzen').innerHTML = '<span>Für alle Standorte:</span>' + ANTWORTEN.map(function (a) {
+      return '<button type="button" data-alle="' + a.id + '">' + a.label + '</button>';
+    }).join('');
+    $('zeilen').innerHTML = zustand.orte.map(function (_, o) {
+      var gewaehlt = antwort(s.id, o);
+      return '<fieldset class="sv-zeile"><legend>' + esc(ortName(o)) + '</legend><div class="sv-optionen">' +
+        ANTWORTEN.map(function (a) {
+          return '<label class="sv-option" data-wert="' + a.id + '"><input type="radio" name="o' + o + '" value="' + a.id + '" data-ort="' + o + '"' + (gewaehlt === a.id ? ' checked' : '') + '><span>' + a.label + '</span></label>';
+        }).join('') + '</div></fieldset>';
+    }).join('');
+    $('btn-zurueck').textContent = '← Zurück';
+    $('btn-weiter').textContent = zustand.index === STANDARDS.length - 1 ? 'Ergebnis anzeigen' : 'Weiter';
+    zeige('frage');
+    $('frage-text').focus({ preventScroll: true });
+    speichern();
+  }
+  function setzen(o, wert) {
+    var s = STANDARDS[zustand.index];
+    zustand.antworten[s.id] = zustand.antworten[s.id] || {};
+    zustand.antworten[s.id][o] = wert;
+    speichern();
+  }
+  function weiter() {
+    var s = STANDARDS[zustand.index];
+    var fehlend = [];
+    zustand.orte.forEach(function (_, o) { if (!antwort(s.id, o)) fehlend.push(o); });
+    Array.prototype.forEach.call($('zeilen').children, function (fs, o) { fs.setAttribute('data-fehlt', String(fehlend.indexOf(o) > -1)); });
+    if (fehlend.length) { $('frage-fehler').hidden = false; $('zeilen').children[fehlend[0]].scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
+    if (zustand.index < STANDARDS.length - 1) { frageZeigen(zustand.index + 1); return; }
+    for (var k = 0; k < STANDARDS.length; k++) if (!standardKomplett(STANDARDS[k].id)) { frageZeigen(k); return; }
+    ergebnisZeigen();
+  }
+
+  /* ===================== AUSWERTUNG ===================== */
+  // Ampel je Standort (10 Standards, max. 20 Punkte):
+  //   Rot  = mind. 2× „Fehlt“ oder höchstens 10 Punkte
+  //   Grün = mind. 9× „Standard“, kein „Fehlt“, kein „Unklar“
+  //   sonst Gelb
+  function auswerten() {
+    var n = zustand.orte.length;
+    var orte = zustand.orte.map(function (_, o) {
+      var punkte = 0, zaehl = { standard: 0, eigen: 0, fehlt: 0, unklar: 0 }, abw = [];
+      STANDARDS.forEach(function (s) {
+        var a = antwort(s.id, o) || 'unklar';
+        zaehl[a]++;
+        punkte += ANTWORTEN.filter(function (x) { return x.id === a; })[0].punkte;
+        if (a !== 'standard') abw.push({ standard: s, antwort: a });
+      });
+      var status = (zaehl.fehlt >= 2 || punkte <= 10) ? 'rot' : ((zaehl.standard >= 9 && !zaehl.fehlt && !zaehl.unklar) ? 'gruen' : 'gelb');
+      var rang = { fehlt: 0, unklar: 1, eigen: 2 };
+      abw.sort(function (a, b) { return rang[a.antwort] - rang[b.antwort]; });
+      return { index: o, name: ortName(o), punkte: punkte, zaehl: zaehl, status: status, abweichungen: abw };
+    });
+    var felder = 0, aufStandard = 0;
+    var standards = STANDARDS.map(function (s) {
+      var z = { standard: 0, eigen: 0, fehlt: 0, unklar: 0 }, wo = [];
+      zustand.orte.forEach(function (_, o) {
+        var a = antwort(s.id, o) || 'unklar'; z[a]++; felder++;
+        if (a === 'standard') aufStandard++; else wo.push({ ort: ortName(o), antwort: a });
+      });
+      var gewicht = (z.fehlt + z.unklar) * 2 + z.eigen;
+      return { standard: s, zaehl: z, wo: wo, einheitlich: z.standard === n, gewicht: gewicht };
+    });
+    var prioritaeten = standards.filter(function (x) { return !x.einheitlich; }).sort(function (a, b) { return b.gewicht - a.gewicht; });
+    return {
+      orte: orte, standards: standards, prioritaeten: prioritaeten,
+      einheitlich: standards.filter(function (x) { return x.einheitlich; }).length,
+      quote: felder ? Math.round(aufStandard / felder * 100) : 0,
+      rot: orte.filter(function (o) { return o.status === 'rot'; }).length
+    };
+  }
+
+  function ergebnisZeigen() {
+    var e = auswerten();
+    $('kz-einheitlich').textContent = e.einheitlich + '/10';
+    $('kz-quote').textContent = e.quote + ' %';
+    $('kz-rot').textContent = e.rot;
+    var titel, text;
+    if (e.einheitlich === STANDARDS.length) {
+      titel = 'Alle 10 Standards sind an jedem Standort gleich umgesetzt.';
+      text = 'Eine starke Basis. Der Report zeigt, wie Sie diesen Stand halten, wenn Personal wechselt oder ein Standort dazukommt.';
+    } else if (e.rot > 0) {
+      titel = e.einheitlich + ' von 10 Standards ' + (e.einheitlich === 1 ? 'ist' : 'sind') + ' überall gleich, ' + e.rot + (e.rot === 1 ? ' Standort steht' : ' Standorte stehen') + ' auf Rot.';
+      text = 'An diesen Standorten fehlen Grundlagen. Dort sollten Sie zuerst ansetzen, bevor Sie Varianten angleichen.';
+    } else {
+      titel = e.einheitlich + ' von 10 Standards ' + (e.einheitlich === 1 ? 'ist' : 'sind') + ' überall gleich.';
+      text = 'Keine Lücken auf Rot, aber Ihre Standorte gehen bei ' + (10 - e.einheitlich) + (10 - e.einheitlich === 1 ? ' Standard' : ' Standards') + ' eigene Wege. Das kostet Zeit bei Vertretungen und bei der Einarbeitung.';
+    }
+    $('ergebnis-titel').textContent = titel;
+    $('ergebnis-text').textContent = text;
+
+    $('ampel-liste').innerHTML = e.orte.map(function (o) {
+      return '<li><span class="bc-lampe" data-status="' + o.status + '" role="img" aria-label="Ampel ' + STATUS_TEXT[o.status] + '"><i></i><i></i><i></i></span>' +
+        '<div><div class="bc-ampel-kopf"><strong>' + esc(o.name) + '</strong><span class="zd-badge zd-badge--' + ({ rot: 'koralle', gelb: 'gelb', gruen: 'tuerkis' })[o.status] + '">' + STATUS_TEXT[o.status] + '</span></div>' +
+        '<span class="zd-klein">' + o.zaehl.standard + ' von 10 auf Standard' +
+        (o.zaehl.eigen ? ' · ' + o.zaehl.eigen + ' eigene Lösung' + (o.zaehl.eigen === 1 ? '' : 'en') : '') +
+        (o.zaehl.fehlt ? ' · ' + o.zaehl.fehlt + ' fehlt' : '') +
+        (o.zaehl.unklar ? ' · ' + o.zaehl.unklar + ' unklar' : '') + '</span>' +
+        '<div class="sv-mini" aria-hidden="true">' + STANDARDS.map(function (s) { return '<i data-wert="' + (antwort(s.id, o.index) || 'unklar') + '"></i>'; }).join('') + '</div></div></li>';
+    }).join('');
+
+    var kopf = '<thead><tr><th scope="col">Standard</th>' + zustand.orte.map(function (_, o) { return '<th scope="col">' + esc(ortName(o)) + '</th>'; }).join('') + '<th scope="col">Gleich</th></tr></thead>';
+    var rumpf = '<tbody>' + e.standards.map(function (x) {
+      return '<tr><th scope="row">' + esc(x.standard.kurz) + '</th>' + zustand.orte.map(function (_, o) {
+        var a = antwort(x.standard.id, o) || 'unklar';
+        return '<td><span class="sv-zelle" data-wert="' + a + '" role="img" aria-label="' + ANTWORT_TEXT[a] + '"></span></td>';
+      }).join('') + '<td class="sv-quote">' + x.zaehl.standard + '/' + zustand.orte.length + '</td></tr>';
+    }).join('') + '</tbody>';
+    $('matrix').innerHTML = kopf + rumpf;
+
+    $('report-box').hidden = gesendet;
+    $('danke').hidden = !gesendet;
+    if (gesendet) reportZeigen(e);
+    zeige('ergebnis');
+    $('ergebnis-titel').focus({ preventScroll: true });
+  }
+
+  function woText(x) {
+    return x.wo.map(function (w) { return w.ort + ' (' + ANTWORT_TEXT[w.antwort] + ')'; }).join(', ');
+  }
+  function reportZeigen(e) {
+    $('prioritaeten').innerHTML = e.prioritaeten.length ? e.prioritaeten.map(function (x, i) {
+      var s = x.standard, hoch = x.zaehl.fehlt + x.zaehl.unklar > 0;
+      return '<div class="bc-frage-eintrag" data-schwere="' + (hoch ? 'hoch' : 'mittel') + '">' +
+        '<p class="zd-leise">' + (i + 1) + ' · ' + esc(s.bereich) + ' · ' + x.zaehl.standard + ' von ' + zustand.orte.length + ' Standorten auf Standard</p>' +
+        '<p class="bc-zitat">' + esc(s.frage) + '</p>' +
+        '<p><b>Abweichend:</b> ' + esc(woText(x)) + '</p>' +
+        '<p><b>So vereinheitlichen:</b> ' + esc(s.massnahme) + '</p>' +
+        '<p class="zd-leise">Grundlage: ' + esc(s.grundlage) + '</p>' +
+        '<p class="bc-loesung"><b>In zenday:</b> ' + esc(s.zenday) + '</p></div>';
+    }).join('') : '<p>Alle 10 Standards sind an jedem Standort gleich umgesetzt. Halten Sie den Stand mit festen Prüfterminen und klaren Verantwortlichen je Standort.</p>';
+
+    $('je-standort').innerHTML = e.orte.map(function (o) {
+      return '<div class="sv-ort-report"><div class="bc-ampel-kopf"><strong>' + esc(o.name) + '</strong><span class="zd-badge zd-badge--' + ({ rot: 'koralle', gelb: 'gelb', gruen: 'tuerkis' })[o.status] + '">' + STATUS_TEXT[o.status] + '</span></div>' +
+        (o.abweichungen.length ? '<ul>' + o.abweichungen.map(function (a) { return '<li><b>' + esc(a.standard.kurz) + '</b> (' + ANTWORT_TEXT[a.antwort] + '): ' + esc(a.standard.massnahme) + '</li>'; }).join('') + '</ul>'
+          : '<p class="zd-klein">Alle Standards umgesetzt. Dieser Standort taugt als Vorlage für die anderen.</p>') + '</div>';
+    }).join('');
+  }
+
+  /* ===================== REPORT FÜR DIE E-MAIL ===================== */
+  var FARBE = { rot: '#FF7A59', gelb: '#FFD23F', gruen: '#4FD8D0', standard: '#4FD8D0', eigen: '#FFD23F', fehlt: '#FF7A59', unklar: '#C8CAD0' };
+  function reportHtml(k, e) {
+    var h = '<div style="font-family:Arial,Helvetica,sans-serif;color:#2B2F38;max-width:640px;margin:0 auto;font-size:15px;line-height:1.55">';
+    h += '<p>Guten Tag ' + esc(k.vorname) + ' ' + esc(k.nachname) + ',</p>';
+    h += '<p>hier ist Ihr Report aus dem zenday Standort-Vergleich. ' + e.einheitlich + ' von 10 Standards sind an allen ' + zustand.orte.length + ' Standorten gleich umgesetzt, ' + e.quote + ' % aller Felder stehen auf Standard.</p>';
+    h += '<h3 style="font-size:17px;margin:24px 0 8px">Ampel je Standort</h3><table role="presentation" cellpadding="0" cellspacing="0" style="width:100%;border-collapse:collapse;margin:0 0 16px">';
+    e.orte.forEach(function (o) {
+      h += '<tr><td style="padding:8px 0;border-bottom:1px solid #E6E8EE;width:20px"><span style="display:inline-block;width:12px;height:12px;border-radius:6px;background:' + FARBE[o.status] + '"></span></td>' +
+        '<td style="padding:8px;border-bottom:1px solid #E6E8EE"><b>' + esc(o.name) + '</b></td>' +
+        '<td style="padding:8px 0;border-bottom:1px solid #E6E8EE;text-align:right">' + STATUS_TEXT[o.status] + ' · ' + o.zaehl.standard + '/10 Standard</td></tr>';
+    });
+    h += '</table>';
+    h += '<h3 style="font-size:17px;margin:24px 0 8px">Wo Sie zuerst vereinheitlichen</h3>';
+    e.prioritaeten.forEach(function (x, i) {
+      var s = x.standard, rand = (x.zaehl.fehlt + x.zaehl.unklar) ? '#FF7A59' : '#FFD23F';
+      h += '<div style="border-left:3px solid ' + rand + ';padding:4px 0 4px 12px;margin:0 0 16px">' +
+        '<span style="color:#6B6F78;font-size:13px">' + (i + 1) + ' · ' + esc(s.bereich) + ' · ' + x.zaehl.standard + ' von ' + zustand.orte.length + ' auf Standard</span><br>' +
+        '<b>' + esc(s.frage) + '</b><br>' +
+        '<span style="font-size:14px">Abweichend: ' + esc(woText(x)) + '</span><br>' +
+        '<span style="font-size:14px">So vereinheitlichen: ' + esc(s.massnahme) + '</span><br>' +
+        '<span style="color:#6B6F78;font-size:13px">' + esc(s.grundlage) + '</span><br>' +
+        '<span style="font-size:14px"><b style="color:#9B5CF6">In zenday:</b> ' + esc(s.zenday) + '</span></div>';
+    });
+    if (!e.prioritaeten.length) h += '<p>Alle 10 Standards sind an jedem Standort gleich umgesetzt.</p>';
+    h += '<h3 style="font-size:17px;margin:24px 0 8px">Was jeder Standort nachziehen sollte</h3>';
+    e.orte.forEach(function (o) {
+      h += '<p style="margin:12px 0 4px"><b>' + esc(o.name) + '</b> · ' + STATUS_TEXT[o.status] + '</p>';
+      h += o.abweichungen.length ? '<ul style="margin:0;padding-left:18px;font-size:14px">' + o.abweichungen.map(function (a) { return '<li>' + esc(a.standard.kurz) + ' (' + ANTWORT_TEXT[a.antwort] + ')</li>'; }).join('') + '</ul>' : '<p style="margin:0;font-size:14px">Alle Standards umgesetzt.</p>';
+    });
+    h += '<p style="margin-top:24px">In einem 15-minütigen Gespräch zeigen wir Ihnen an Ihrem Ergebnis, wie Sie mit zenday an jedem Standort dieselben Dokumente nutzen, mit den eigenen Verantwortlichen und Geräten über Smart Fields, und wie ein Start mit einem Pilotstandort aussieht:</p>';
+    h += '<p><a href="' + DEMO_URL + '" style="display:inline-block;background:#2B2F38;color:#ffffff;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:bold">15-Minuten-Gespräch buchen</a></p>';
+    h += '<p style="color:#6B6F78;font-size:12px;margin-top:24px">Selbsteinschätzung, keine Rechtsberatung und kein internes Audit. Anforderungen können je Bundesland abweichen.<br>Ventria GmbH · Malkastenstraße 8 · 40211 Düsseldorf · support@zen-day.de</p>';
+    return h + '</div>';
+  }
+  function reportText(k, e) {
+    var t = 'zenday Standort-Vergleich: ' + e.einheitlich + '/10 Standards überall gleich, ' + e.quote + ' % auf Standard\n\n';
+    e.orte.forEach(function (o) { t += o.name + ': ' + STATUS_TEXT[o.status] + ' (' + o.zaehl.standard + '/10 Standard)\n'; });
+    t += '\nZuerst vereinheitlichen:\n';
+    e.prioritaeten.forEach(function (x, i) { t += (i + 1) + '. ' + x.standard.frage + ' – abweichend: ' + woText(x) + '\n'; });
+    return t + '\nGespräch buchen: ' + DEMO_URL;
+  }
+
+  /* ===================== FORMULAR ===================== */
+  function wert(id) { return ($(id).value || '').trim(); }
+  function utm(name) { try { return new URLSearchParams(location.search).get(name) || ''; } catch (e) { return ''; } }
+
+  function absenden(ev) {
+    ev.preventDefault();
+    var fehler = $('formular-fehler');
+    fehler.hidden = true;
+    if (wert('f-website')) return; // Honeypot
+    var ok = true;
+    ['f-vorname', 'f-nachname', 'f-email', 'f-telefon'].forEach(function (id) {
+      var l = !wert(id); $(id).setAttribute('aria-invalid', String(l)); if (l) ok = false;
+    });
+    var mailOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(wert('f-email'));
+    $('f-email-fehler').hidden = mailOk || !wert('f-email');
+    if (!mailOk) { $('f-email').setAttribute('aria-invalid', 'true'); ok = false; }
+    if (!ok) { fehler.textContent = 'Bitte füllen Sie alle Pflichtfelder aus.'; fehler.hidden = false; return; }
+    if (!$('f-einwilligung').checked) { fehler.textContent = 'Bitte bestätigen Sie, dass Sie den Report per E-Mail erhalten möchten.'; fehler.hidden = false; return; }
+
+    var k = { vorname: wert('f-vorname'), nachname: wert('f-nachname'), rolle: $('f-rolle').value, standorte_gesamt: $('f-standorte').value, email: wert('f-email'), telefon: wert('f-telefon') };
+    var e = auswerten();
+    var src = utm('utm_source'), med = utm('utm_medium');
+    var daten = {
+      ebook: SLUG, quelle: med === 'paid' ? 'meta-paid' : (src || 'organisch'), anzeige: 'Standort-Vergleich', datum: new Date().toISOString(),
+      vorname: k.vorname, nachname: k.nachname, name: k.vorname + ' ' + k.nachname, rolle: k.rolle,
+      standorte_gesamt: k.standorte_gesamt, standorte_verglichen: zustand.orte.length,
+      email: k.email, telefon: k.telefon, einwilligung: true, consent: $('f-tipps').checked ? 'ja' : 'nein', persona: 'verbund',
+      utm_source: src, utm_medium: med, utm_campaign: utm('utm_campaign'), utm_content: utm('utm_content'),
+      standards_einheitlich: e.einheitlich, quote_standard: e.quote, standorte_rot: e.rot,
+      ampel_standorte: e.orte.map(function (o) { return o.name + ': ' + STATUS_TEXT[o.status]; }).join(' · '),
+      naechster_schritt: 'gespraech-standortpilot',
+      luecken: e.prioritaeten.map(function (x) { return x.standard.frage + ' – ' + woText(x); }).join('\n'),
+      antworten: { standorte: zustand.orte.map(function (_, o) { return ortName(o); }), werte: zustand.antworten },
+      betreff: 'Ihr Report aus dem zenday Standort-Vergleich',
+      report_html: reportHtml(k, e), report_text: reportText(k, e),
+      seite: location.href.split('?')[0].split('#')[0]
+    };
+
+    var btn = $('btn-senden');
+    btn.disabled = true; btn.textContent = 'Wird gesendet …';
+    var fertig = function (versendet) {
+      gesendet = true;
+      if (typeof window.fbq === 'function') window.fbq('track', 'Lead', { content_name: SLUG });
+      $('danke-hinweis').textContent = versendet
+        ? 'Danke, ' + k.vorname + '. Ihr Report ist unterwegs an ' + k.email + '. Hier sehen Sie ihn schon vorab.'
+        : 'Testmodus: Es wurde keine E-Mail versendet. So sieht der Report aus.';
+      ergebnisZeigen();
+      $('danke').scrollIntoView({ block: 'start' });
+    };
+    if (!WEBHOOK_URL || location.hash === '#beispiel') { setTimeout(function () { fertig(false); }, 400); return; }
+    var formular = new URLSearchParams();
+    Object.keys(daten).forEach(function (key) { var v = daten[key]; formular.append(key, typeof v === 'object' ? JSON.stringify(v) : String(v)); });
+    fetch(WEBHOOK_URL, { method: 'POST', mode: 'no-cors', body: formular })
+      .then(function () { fertig(true); })
+      .catch(function () {
+        btn.disabled = false; btn.textContent = 'Report anzeigen und senden';
+        fehler.textContent = 'Das Senden hat nicht geklappt. Bitte prüfen Sie Ihre Internetverbindung und versuchen Sie es erneut.';
+        fehler.hidden = false;
+      });
+  }
+
+  /* ===================== EREIGNISSE ===================== */
+  document.querySelectorAll('.js-start').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      if (alleKomplett()) zustand = leer();
+      orteZeigen();
+    });
+  });
+  $('btn-fortsetzen').addEventListener('click', function () {
+    for (var i = 0; i < STANDARDS.length; i++) if (!standardKomplett(STANDARDS[i].id)) { frageZeigen(i); return; }
+    ergebnisZeigen();
+  });
+  $('orte').addEventListener('input', function (ev) {
+    var i = ev.target.getAttribute('data-ort'); if (i === null) return;
+    zustand.orte[+i] = ev.target.value; speichern();
+  });
+  $('orte').addEventListener('click', function (ev) {
+    var b = ev.target.closest('[data-weg]'); if (b) ortEntfernen(+b.getAttribute('data-weg'));
+  });
+  $('btn-ort-plus').addEventListener('click', function () {
+    if (zustand.orte.length >= MAX_ORTE) return;
+    zustand.orte.push(''); speichern(); orteZeigen();
+    var neu = $('ort-' + (zustand.orte.length - 1)); if (neu) neu.focus();
+  });
+  $('btn-orte-zurueck').addEventListener('click', function () { startListe(); zeige('start'); });
+  $('btn-orte-weiter').addEventListener('click', function () {
+    for (var i = 0; i < STANDARDS.length; i++) if (!standardKomplett(STANDARDS[i].id)) { frageZeigen(i); return; }
+    frageZeigen(0);
+  });
+  $('zeilen').addEventListener('change', function (ev) {
+    var o = ev.target.getAttribute('data-ort'); if (o === null) return;
+    setzen(+o, ev.target.value);
+    ev.target.closest('.sv-zeile').setAttribute('data-fehlt', 'false');
+  });
+  $('alle-setzen').addEventListener('click', function (ev) {
+    var b = ev.target.closest('[data-alle]'); if (!b) return;
+    var w = b.getAttribute('data-alle');
+    zustand.orte.forEach(function (_, o) { setzen(o, w); });
+    $('zeilen').querySelectorAll('input[value="' + w + '"]').forEach(function (r) { r.checked = true; r.closest('.sv-zeile').setAttribute('data-fehlt', 'false'); });
+    $('frage-fehler').hidden = true;
+  });
+  $('btn-weiter').addEventListener('click', weiter);
+  $('btn-zurueck').addEventListener('click', function () { if (zustand.index === 0) orteZeigen(); else frageZeigen(zustand.index - 1); });
+  $('btn-aendern').addEventListener('click', function () { frageZeigen(0); });
+  $('btn-neu').addEventListener('click', function () {
+    zustand = leer(); gesendet = false; speichern();
+    $('report-formular').reset(); $('btn-senden').disabled = false; $('btn-senden').textContent = 'Report anzeigen und senden';
+    startListe(); zeige('start');
+  });
+  $('btn-drucken').addEventListener('click', function () { window.print(); });
+  $('btn-demo').addEventListener('click', function () { if (typeof window.fbq === 'function') window.fbq('track', 'Schedule', { content_name: SLUG }); });
+  $('report-formular').addEventListener('submit', absenden);
+
+  /* ===================== START ===================== */
+  laden();
+  startListe();
+  zeige('start');
+  // #beispiel: füllt Beispielantworten für 3 Standorte und springt zum Ergebnis (zum Testen, ohne Versand)
+  if (location.hash === '#beispiel') {
+    var muster = [
+      ['standard', 'standard', 'standard', 'standard', 'standard', 'standard', 'eigen', 'standard', 'standard', 'standard'],
+      ['standard', 'eigen', 'standard', 'eigen', 'standard', 'eigen', 'standard', 'unklar', 'standard', 'standard'],
+      ['eigen', 'fehlt', 'eigen', 'fehlt', 'unklar', 'eigen', 'fehlt', 'standard', 'eigen', 'standard']
+    ];
+    zustand = { orte: ['Mitte', 'Nord', 'Süd'], antworten: {}, index: 0 };
+    STANDARDS.forEach(function (s, i) { zustand.antworten[s.id] = { 0: muster[0][i], 1: muster[1][i], 2: muster[2][i] }; });
+    ergebnisZeigen();
+  }
+})();
+</script>
+</body>
+</html>

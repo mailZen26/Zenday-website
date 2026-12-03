@@ -44,6 +44,7 @@
 - [Unterweisungsmatrix](https://www.zen-day.ai/learning-lab/mini-apps/unterweisungs-matrix/): welche Person im Praxisteam welche Pflichtunterweisung bis wann braucht, mit Nachweisbögen
 - [Gefährdungsbeurteilung](https://www.zen-day.ai/learning-lab/mini-apps/gefaehrdungsbeurteilung/): Entwurf einer Gefährdungsbeurteilung für die Zahnarztpraxis
 - [Übernahme-Check](https://www.zen-day.ai/learning-lab/mini-apps/uebernahme-check/): Prüfpunkte bei der Praxisübernahme
+- [Standort-Vergleich](https://www.zen-day.ai/learning-lab/mini-apps/standort-vergleich/): wie einheitlich mehrere Standorte zehn QM-Standards umsetzen, mit Ampel je Standort
 - [Ausfall-Risiko-Check](https://www.zen-day.ai/learning-lab/mini-apps/ausfall-risiko-check/): welche Abläufe an einer Person hängen
 
 ## Kostenlose Leitfäden (E-Books)
