@@ -3,12 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Standort-Vergleich: Wie einheitlich arbeiten Ihre Standorte? | zenday</title>
+<title>Standort-Vergleich für Praxisverbünde und MVZ | zenday</title>
 <meta name="description" content="Für Praxisverbünde und MVZ mit mehreren Standorten: 10 QM-Standards je Standort bewerten, Ampel pro Standort und Übersicht, wo jeder Standort eigene Wege geht.">
 <link rel="canonical" href="https://www.zen-day.ai/learning-lab/mini-apps/standort-vergleich/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="zenday">
+<meta property="og:url" content="https://www.zen-day.ai/learning-lab/mini-apps/standort-vergleich/">
 <meta property="og:title" content="Standort-Vergleich: Wie einheitlich arbeiten Ihre Standorte?">
 <meta property="og:description" content="10 Standards, bis zu 10 Standorte: Ampel je Standort und Ihr Report, wo Sie zuerst vereinheitlichen sollten.">
 <meta property="og:image" content="https://www.zen-day.ai/learning-lab/mini-apps/standort-vergleich/assets/video-poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
@@ -152,7 +157,12 @@
 {
  "@context": "https://schema.org",
  "@graph": [
-  { "@type": "Organization", "@id": "https://www.zen-day.ai/#organisation", "name": "Ventria GmbH", "url": "https://www.zen-day.ai/" },
+  {
+   "@type": "Organization",
+   "@id": "https://www.zen-day.ai/#organisation",
+   "name": "Ventria GmbH",
+   "url": "https://www.zen-day.ai/"
+  },
   {
    "@type": "WebApplication",
    "@id": "https://www.zen-day.ai/learning-lab/mini-apps/standort-vergleich/#app",
@@ -163,16 +173,94 @@
    "operatingSystem": "Web",
    "inLanguage": "de-DE",
    "isAccessibleForFree": true,
-   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
-   "publisher": { "@id": "https://www.zen-day.ai/#organisation" },
-   "audience": { "@type": "Audience", "audienceType": "Praxisverbünde und MVZ: Geschäftsführung, operative Leitung, zentrale QM-Leitung, Standortleitungen" }
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "EUR"
+   },
+   "publisher": {
+    "@id": "https://www.zen-day.ai/#organisation"
+   },
+   "audience": {
+    "@type": "Audience",
+    "audienceType": "Praxisverbünde und MVZ: Geschäftsführung, operative Leitung, zentrale QM-Leitung, Standortleitungen"
+   }
   },
   {
    "@type": "BreadcrumbList",
    "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "Startseite", "item": "https://www.zen-day.ai/" },
-    { "@type": "ListItem", "position": 2, "name": "Learning Lab", "item": "https://www.zen-day.ai/learning-lab/" },
-    { "@type": "ListItem", "position": 3, "name": "Standort-Vergleich", "item": "https://www.zen-day.ai/learning-lab/mini-apps/standort-vergleich/" }
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Startseite",
+     "item": "https://www.zen-day.ai/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Learning Lab",
+     "item": "https://www.zen-day.ai/learning-lab/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Standort-Vergleich",
+     "item": "https://www.zen-day.ai/learning-lab/mini-apps/standort-vergleich/"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://www.zen-day.ai/learning-lab/mini-apps/standort-vergleich/#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Wer sollte den Vergleich ausfüllen?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Am besten die Person, die alle Standorte im Blick hat, etwa die zentrale QM-Leitung oder die operative Leitung. Wenn Sie bei einem Standort unsicher sind, wählen Sie „unklar“. Genau das ist oft schon ein Ergebnis."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Was heißt „Standard“?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Es gibt eine zentrale Vorlage oder Regel, und der Standort setzt sie nachweisbar um. Standortbezogene Angaben wie Geräte oder Verantwortliche dürfen abweichen, der Aufbau nicht."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Wir haben nur eine Zweigstelle. Lohnt sich das?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Ja. Schon bei zwei Standorten zeigt der Vergleich, wo die Zweigstelle eigene Wege geht."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Was kostet der Vergleich?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Nichts. Die Ampel und die Übersicht sehen Sie ohne Anmeldung. Für den ausführlichen Report fragen wir Ihre Kontaktdaten ab."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Was passiert mit meinen Daten?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Wir nutzen sie, um Ihnen den Report zu senden und uns einmal bei Ihnen zu melden. Details finden Sie in der Datenschutzerklärung."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Ersetzt der Vergleich ein internes Audit?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Nein. Er ist eine Selbsteinschätzung und zeigt, wo Sie genauer hinschauen sollten. Anforderungen können je Bundesland abweichen."
+     }
+    }
    ]
   }
  ]
