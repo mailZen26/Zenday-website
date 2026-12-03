@@ -308,11 +308,12 @@
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); }
     var gemeldet = {};
     var melden = function (schritt) {
-      if (gemeldet[schritt]) return; gemeldet[schritt] = true;
+      if (gemeldet[schritt] || typeof window.fbq !== 'function') return; gemeldet[schritt] = true;
       if (typeof window.fbq === 'function') window.fbq('trackCustom', 'Video' + schritt, { content_name: 'erste-100-tage' });
     };
     v.addEventListener('play', function () { melden('Start'); });
     v.addEventListener('timeupdate', function () {
+      melden('Start');
       if (!v.duration) return;
       var anteil = v.currentTime / v.duration;
       if (anteil >= 0.5) melden('50');
