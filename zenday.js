@@ -82,6 +82,94 @@
 })();
 
 /* ------------------------------------------------------------------
+   Lead-Daten für die Meta Conversions API (für alle Seiten)
+   - Merkt sich die fbclid aus der Anzeigen-URL (90 Tage), daraus wird fbc.
+   - Jede Formular-Übermittlung an Zapier (hooks.zapier.com) bekommt
+     automatisch: event_id, fbc, fbp, event_source_url,
+     client_user_agent, event_time. Zapier schickt den Lead damit
+     serverseitig an Meta, auch ohne Pixel-Einwilligung.
+   - Browser-Pixel und Zapier nutzen dieselbe event_id
+     (window.zdLeadId()), damit Meta den Lead nur einmal zählt.
+   ------------------------------------------------------------------ */
+(function () {
+  var FBCLID_KEY = 'zd-fbclid';
+  var cookie = function (n) {
+    var m = document.cookie.match('(?:^|; )' + n + '=([^;]*)');
+    return m ? decodeURIComponent(m[1]) : '';
+  };
+  try {
+    var klick = new URLSearchParams(location.search).get('fbclid');
+    if (klick) localStorage.setItem(FBCLID_KEY, JSON.stringify({ id: klick, zeit: Date.now() }));
+  } catch (e) {}
+
+  var fbc = function () {
+    var c = cookie('_fbc');
+    if (c) return c;
+    try {
+      var f = JSON.parse(localStorage.getItem(FBCLID_KEY) || 'null');
+      if (f && Date.now() - f.zeit < 90 * 864e5) return 'fb.1.' + f.zeit + '.' + f.id;
+    } catch (e) {}
+    return '';
+  };
+
+  /* Eine Lead-ID gilt 60 Sekunden: Pixel und Formular-Versand nutzen
+     dieselbe ID, egal in welcher Reihenfolge sie aufgerufen werden. */
+  var offen = null;
+  window.zdLeadId = function () {
+    if (!offen || Date.now() - offen.zeit > 60e3) {
+      offen = { id: 'lead-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10), zeit: Date.now() };
+    }
+    return offen.id;
+  };
+
+  var felder = function () {
+    return {
+      event_id: window.zdLeadId(),
+      fbc: fbc(),
+      fbp: cookie('_fbp'),
+      event_source_url: location.origin + location.pathname,
+      client_user_agent: navigator.userAgent,
+      event_time: String(Math.floor(Date.now() / 1000))
+    };
+  };
+
+  var ergaenzen = function (body) {
+    var f = felder();
+    try {
+      if ((typeof FormData !== 'undefined' && body instanceof FormData) || body instanceof URLSearchParams) {
+        Object.keys(f).forEach(function (k) { if (!body.has(k)) body.append(k, f[k]); });
+        return body;
+      }
+      if (typeof body === 'string') {
+        var t = body.trim();
+        if (t.charAt(0) === '{') {
+          var o = JSON.parse(t);
+          Object.keys(f).forEach(function (k) { if (!(k in o)) o[k] = f[k]; });
+          return JSON.stringify(o);
+        }
+        var u = new URLSearchParams(t);
+        Object.keys(f).forEach(function (k) { if (!u.has(k)) u.append(k, f[k]); });
+        return u.toString();
+      }
+    } catch (e) {}
+    return body;
+  };
+
+  if (typeof window.fetch !== 'function') return;
+  var originalFetch = window.fetch;
+  window.fetch = function (url, opt) {
+    try {
+      var ziel = typeof url === 'string' ? url : (url && url.url) || '';
+      if (/^https:\/\/hooks\.zapier\.com\//.test(ziel) && opt && opt.body) {
+        opt = Object.assign({}, opt, { body: ergaenzen(opt.body) });
+        return originalFetch.call(this, url, opt);
+      }
+    } catch (e) {}
+    return originalFetch.apply(this, arguments);
+  };
+})();
+
+/* ------------------------------------------------------------------
    Meta Pixel mit Einwilligung (für alle Seiten)
    - Ohne Pixel-ID passiert nichts: kein Banner, kein Pixel.
    - Der Pixel lädt erst nach „Akzeptieren“. Vorher existiert window.fbq
@@ -114,7 +202,8 @@
      (genau einmal; verfällt nach 30 Minuten). */
   var LEAD_SCHLUESSEL = 'zd-lead-offen';
   window.zdLeadMerken = function (name) {
-    try { sessionStorage.setItem(LEAD_SCHLUESSEL, JSON.stringify({ name: name || '', zeit: Date.now() })); } catch (e) {}
+    var id = window.zdLeadId ? window.zdLeadId() : '';
+    try { sessionStorage.setItem(LEAD_SCHLUESSEL, JSON.stringify({ name: name || '', id: id, zeit: Date.now() })); } catch (e) {}
   };
   var offenenLeadSenden = function () {
     try {
@@ -122,7 +211,9 @@
       if (!l) return;
       sessionStorage.removeItem(LEAD_SCHLUESSEL);
       if (Date.now() - l.zeit > 30 * 60e3) return;
-      window.fbq('track', 'Lead', l.name ? { content_name: l.name } : {});
+      var daten = l.name ? { content_name: l.name } : {};
+      if (l.id) window.fbq('track', 'Lead', daten, { eventID: l.id });
+      else window.fbq('track', 'Lead', daten);
     } catch (e) {}
   };
 
