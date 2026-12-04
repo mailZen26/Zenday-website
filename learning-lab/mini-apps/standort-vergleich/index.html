@@ -538,6 +538,7 @@
             <div class="zd-feld"><label for="f-vorname">Vorname<span class="zd-pflicht">*</span></label><input class="zd-input" id="f-vorname" name="vorname" autocomplete="given-name" required></div>
             <div class="zd-feld"><label for="f-nachname">Nachname<span class="zd-pflicht">*</span></label><input class="zd-input" id="f-nachname" name="nachname" autocomplete="family-name" required></div>
           </div>
+          <div class="zd-feld"><label for="f-praxis">Name der Zahnarztpraxis<span class="zd-pflicht">*</span></label><input class="zd-input" id="f-praxis" name="praxis" autocomplete="organization" required></div>
           <div class="zd-grid zd-grid--2">
             <div class="zd-feld">
               <label for="f-rolle">Ihre Rolle</label>
@@ -1025,7 +1026,7 @@
     fehler.hidden = true;
     if (wert('f-website')) return; // Honeypot
     var ok = true;
-    ['f-vorname', 'f-nachname', 'f-email', 'f-telefon'].forEach(function (id) {
+    ['f-vorname', 'f-nachname', 'f-praxis', 'f-email', 'f-telefon'].forEach(function (id) {
       var l = !wert(id); $(id).setAttribute('aria-invalid', String(l)); if (l) ok = false;
     });
     var mailOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(wert('f-email'));
@@ -1034,12 +1035,12 @@
     if (!ok) { fehler.textContent = 'Bitte füllen Sie alle Pflichtfelder aus.'; fehler.hidden = false; return; }
     if (!$('f-einwilligung').checked) { fehler.textContent = 'Bitte bestätigen Sie, dass Sie den Report per E-Mail erhalten möchten.'; fehler.hidden = false; return; }
 
-    var k = { vorname: wert('f-vorname'), nachname: wert('f-nachname'), rolle: $('f-rolle').value, standorte_gesamt: $('f-standorte').value, email: wert('f-email'), telefon: wert('f-telefon') };
+    var k = { vorname: wert('f-vorname'), nachname: wert('f-nachname'), praxis: wert('f-praxis'), rolle: $('f-rolle').value, standorte_gesamt: $('f-standorte').value, email: wert('f-email'), telefon: wert('f-telefon') };
     var e = auswerten();
     var src = utm('utm_source'), med = utm('utm_medium');
     var daten = {
       ebook: SLUG, quelle: med === 'paid' ? 'meta-paid' : (src || 'organisch'), anzeige: 'Standort-Vergleich', datum: new Date().toISOString(),
-      vorname: k.vorname, nachname: k.nachname, name: k.vorname + ' ' + k.nachname, rolle: k.rolle,
+      vorname: k.vorname, nachname: k.nachname, name: k.vorname + ' ' + k.nachname, praxis: k.praxis, rolle: k.rolle,
       standorte_gesamt: k.standorte_gesamt, standorte_verglichen: zustand.orte.length,
       email: k.email, telefon: k.telefon, einwilligung: true, consent: $('f-tipps').checked ? 'ja' : 'nein', persona: 'verbund',
       utm_source: src, utm_medium: med, utm_campaign: utm('utm_campaign'), utm_content: utm('utm_content'),
