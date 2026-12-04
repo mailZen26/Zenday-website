@@ -122,7 +122,7 @@
         fetch(ENDPOINT, { method: 'POST', body: data })
           .then(function (r) {
             if (!r.ok) throw new Error('Status ' + r.status);
-            if (typeof window.fbq === 'function') window.fbq('track', 'Lead', { content_name: cfg.slug });
+            if (typeof window.fbq === 'function') window.fbq('track', 'Lead', { content_name: cfg.slug }, window.zdLeadId ? { eventID: window.zdLeadId() } : {});
             fertig();
           })
           .catch(function () { fehler.hidden = false; btn.disabled = false; btn.textContent = btnText; });

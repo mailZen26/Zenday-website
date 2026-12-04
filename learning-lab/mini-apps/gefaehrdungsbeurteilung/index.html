@@ -118,7 +118,7 @@
 <!-- zenday Mini-App: Gefährdungsbeurteilung (Einbettungs-Fragment)
      Einbinden auf der Startseite (zen-day.ai) am Ende des <main>:
        <link rel="stylesheet" href="/zenday.css?v=0.5.1">   (im <head>, falls nicht schon vorhanden)
-       <script src="/zenday.js?v=0.5.1" defer></script>      (im <body>, falls nicht schon vorhanden)
+       <script src="/zenday.js?v=0.6.0" defer></script>      (im <body>, falls nicht schon vorhanden)
      Dieses Fragment enthält nur Markup, scoped CSS (Präfix .zdgb) und Skript.
      Keine globalen Variablen, keine Netzwerkaufrufe, keine Speicherung: Die Eingaben bleiben im Browser.
      Mehrfach einbettbar (jede Instanz hat ihren eigenen Zustand). Nur Tokens aus zenday.css. -->
@@ -204,7 +204,7 @@
   </div>
 </section>
 
-<script src="/learning-lab/mini-apps/lead-gate.js?v=1"></script>
+<script src="/learning-lab/mini-apps/lead-gate.js?v=2"></script>
 <script>
 (function () {
   var TOP = { S: 'Substitution', T: 'Technisch', O: 'Organisatorisch', P: 'Persönlich' };
@@ -595,7 +595,7 @@
       </div>
     </div>
   </footer>
-  <script src="/zenday.js?v=0.5.1" defer></script>
+  <script src="/zenday.js?v=0.6.0" defer></script>
   <script>
   // Erklärvideo im Hero: startet stumm, sobald es sichtbar ist; meldet Start, 50 % und 100 % an den Meta Pixel (falls geladen)
   (function () {

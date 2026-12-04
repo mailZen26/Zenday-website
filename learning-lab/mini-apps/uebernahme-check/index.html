@@ -523,7 +523,7 @@
 
 <div class="zd-cta-leiste" id="cta-leiste"><button type="button" class="zd-btn zd-btn--primaer js-start">Übernahme-Check starten</button></div>
 
-<script src="/zenday.js?v=0.5.1" defer></script>
+<script src="/zenday.js?v=0.6.0" defer></script>
 <script>
 // Hero-Video: startet stumm, wenn sichtbar; Ton-Button; meldet Start, 50 % und 100 % an den Meta Pixel (falls geladen)
 (function () {
@@ -925,7 +925,7 @@
     btn.disabled = true; btn.textContent = 'Wird gesendet …';
     var fertig = function (versendet) {
       gesendet = true;
-      if (typeof window.fbq === 'function') window.fbq('track', 'Lead', { content_name: SLUG });
+      if (typeof window.fbq === 'function') window.fbq('track', 'Lead', { content_name: SLUG }, window.zdLeadId ? { eventID: window.zdLeadId() } : {});
       $('danke-hinweis').textContent = versendet
         ? 'Danke, ' + k.vorname + '. Ihre Fragenliste ist unterwegs an ' + k.email + '. Hier sehen Sie sie schon vorab.'
         : 'Vorschau-Modus: Es wurde keine E-Mail versendet, weil kein Webhook hinterlegt ist. So sieht die Liste aus.';
