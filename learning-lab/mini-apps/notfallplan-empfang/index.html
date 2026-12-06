@@ -1,0 +1,902 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Störungs- &amp; Notfallplan Empfang für Zahnarztpraxen | zenday</title>
+<meta name="description" content="PVS fällt aus, Telefon tot: Weiß Ihr Empfang, wer jetzt was tut? 20 Eingaben, ca. 5 Minuten: druckbarer Plan für 5 Szenarien mit Zuständigkeit, Vertretung, Erstmaßnahmen und Kontakten.">
+<link rel="canonical" href="https://www.zen-day.ai/learning-lab/mini-apps/notfallplan-empfang/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="zenday">
+<meta property="og:title" content="PVS fällt aus, Telefon tot: Weiß Ihr Empfang, wer jetzt was tut?">
+<meta property="og:description" content="Kostenloser Störungs- und Notfallplan für den Empfang Ihrer Zahnarztpraxis: 5 Szenarien, 1 Plan zum Ausdrucken.">
+<meta property="og:url" content="https://www.zen-day.ai/learning-lab/mini-apps/notfallplan-empfang/">
+<meta property="og:image" content="https://www.zen-day.ai/learning-lab/mini-apps/notfallplan-empfang/assets/og-bild.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/zenday.css?v=0.5.1">
+<style>
+  /* Störungs- & Notfallplan Empfang: Landing und App auf derselben Seite (wie Ausfall-Risiko-Check) */
+  :root { color-scheme: light; }
+  .zd-header { top: env(safe-area-inset-top, 0px); }
+  [hidden] { display: none !important; }
+
+  /* ---------- Landing ---------- */
+  .lp-hero h1 { max-width: 17ch; }
+  .lp-beispiel__kopf { display: flex; justify-content: space-between; align-items: center; gap: var(--zd-s-3); flex-wrap: wrap; }
+  .lp-zeilen { list-style: none; padding: 0; display: grid; gap: var(--zd-s-2); }
+  .lp-zeilen li { margin: 0; display: grid; grid-template-columns: auto 1fr auto; gap: var(--zd-s-3); align-items: center; padding: var(--zd-s-3) 0; border-top: 1px solid var(--zd-linie); font-size: var(--zd-fs-s); }
+  .lp-zeilen li:first-child { border-top: 0; }
+  .lp-zeilen b { color: var(--zd-anthrazit); }
+  .lp-zeilen .zd-leise { white-space: nowrap; }
+  .lp-punkt { width: 12px; height: 12px; border-radius: 50%; }
+  .lp-punkt[data-status="rot"], .np-punkt[data-status="rot"] { background: var(--zd-koralle); }
+  .lp-punkt[data-status="gelb"], .np-punkt[data-status="gelb"] { background: var(--zd-gelb); }
+  .lp-punkt[data-status="gruen"], .np-punkt[data-status="gruen"] { background: var(--zd-tuerkis); }
+  .lp-reframe { font-size: var(--zd-fs-h3); line-height: 1.35; color: var(--zd-anthrazit); font-weight: 600; max-width: 30ch; text-wrap: balance; }
+  .lp-fragen { list-style: none; padding: 0; display: grid; gap: var(--zd-s-3); }
+  .lp-fragen li { margin: 0; background: var(--zd-weiss); border: 1px solid var(--zd-linie); border-radius: var(--zd-radius) var(--zd-radius) var(--zd-radius) 6px; padding: var(--zd-s-4) var(--zd-s-5); color: var(--zd-anthrazit); font-weight: 500; }
+  .lp-fragen span { display: block; font-size: var(--zd-fs-xs); color: var(--zd-text-leise); font-weight: 400; margin-top: var(--zd-s-1); }
+  .lp-wege { display: grid; gap: var(--zd-s-4); }
+  .lp-weg { display: grid; gap: var(--zd-s-3); background: var(--zd-weiss); border: 1px solid var(--zd-linie); border-radius: var(--zd-radius); padding: var(--zd-s-5); }
+  @media (min-width: 720px) { .lp-weg { grid-template-columns: 1fr auto 1fr; align-items: center; gap: var(--zd-s-5); } }
+  .lp-weg p { font-size: var(--zd-fs-s); }
+  .lp-weg__label { display: block; font-size: var(--zd-fs-xs); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: var(--zd-s-1); }
+  .lp-weg__alt .lp-weg__label { color: var(--zd-text-leise); }
+  .lp-weg__neu .lp-weg__label { color: var(--zd-violett); }
+  .lp-weg__pfeil { color: var(--zd-violett); font-size: 1.5rem; line-height: 1; }
+  @media (max-width: 719px) { .lp-weg__pfeil { transform: rotate(90deg); justify-self: start; } }
+  .lp-szenarien { list-style: none; padding: 0; display: grid; gap: 0; background: var(--zd-weiss); border: 1px solid var(--zd-linie); border-radius: var(--zd-radius); overflow: hidden; }
+  .lp-szenarien li { margin: 0; display: grid; grid-template-columns: 48px 1fr; gap: var(--zd-s-4); align-items: center; padding: var(--zd-s-4) var(--zd-s-5); }
+  .lp-szenarien li + li { border-top: 1px solid var(--zd-linie); }
+  .lp-szenarien strong { display: block; }
+  .lp-szenarien .zd-klein { color: var(--zd-text-leise); }
+
+  /* ---------- App ---------- */
+  .np-app { padding-block: var(--zd-s-7) var(--zd-s-8); }
+  .np-fortschritt { height: 6px; border-radius: var(--zd-radius-pill); background: var(--zd-linie); overflow: hidden; }
+  .np-fortschritt span { display: block; height: 100%; width: 0; background: var(--zd-verlauf); border-radius: inherit; transition: width var(--zd-dauer) var(--zd-kurve); }
+  .np-meta { display: flex; justify-content: space-between; align-items: center; gap: var(--zd-s-3); flex-wrap: wrap; font-size: var(--zd-fs-s); color: var(--zd-text-leise); font-variant-numeric: tabular-nums; }
+  .np-schritt-titel:focus, #ergebnis-titel:focus { outline: none; }
+  .np-felder { display: grid; gap: var(--zd-s-5); }
+  .np-frage { display: grid; gap: var(--zd-s-3); }
+  .np-frage > .zd-label { font-size: var(--zd-fs-m); }
+  .np-antworten { display: grid; gap: var(--zd-s-2); }
+  @media (min-width: 640px) { .np-antworten { grid-template-columns: repeat(3, 1fr); } }
+  .np-antwort {
+    display: flex; align-items: center; justify-content: center; text-align: center;
+    min-height: 52px; padding: var(--zd-s-2) var(--zd-s-4);
+    background: var(--zd-weiss); border: 1.5px solid var(--zd-linie-stark); border-radius: var(--zd-radius-s);
+    font-weight: 600; color: var(--zd-anthrazit); font-size: var(--zd-fs-s);
+    transition: border-color var(--zd-dauer), background var(--zd-dauer);
+  }
+  .np-antwort:hover { border-color: var(--zd-anthrazit); }
+  .np-antwort[aria-pressed="true"] { border-color: var(--zd-blau); background: var(--zd-blau-hell); }
+  .np-aktionen { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--zd-s-3); }
+  .np-hinweis-klein { font-size: var(--zd-fs-xs); color: var(--zd-text-leise); }
+
+  .np-ampel { list-style: none; padding: 0; display: grid; gap: var(--zd-s-3); }
+  .np-ampel li { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: var(--zd-s-4); align-items: center; background: var(--zd-weiss); border: 1px solid var(--zd-linie); border-radius: var(--zd-radius); padding: var(--zd-s-4) var(--zd-s-5); }
+  .np-lampe { display: grid; gap: 4px; padding: 6px; border-radius: var(--zd-radius-pill); background: var(--zd-anthrazit); }
+  .np-lampe i { display: block; width: 14px; height: 14px; border-radius: 50%; background: rgba(255, 255, 255, 0.14); }
+  .np-lampe[data-status="rot"] i:nth-child(1) { background: var(--zd-koralle); box-shadow: 0 0 10px var(--zd-koralle); }
+  .np-lampe[data-status="gelb"] i:nth-child(2) { background: var(--zd-gelb); box-shadow: 0 0 10px var(--zd-gelb); }
+  .np-lampe[data-status="gruen"] i:nth-child(3) { background: var(--zd-tuerkis); box-shadow: 0 0 10px var(--zd-tuerkis); }
+  .np-ampel-kopf { display: flex; justify-content: space-between; align-items: baseline; gap: var(--zd-s-2) var(--zd-s-3); flex-wrap: wrap; }
+  .np-ampel .zd-klein { color: var(--zd-text-leise); }
+  .np-kennzahlen { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--zd-s-3); }
+  .np-kennzahlen > div { background: var(--zd-weiss); border: 1px solid var(--zd-linie); border-radius: var(--zd-radius-s); padding: var(--zd-s-4); }
+  .np-kennzahlen .zd-kennzahl__wert { font-size: clamp(1.5rem, 1.2rem + 1.5vw, 2.25rem); font-variant-numeric: tabular-nums; }
+  @media (max-width: 479px) { .np-kennzahlen { grid-template-columns: 1fr; } .np-kennzahlen > div { display: flex; flex-direction: row; align-items: baseline; gap: var(--zd-s-3); } }
+  .np-luecken { display: grid; gap: var(--zd-s-4); }
+  .np-luecke { border-left: 3px solid var(--zd-gelb); padding-left: var(--zd-s-4); display: grid; gap: var(--zd-s-1); }
+  .np-luecke[data-schwere="hoch"] { border-left-color: var(--zd-koralle); }
+  .np-luecke p { font-size: var(--zd-fs-s); }
+
+  /* ---------- Plan (Bildschirm und Druck) ---------- */
+  .plan { display: grid; gap: var(--zd-s-5); color: var(--zd-anthrazit); }
+  .plan__kopf { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--zd-s-3); flex-wrap: wrap; border-bottom: 2px solid var(--zd-anthrazit); padding-bottom: var(--zd-s-3); }
+  .plan__kopf h3 { font-size: var(--zd-fs-h3); }
+  .plan__meta { font-size: var(--zd-fs-xs); color: var(--zd-text-leise); }
+  .plan__notruf { display: grid; gap: var(--zd-s-2); background: var(--zd-koralle-hell); border-radius: var(--zd-radius-s); padding: var(--zd-s-4); font-size: var(--zd-fs-s); }
+  .plan__notruf b { color: var(--zd-anthrazit); }
+  .plan__szenarien { display: grid; gap: var(--zd-s-4); }
+  @media (min-width: 900px) { .plan__szenarien { grid-template-columns: 1fr 1fr; } }
+  .sz { border: 1px solid var(--zd-linie-stark); border-radius: var(--zd-radius-s); overflow: hidden; background: var(--zd-weiss); break-inside: avoid; }
+  .sz__kopf { display: flex; justify-content: space-between; gap: var(--zd-s-2); align-items: center; padding: var(--zd-s-2) var(--zd-s-4); background: var(--zd-grund); border-bottom: 1px solid var(--zd-linie); }
+  .sz__kopf strong { font-size: var(--zd-fs-s); }
+  .sz__code { font-size: var(--zd-fs-xs); color: var(--zd-text-leise); font-weight: 600; white-space: nowrap; }
+  .sz__body { padding: var(--zd-s-3) var(--zd-s-4); display: grid; gap: var(--zd-s-2); font-size: var(--zd-fs-xs); line-height: 1.45; }
+  .sz__body h4 { font-size: var(--zd-fs-xs); text-transform: uppercase; letter-spacing: 0.06em; color: var(--zd-violett); margin: 0; }
+  .sz__body ul, .sz__body ol { margin: 0; padding-left: 1.1em; }
+  .sz__body li + li { margin-top: 1px; }
+  .sz__wer { display: grid; grid-template-columns: auto 1fr; gap: 2px var(--zd-s-3); }
+  .sz__wer dt { color: var(--zd-text-leise); }
+  .sz__wer dd { margin: 0; font-weight: 600; }
+  .offen { color: #B23A1C; font-weight: 600; }
+  .plan__tabelle { width: 100%; border-collapse: collapse; font-size: var(--zd-fs-xs); }
+  .plan__tabelle th, .plan__tabelle td { text-align: left; vertical-align: top; border: 1px solid var(--zd-linie-stark); padding: 6px 8px; }
+  .plan__tabelle th { background: var(--zd-grund); font-weight: 600; }
+  .plan__tabelle .leer { height: 26px; }
+  .stufe { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: middle; }
+  .stufe--rot { background: var(--zd-koralle); } .stufe--orange { background: #FFA23F; } .stufe--gelb { background: var(--zd-gelb); } .stufe--gruen { background: var(--zd-tuerkis); }
+  .plan__seite { display: grid; gap: var(--zd-s-4); }
+  .plan__seite h4 { font-size: var(--zd-fs-m); }
+  .plan__fuss { font-size: var(--zd-fs-xs); color: var(--zd-text-leise); }
+  .plan-scroll { overflow-x: auto; }
+
+  @media print {
+    @page { size: A4; margin: 11mm 11mm 12mm; }
+    html, body { background: #fff !important; }
+    body.zd-mit-cta-leiste { padding-bottom: 0; }
+    body > *:not(main), main > *:not(#check), #check .zd-container > *:not(#ansicht-ergebnis), #ansicht-ergebnis > *:not(#plan-bereich), #plan-bereich > *:not(.plan-scroll) { display: none !important; }
+    .np-app { padding: 0 !important; }
+    .zd-container { padding: 0 !important; max-width: none !important; }
+    #plan-bereich, #plan { display: grid !important; box-shadow: none !important; border: 0 !important; padding: 0 !important; }
+    .plan { gap: 2.4mm; font-size: 8.4pt; }
+    .plan__kopf { padding-bottom: 1.5mm; }
+    .plan__kopf h3 { margin: 0; }
+    .plan__kopf h3 { font-size: 15pt; }
+    .plan__notruf { padding: 2mm 3mm; font-size: 8pt; gap: 0.6mm; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .plan__szenarien { grid-template-columns: 1fr 1fr 1fr !important; gap: 2.2mm; }
+    .sz__body { padding: 1.8mm 2.4mm; gap: 1mm; font-size: 7.2pt; line-height: 1.27; hyphens: auto; }
+    .sz__kopf { padding: 1.3mm 2.4mm; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .sz__kopf strong { font-size: 8.4pt; }
+    .sz__body h4 { font-size: 6.8pt; }
+    .plan__seite { break-before: page; gap: 3mm; }
+    .plan__seite h4 { font-size: 10.5pt; }
+    .plan__tabelle { font-size: 8pt; }
+    .plan__tabelle th, .plan__tabelle td { padding: 1.6mm 2mm; }
+    .plan__tabelle th, .stufe { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .plan__tabelle .leer { height: 7mm; }
+    .plan__fuss { font-size: 7pt; }
+    .plan-scroll { overflow: visible; }
+  }
+</style>
+</head>
+<body class="zd-mit-cta-leiste">
+
+<a class="zd-skip-link" href="#inhalt">Zum Inhalt springen</a>
+<header class="zd-header">
+  <div class="zd-container zd-header__innen">
+    <a class="zd-wortmarke" href="https://www.zen-day.ai/"><b>zen</b><span>day</span></a>
+    <div class="zd-header__aktionen">
+      <button type="button" class="zd-btn zd-btn--dunkel zd-btn--klein js-start">Plan erstellen</button>
+    </div>
+  </div>
+</header>
+
+<main id="inhalt">
+
+<!-- ======================= LANDING ======================= -->
+<div id="ansicht-start">
+
+  <!-- 1 HERO -->
+  <section class="zd-hero zd-hero--ellipse lp-hero">
+    <div class="zd-container">
+      <div class="zd-split zd-split--text-breit">
+        <div class="zd-stack">
+          <span class="zd-badge zd-badge--violett zd-badge--punkt">Kostenloser Notfallplan für den Empfang Ihrer Zahnarztpraxis</span>
+          <h1>PVS fällt aus, Telefon tot: Weiß Ihr Empfang, <span class="zd-text-verlauf">wer jetzt was tut</span>?</h1>
+          <p class="zd-lead">20 Eingaben, ca. 5 Minuten. Sie erhalten einen <b>druckbaren Plan für 5 Szenarien</b> – mit Zuständigkeit, Vertretung, Erstmaßnahmen und den Nummern, die im Ernstfall am Tresen liegen müssen.</p>
+          <div class="zd-reihe zd-reihe--stapeln">
+            <button type="button" class="zd-btn zd-btn--primaer zd-btn--gross js-start">Plan jetzt erstellen</button>
+            <button type="button" id="btn-fortsetzen" class="zd-btn zd-btn--sekundaer zd-btn--gross" hidden>Fortsetzen</button>
+          </div>
+          <div class="zd-vertrauen">
+            <span>Ca. 5 Minuten</span>
+            <span>Ergebnis ohne Anmeldung</span>
+            <span>Für Praxisinhaber:innen und Praxismanager:innen</span>
+          </div>
+        </div>
+
+        <div class="zd-karte zd-karte--gross zd-stack" aria-label="Beispielergebnis">
+          <div class="lp-beispiel__kopf">
+            <strong>So sieht Ihr Ergebnis aus</strong>
+            <span class="zd-badge">Beispiel</span>
+          </div>
+          <ul class="lp-zeilen">
+            <li><span class="lp-punkt" data-status="gelb"></span><b>Medizinischer Notfall am Empfang</b><span class="zd-leise">1 Lücke</span></li>
+            <li><span class="lp-punkt" data-status="gruen"></span><b>Schmerzpatient mit Warnzeichen</b><span class="zd-leise">Geregelt</span></li>
+            <li><span class="lp-punkt" data-status="rot"></span><b>PVS-Ausfall</b><span class="zd-leise">3 Lücken</span></li>
+            <li><span class="lp-punkt" data-status="rot"></span><b>Telefon-, Internet-, TI-Ausfall</b><span class="zd-leise">2 Lücken</span></li>
+            <li><span class="lp-punkt" data-status="gelb"></span><b>Sicherheitsvorfall</b><span class="zd-leise">1 Lücke</span></li>
+          </ul>
+          <p class="zd-klein zd-leise">Dazu Ihr Plan zum Ausdrucken: Notruf-Karte, 5 Szenarien, Eskalationsmatrix, Kontaktliste und Nachbereitungsprotokoll.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 REFRAME -->
+  <section class="zd-sektion zd-sektion--weiss">
+    <div class="zd-container">
+      <div class="zd-split">
+        <div class="zd-stack">
+          <span class="zd-eyebrow">Was im Ernstfall wirklich fehlt</span>
+          <p class="lp-reframe">Der Notfallordner steht im Schrank. Am Tresen zählt aber, <span class="zd-text-verlauf">wer heute zuständig ist</span>.</p>
+          <p>Montagmorgen, Teilzeitbesetzung, die erfahrene Kollegin hat frei. Dann startet das PVS nicht – und die Fragen landen bei Ihnen, zwischen zwei Patienten. <b>Das Problem ist selten ein fehlendes Dokument. Es fehlt die klare Zuständigkeit mit Vertretung.</b></p>
+        </div>
+        <ul class="lp-fragen" aria-label="Typische Fragen am Empfang">
+          <li>„Wen rufe ich an, wenn das PVS nicht startet – und wer hat die Nummer?“<span>PVS-Ausfall</span></li>
+          <li>„Das Telefon ist tot. Wie erreichen uns jetzt die Schmerzpatienten?“<span>Telefon-, Internet-, TI-Ausfall</span></li>
+          <li>„Ein Patient kollabiert im Wartezimmer. Wer ruft 112, wer holt den Koffer?“<span>Medizinischer Notfall</span></li>
+          <li>„Ein Patient wird laut und bedrohlich. Wie hole ich unauffällig Hilfe?“<span>Sicherheitsvorfall</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 NEW WAY -->
+  <section class="zd-sektion">
+    <div class="zd-container">
+      <div class="zd-sektion-kopf">
+        <span class="zd-eyebrow">Was Sie erhalten</span>
+        <h2>Vom Ordner zum Plan, den jede am Tresen versteht</h2>
+        <p>Sie tragen Rollen, Vertretungen und Kontakte Ihrer Praxis ein. Daraus entsteht ein Plan auf Basis der QM-Vorlage „Notfälle und Störungen am Empfang“ – mit Ihren Namen statt Platzhaltern.</p>
+      </div>
+      <div class="zd-split">
+        <div class="lp-wege">
+          <div class="lp-weg">
+            <div class="lp-weg__alt"><span class="lp-weg__label">Bisher</span><p>Wer zuständig ist, weiß die Praxismanagerin.</p></div>
+            <span class="lp-weg__pfeil" aria-hidden="true">→</span>
+            <div class="lp-weg__neu"><span class="lp-weg__label">Mit dem Plan</span><p><b>Je Szenario</b> eine zuständige Person und eine Vertretung.</p></div>
+          </div>
+          <div class="lp-weg">
+            <div class="lp-weg__alt"><span class="lp-weg__label">Bisher</span><p>Nummern von IT, PVS-Hotline und Anbieter stehen irgendwo.</p></div>
+            <span class="lp-weg__pfeil" aria-hidden="true">→</span>
+            <div class="lp-weg__neu"><span class="lp-weg__label">Mit dem Plan</span><p><b>Eine Kontaktliste</b> am Tresen, inklusive Notruf-Karte für 112.</p></div>
+          </div>
+          <div class="lp-weg">
+            <div class="lp-weg__alt"><span class="lp-weg__label">Bisher</span><p>Nach dem Vorfall geht der Alltag einfach weiter.</p></div>
+            <span class="lp-weg__pfeil" aria-hidden="true">→</span>
+            <div class="lp-weg__neu"><span class="lp-weg__label">Mit dem Plan</span><p><b>Nachbereitungsprotokoll</b> und ein Übungsrhythmus, den Sie festlegen.</p></div>
+          </div>
+        </div>
+        <div class="zd-stack">
+          <h3 class="zd-h4">5 Szenarien aus der QM-Vorlage</h3>
+          <ul class="lp-szenarien" id="szenario-liste"></ul>
+          <p class="zd-klein zd-leise">Der Empfang stellt keine Diagnose. Medizinische Maßnahmen legt Ihre Praxisleitung fest.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 EMOTIONAL -->
+  <section class="zd-sektion zd-sektion--weiss">
+    <div class="zd-container zd-container--schmal zd-stack zd-stack--weit">
+      <div class="zd-sektion-kopf zd-mb-6">
+        <span class="zd-eyebrow">Kennen Sie das?</span>
+        <h2>Wenn etwas ausfällt, fragen alle Sie.</h2>
+      </div>
+      <ul class="zd-checkliste">
+        <li>Das PVS hängt – und am Tresen weiß niemand, ob man neu starten darf oder wen man anruft.</li>
+        <li>Die Telefonanlage ist gestört, und erst Stunden später merkt jemand, dass Schmerzpatienten nicht durchkommen.</li>
+        <li>Im Teilzeitteam steht heute die neue Kollegin allein am Empfang. Den Notfallplan hat sie einmal gesehen.</li>
+        <li>Nach einem Vorfall redet man kurz darüber. Danach ändert sich <b>nichts Festgeschriebenes</b>.</li>
+      </ul>
+      <figure class="zd-zitat">
+        <blockquote>„Es muss glasklar sein, was in diesem Jahr noch auf uns zukommt, damit wir die Aufgaben rechtzeitig verteilen und delegieren können.“</blockquote>
+        <figcaption>Das hören wir von Praxisinhabern immer wieder.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 5 BEWEIS, FAQ -->
+  <section class="zd-sektion">
+    <div class="zd-container">
+      <div class="zd-sektion-kopf zd-sektion-kopf--mitte">
+        <span class="zd-eyebrow">Von zenday</span>
+        <h2>Speziell für Zahnarztpraxen entwickelt</h2>
+      </div>
+      <div class="zd-grid zd-grid--3">
+        <div class="zd-kennzahl zd-mitte"><span class="zd-kennzahl__wert">200+</span><span class="zd-kennzahl__label">Praxisstandorte arbeiten mit zenday</span></div>
+        <div class="zd-kennzahl zd-mitte"><span class="zd-kennzahl__wert">2.000+</span><span class="zd-kennzahl__label">Nutzerinnen und Nutzer in Praxisteams</span></div>
+        <div class="zd-kennzahl zd-mitte"><span class="zd-kennzahl__wert">25+</span><span class="zd-kennzahl__label">Begehungen mit Praxen begleitet</span></div>
+      </div>
+
+      <div class="zd-container--schmal zd-mt-8" style="margin-inline: auto; padding: 0;">
+        <h3 class="zd-mb-6">Fragen und Antworten</h3>
+        <div class="zd-faq">
+          <details><summary>Was kostet der Plan?</summary><p>Nichts. Ampel und Plan sind kostenlos.</p></details>
+          <details><summary>Muss ich mich anmelden?</summary><p>Nein. Ihre Ampel und Ihren Plan sehen Sie direkt nach der letzten Eingabe. Nur zum Drucken, Herunterladen oder Kopieren fragen wir nach Ihren Kontaktdaten.</p></details>
+          <details><summary>Ersetzt der Plan unseren Notfallplan?</summary><p>Nein. Er bündelt die organisatorischen Aufgaben des Empfangs auf einer Seite. Notfallausstattung, Medikamente und medizinische Maßnahmen legt Ihre Praxisleitung fest. Bitte passen Sie den Plan praxisindividuell an und lassen Sie ihn freigeben.</p></details>
+          <details><summary>Was ist mit TI- und Kartenterminal-Störungen?</summary><p>Der Plan sieht vor, die Störung zu protokollieren und Ihr praxisspezifisches Ersatzverfahren anzuwenden. Welches das ist, richtet sich nach Ihrer Praxissoftware und den Regeln Ihrer KZV – bitte im Plan ergänzen.</p></details>
+          <details><summary>Was passiert mit meinen Eingaben?</summary><p>Ihre Eingaben bleiben in Ihrem Browser. Erst wenn Sie den Plan freischalten, senden Sie uns Ihre Kontaktdaten. Details in der <a href="https://www.zen-day.ai/datenschutz" target="_blank" rel="noopener">Datenschutzerklärung</a>.</p></details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABSCHLUSS-CTA -->
+  <section class="zd-sektion zd-sektion--dunkel">
+    <div class="zd-container zd-container--schmal zd-mitte zd-stack">
+      <h2>Wer tut was, wenn heute etwas ausfällt?</h2>
+      <p>20 Eingaben, 5 Minuten. Danach liegt die Antwort am Tresen.</p>
+      <div class="zd-reihe zd-reihe--mitte zd-reihe--stapeln"><button type="button" class="zd-btn zd-btn--primaer zd-btn--gross js-start">Plan jetzt erstellen</button></div>
+    </div>
+  </section>
+</div>
+
+<!-- ======================= APP ======================= -->
+<div class="np-app" id="check" hidden>
+  <div class="zd-container zd-container--schmal">
+
+    <section id="ansicht-frage" class="zd-stack zd-stack--weit" hidden>
+      <div class="zd-stack zd-stack--eng">
+        <div class="np-meta">
+          <span class="zd-badge zd-badge--blau" id="schritt-badge">…</span>
+          <span id="schritt-zaehler">Schritt 1 von 4</span>
+        </div>
+        <div class="np-fortschritt" role="progressbar" aria-label="Fortschritt" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0" id="fortschritt"><span id="fortschritt-balken"></span></div>
+      </div>
+      <div class="zd-stack zd-stack--eng">
+        <h2 class="np-schritt-titel" id="schritt-titel" tabindex="-1">…</h2>
+        <p id="schritt-text"></p>
+      </div>
+      <form class="np-felder" id="schritt-felder" novalidate></form>
+      <div class="np-aktionen">
+        <button type="button" class="zd-btn zd-btn--link" id="btn-zurueck">← Zurück</button>
+        <button type="button" class="zd-btn zd-btn--primaer" id="btn-weiter">Weiter</button>
+      </div>
+      <p class="np-hinweis-klein">Sie können Felder leer lassen. Sie erscheinen dann im Plan als offene Punkte.</p>
+    </section>
+
+    <section id="ansicht-ergebnis" class="zd-stack zd-stack--weit" hidden>
+      <div class="zd-stack">
+        <span class="zd-eyebrow">Ihre Bereitschafts-Ampel</span>
+        <h2 id="ergebnis-titel" tabindex="-1">…</h2>
+        <p class="zd-lead" id="ergebnis-text"></p>
+      </div>
+      <div class="np-kennzahlen">
+        <div class="zd-kennzahl"><span class="zd-kennzahl__wert" id="kz-geregelt">0</span><span class="zd-kennzahl__label">von 5 Szenarien geregelt</span></div>
+        <div class="zd-kennzahl"><span class="zd-kennzahl__wert" id="kz-offen">0</span><span class="zd-kennzahl__label">offene Punkte im Plan</span></div>
+        <div class="zd-kennzahl"><span class="zd-kennzahl__wert" id="kz-vertretung">–</span><span class="zd-kennzahl__label">Vertretung am Empfang</span></div>
+      </div>
+      <ul class="np-ampel" id="ampel-liste"></ul>
+
+      <div class="zd-karte zd-stack" id="luecken-box">
+        <h3 class="zd-h4">Das sollten Sie als Nächstes festlegen</h3>
+        <div class="np-luecken" id="luecken-liste"></div>
+      </div>
+
+      <div class="zd-karte zd-karte--gross zd-stack" id="plan-bereich">
+        <div class="zd-reihe zd-reihe--zwischen">
+          <h3 class="zd-h4">Ihr Störungs- &amp; Notfallplan</h3>
+          <div class="zd-reihe">
+            <button type="button" class="zd-btn zd-btn--sekundaer zd-btn--klein" id="btn-drucken">Drucken oder als PDF</button>
+            <button type="button" class="zd-btn zd-btn--sekundaer zd-btn--klein" id="btn-download">Herunterladen</button>
+            <button type="button" class="zd-btn zd-btn--sekundaer zd-btn--klein" id="btn-kopieren">Kontakte kopieren</button>
+          </div>
+        </div>
+        <p class="zd-hinweis zd-hinweis--erfolg" id="aktion-hinweis" role="status" hidden></p>
+        <div class="plan-scroll"><div class="plan" id="plan"></div></div>
+      </div>
+
+      <div class="zd-karte zd-karte--akzent zd-stack" id="schritt-demo">
+        <h3>Vom Plan zur Routine: Zuständigkeiten und Übungen in zenday</h3>
+        <p>Ein Plan hilft nur, wenn er aktuell ist und geübt wird. In zenday legen Sie <b>Zuständigkeiten mit Vertretung</b> fest, planen Übungen und Nachbereitung als wiederkehrende Aufgaben mit Erinnerung – und Ihr Team findet immer die gültige Version. In 15 Minuten zeigen wir Ihnen das an Ihrer Praxis.</p>
+        <div><a class="zd-btn zd-btn--primaer js-demo" href="https://calendly.com/digitalesqm/demo-praesentation" target="_blank" rel="noopener">15-Minuten-Demo buchen</a></div>
+      </div>
+
+      <div class="np-aktionen">
+        <button type="button" class="zd-btn zd-btn--link" id="btn-aendern">Eingaben ändern</button>
+        <button type="button" class="zd-btn zd-btn--link" id="btn-neu">Neu starten</button>
+      </div>
+      <p class="np-hinweis-klein">Organisatorische Arbeitshilfe auf Basis einer QM-Vorlage, keine medizinische oder rechtliche Beratung. Bitte praxisindividuell anpassen und durch die Praxisleitung freigeben.</p>
+    </section>
+  </div>
+</div>
+</main>
+
+<footer class="zd-footer">
+  <div class="zd-container">
+    <a class="zd-wortmarke" href="https://www.zen-day.ai/"><b>zen</b><span>day</span></a>
+    <p class="zd-mt-4">Digitales QM speziell für Zahnarztpraxen. Ventria GmbH, Malkastenstraße 8, 40211 Düsseldorf.</p>
+    <div class="zd-footer__unten">
+      <span>© 2026 Ventria GmbH</span>
+      <ul class="zd-footer__links">
+        <li><a href="https://www.zen-day.ai/impressum" target="_blank" rel="noopener">Impressum</a></li>
+        <li><a href="https://www.zen-day.ai/datenschutz" target="_blank" rel="noopener">Datenschutz</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<div class="zd-cta-leiste" id="cta-leiste"><button type="button" class="zd-btn zd-btn--primaer js-start">Plan jetzt erstellen</button></div>
+<script src="/zenday.js?v=0.6.0" defer></script>
+
+<!-- Lead-Gate: Logik und Zapier-Webhook aus /learning-lab/mini-apps/lead-gate.js (v=1) übernommen.
+     Ergänzt: Feld „Praxisname“ (praxis) und Vorschau-Schutz (sendet nur auf zen-day.ai). -->
+<script>
+(function () {
+  'use strict';
+
+  var ENDPOINT = 'https://hooks.zapier.com/hooks/catch/5504389/C5lwaBt49fBLCqbw/';
+  var KEY = 'zd-lead-frei:';
+  // Außerhalb von zen-day.ai (z. B. Vorschau) wird nichts gesendet, die Aktion wird direkt freigegeben.
+  var LIVE = /(^|\.)zen-day\.ai$/.test(location.hostname);
+
+  function frei(slug) {
+    try { return localStorage.getItem(KEY + slug) === '1'; } catch (e) { return false; }
+  }
+  function merken(slug) {
+    try { localStorage.setItem(KEY + slug, '1'); } catch (e) {}
+    document.documentElement.classList.add('zd-lead-frei');
+  }
+
+  var CSS = '' +
+    '.zdlg{margin:auto;border:0;padding:0;border-radius:var(--zd-radius-l);box-shadow:var(--zd-schatten-l);width:min(560px,calc(100vw - 2rem));max-height:calc(100dvh - 2rem);overflow:auto;background:var(--zd-weiss);color:var(--zd-text)}' +
+    '.zdlg::backdrop{background:rgba(43,47,56,.55)}' +
+    '.zdlg__innen{padding:var(--zd-s-6)}' +
+    '.zdlg__kopf{display:flex;justify-content:space-between;align-items:flex-start;gap:var(--zd-s-4);margin-bottom:var(--zd-s-3)}' +
+    '.zdlg__kopf h2{font-size:var(--zd-fs-h3);line-height:var(--zd-lh-titel);margin:0}' +
+    '.zdlg__zu{background:none;border:0;font-size:1.6rem;line-height:1;cursor:pointer;color:var(--zd-text-leise);padding:0 .25rem;min-width:44px;min-height:44px}' +
+    '.zdlg__text{margin:0 0 var(--zd-s-5);color:var(--zd-text-leise)}' +
+    '.zdlg .zd-formular{display:grid;gap:var(--zd-s-4)}' +
+    '.zdlg__klein{font-size:var(--zd-fs-xs);color:var(--zd-text-leise);margin:0}' +
+    '@media (max-width:600px){.zdlg__innen{padding:var(--zd-s-5)}.zdlg .zd-grid--2{grid-template-columns:1fr}}' +
+    '@media print{.zdlg{display:none!important}}';
+
+  var dlg = null;
+
+  function bauen() {
+    var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
+    dlg = document.createElement('dialog');
+    dlg.className = 'zdlg';
+    dlg.setAttribute('aria-labelledby', 'zdlg-titel');
+    dlg.innerHTML =
+      '<div class="zdlg__innen">' +
+        '<div class="zdlg__kopf"><h2 id="zdlg-titel"></h2><button type="button" class="zdlg__zu" aria-label="Schließen">×</button></div>' +
+        '<p class="zdlg__text" id="zdlg-text"></p>' +
+        '<form class="zd-formular" novalidate>' +
+          '<div class="zd-grid zd-grid--2">' +
+            '<div class="zd-feld"><label for="zdlg-vorname">Vorname<span class="zd-pflicht">*</span></label><input class="zd-input" id="zdlg-vorname" name="vorname" autocomplete="given-name" autofocus required></div>' +
+            '<div class="zd-feld"><label for="zdlg-rolle">Ihre Rolle<span class="zd-pflicht">*</span></label>' +
+              '<select class="zd-select" id="zdlg-rolle" name="rolle" required>' +
+                '<option value="">Bitte wählen</option>' +
+                '<option value="Praxisinhaber/in">Praxisinhaber:in</option>' +
+                '<option value="Praxismanager/in">Praxismanager:in</option>' +
+                '<option value="QM-Beauftragte/r">QM-Beauftragte:r</option>' +
+                '<option value="Empfang/Assistenz">Empfang/Assistenz</option>' +
+                '<option value="Andere">Andere</option>' +
+              '</select></div>' +
+          '</div>' +
+          '<div class="zd-grid zd-grid--2">' +
+            '<div class="zd-feld"><label for="zdlg-email">E-Mail<span class="zd-pflicht">*</span></label><input class="zd-input" id="zdlg-email" name="email" type="email" autocomplete="email" inputmode="email" required></div>' +
+            '<div class="zd-feld"><label for="zdlg-telefon">Telefon<span class="zd-pflicht">*</span></label><input class="zd-input" id="zdlg-telefon" name="telefon" type="tel" autocomplete="tel" inputmode="tel" pattern="[0-9+()\\/ -]{6,}" required></div>' +
+          '</div>' +
+          '<div class="zd-feld"><label for="zdlg-praxis">Praxisname</label><input class="zd-input" id="zdlg-praxis" name="praxis" autocomplete="organization"></div>' +
+          '<div aria-hidden="true"><label class="zd-sr-only" for="zdlg-website">Website</label><input class="zd-sr-only" id="zdlg-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>' +
+          '<label class="zd-check"><input type="checkbox" name="consent" value="ja"><span>Ja, ich möchte weitere Praxis-Tipps von zenday per E-Mail erhalten. Abmeldung jederzeit möglich.</span></label>' +
+          '<button type="submit" class="zd-btn zd-btn--primaer zd-btn--voll" id="zdlg-senden"></button>' +
+          '<p class="zd-feld__fehler" id="zdlg-fehler" role="alert" hidden>Das hat leider nicht geklappt. Bitte versuchen Sie es erneut oder schreiben Sie an support@zen-day.de.</p>' +
+          '<p class="zdlg__klein">Kostenlos. Wir melden uns ggf. kurz telefonisch zu Ihrem Ergebnis. Mehr in der <a href="https://www.zen-day.ai/datenschutz" target="_blank" rel="noopener">Datenschutzerklärung</a>.</p>' +
+        '</form>' +
+      '</div>';
+    document.body.appendChild(dlg);
+    dlg.querySelector('.zdlg__zu').addEventListener('click', function () { dlg.close(); });
+    dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+    dlg.querySelector('form').addEventListener('input', function (e) {
+      if (e.target.getAttribute('aria-invalid') === 'true' && e.target.checkValidity()) e.target.setAttribute('aria-invalid', 'false');
+    });
+  }
+
+  function quelleAusUrl(p) {
+    if (p.get('utm_medium') === 'paid') return 'meta-paid';
+    if (p.get('utm_source')) return p.get('utm_source');
+    return 'website-organisch';
+  }
+
+  function zdLeadGate(cfg) {
+    if (frei(cfg.slug)) { document.documentElement.classList.add('zd-lead-frei'); return Promise.resolve(); }
+    if (!dlg) bauen();
+
+    var form = dlg.querySelector('form');
+    var btn = dlg.querySelector('#zdlg-senden');
+    var fehler = dlg.querySelector('#zdlg-fehler');
+    var btnText = cfg.button || 'Freischalten';
+    dlg.querySelector('#zdlg-titel').textContent = cfg.titel || 'Ergebnis kostenlos freischalten';
+    dlg.querySelector('#zdlg-text').textContent = cfg.text || '';
+    if (cfg.praxis && !form.praxis.value) form.praxis.value = cfg.praxis;
+    btn.textContent = btnText; btn.disabled = false; fehler.hidden = true;
+
+    return new Promise(function (resolve) {
+      function absenden(ev) {
+        ev.preventDefault();
+        fehler.hidden = true;
+        form.querySelectorAll('[required]').forEach(function (f) { f.setAttribute('aria-invalid', f.checkValidity() ? 'false' : 'true'); });
+        if (!form.reportValidity()) return;
+
+        var fertig = function () { merken(cfg.slug); form.removeEventListener('submit', absenden); dlg.close(); resolve(); };
+        var data = new URLSearchParams(new FormData(form));
+        if (data.get('website')) { fertig(); return; } // Honeypot: still verwerfen
+        data.delete('website');
+
+        var p = new URLSearchParams(location.search);
+        data.set('consent', form.querySelector('[name=consent]').checked ? 'ja' : 'nein');
+        data.set('ebook', cfg.slug);
+        data.set('persona', cfg.persona || 'inhaber-praxismanagement');
+        data.set('quelle', quelleAusUrl(p));
+        ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'].forEach(function (k) { data.set(k, p.get(k) || ''); });
+        data.set('aktion', cfg.aktion || '');
+        data.set('seite', location.href.split('?')[0]);
+        data.set('zeitstempel', new Date().toISOString());
+        if (cfg.extra) Object.keys(cfg.extra).forEach(function (k) { data.set(k, String(cfg.extra[k] == null ? '' : cfg.extra[k])); });
+
+        if (!LIVE) { fertig(); return; } // Vorschau: nicht senden
+
+        btn.disabled = true; btn.textContent = 'Wird gesendet …';
+        fetch(ENDPOINT, { method: 'POST', body: data })
+          .then(function (r) {
+            if (!r.ok) throw new Error('Status ' + r.status);
+            if (typeof window.fbq === 'function') window.fbq('track', 'Lead', { content_name: cfg.slug }, window.zdLeadId ? { eventID: window.zdLeadId() } : {});
+            fertig();
+          })
+          .catch(function () { fehler.hidden = false; btn.disabled = false; btn.textContent = btnText; });
+      }
+      form.onsubmit = null;
+      form.addEventListener('submit', absenden);
+      dlg.addEventListener('close', function weg() { form.removeEventListener('submit', absenden); dlg.removeEventListener('close', weg); }, { once: true });
+      dlg.showModal();
+    });
+  }
+
+  zdLeadGate.frei = frei;
+  window.zdLeadGate = zdLeadGate;
+})();
+</script>
+
+<script>
+(function () {
+  'use strict';
+  var SLUG = 'notfallplan-empfang';
+  var SPEICHER = 'zd-notfallplan-empfang:v1';
+  var DEMO = 'https://calendly.com/digitalesqm/demo-praesentation';
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  /* ===================== EINGABEN (20) ===================== */
+  var WAHL3 = [['ja', 'Ja'], ['teilweise', 'Teilweise'], ['nein', 'Nein']];
+  var SCHRITTE = [
+    { badge: 'Praxis & Notruf', titel: 'Ihre Praxis und die Angaben für den Notruf', text: 'Diese Angaben stehen auf der Notruf-Karte. Die Leitstelle fragt zuerst: Wo?', felder: [
+      { id: 'praxis', typ: 'text', label: 'Praxisname', ph: 'z. B. Zahnarztpraxis am Markt', ac: 'organization' },
+      { id: 'adresse', typ: 'text', label: 'Adresse für den Notruf', ph: 'Straße, Hausnummer, PLZ, Ort', ac: 'street-address' },
+      { id: 'zugang', typ: 'text', label: 'Etage und Zugang für den Rettungsdienst', ph: 'z. B. 2. OG, Aufzug im Hof, Klingel „Praxis“' },
+      { id: 'rueckruf', typ: 'tel', label: 'Rückrufnummer der Praxis', ph: 'z. B. 0211 123456' }
+    ] },
+    { badge: 'Rollen & Vertretung', titel: 'Wer ist im Ereignisfall zuständig?', text: 'Tragen Sie Namen oder Funktionen ein. Wichtig ist, dass es für den Empfang immer eine zweite Person gibt.', felder: [
+      { id: 'empfang1', typ: 'text', label: 'Empfang 1: diensthabende Empfangskraft', ph: 'z. B. Frühdienst Empfang laut Dienstplan', hilfe: 'Erkennt die Situation, holt intern Hilfe, dokumentiert.' },
+      { id: 'empfang2', typ: 'text', label: 'Empfang 2 / Vertretung', ph: 'z. B. Verwaltung oder Assistenz Zimmer 1', hilfe: 'Ruft 112/110 oder IT, übernimmt das Telefon, weist den Rettungsdienst ein.' },
+      { id: 'leitung', typ: 'text', label: 'Ereignisleitung medizinisch', ph: 'z. B. behandelnde Zahnärztin / behandelnder Zahnarzt', hilfe: 'Entscheidet medizinisch und verteilt Aufgaben.' },
+      { id: 'pm', typ: 'text', label: 'Praxismanagement / organisatorische Leitung', ph: 'z. B. Praxismanagerin, Vertretung: Praxisinhaber', hilfe: 'Koordiniert Betrieb, Terminplan, Patientenkommunikation und Nachbereitung.' },
+      { id: 'ds', typ: 'text', label: 'Datenschutzkontakt', ph: 'z. B. Datenschutzbeauftragte/r oder Praxisleitung' }
+    ] },
+    { badge: 'Kontakte', titel: 'Welche Nummern braucht der Empfang bei einer Störung?', text: 'Name und Telefonnummer reichen. Leere Felder erscheinen im Plan zum Nachtragen.', felder: [
+      { id: 'it', typ: 'text', label: 'IT-Verantwortliche/r oder IT-Dienstleister', ph: 'Name, Telefonnummer' },
+      { id: 'pvs', typ: 'text', label: 'PVS-Hotline', ph: 'Anbieter, Telefonnummer, Kundennummer' },
+      { id: 'tel', typ: 'text', label: 'Telefon- und Internetanbieter (Störungsnummer)', ph: 'Anbieter, Störungsnummer, Vertragsnummer' },
+      { id: 'ti', typ: 'text', label: 'TI-Dienstleister (Konnektor, Kartenterminal)', ph: 'Name, Telefonnummer' },
+      { id: 'notdienst', typ: 'text', label: 'Zahnärztlicher Notdienst in Ihrer Region', ph: 'Nummer oder Website laut Ihrer Telefonansage' }
+    ] },
+    { badge: 'Vorbereitung', titel: 'Was ist bei Ihnen schon vorbereitet?', text: 'Diese Antworten bestimmen Ihre Ampel. Ehrlich bleibt hilfreicher als schön.', felder: [
+      { id: 'codewort', typ: 'wahl', label: 'Gibt es ein internes Codewort, mit dem der Empfang unauffällig Hilfe holt?', optionen: WAHL3 },
+      { id: 'ausstattung', typ: 'wahl', label: 'Wissen alle am Empfang, wo Notfallkoffer, AED und Sauerstoff stehen?', optionen: WAHL3 },
+      { id: 'training', typ: 'wahl', label: 'Ist das Notfalltraining (BLS/AED) für alle aktuell und dokumentiert?', optionen: WAHL3 },
+      { id: 'papier', typ: 'wahl', label: 'Liegt eine Papier-Ersatzliste für den PVS-Ausfall bereit?', optionen: WAHL3 },
+      { id: 'ersatztel', typ: 'wahl', label: 'Sind Ersatztelefon oder Rufumleitung für einen Telefonausfall festgelegt?', optionen: WAHL3 },
+      { id: 'uebung', typ: 'wahl', label: 'Wie oft üben Sie Notfall- und Störungsabläufe am Empfang?', optionen: [['halbjaehrlich', 'Halbjährlich'], ['jaehrlich', 'Jährlich'], ['offen', 'Noch nicht festgelegt']] }
+    ] }
+  ];
+  var ANZAHL = SCHRITTE.reduce(function (n, s) { return n + s.felder.length; }, 0);
+
+  /* ===================== SZENARIEN (Quelle: QM Empfang 08, CL-08.x, CL-09) ===================== */
+  var ICONS = {
+    herz: '<svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/><path d="M3.5 12h4l2-3 3 6 2-3h6"/></svg>',
+    zahn: '<svg viewBox="0 0 24 24"><path d="M12 5c-2-2-6-2-7 1s1 6 1.5 9 1 6 2.5 6 1.5-4 3-4 1.5 4 3 4 2-3 2.5-6 2.5-6 1.5-9-5-3-7-1z"/></svg>',
+    monitor: '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M9 8l6 6M15 8l-6 6"/></svg>',
+    telefon: '<svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.9 2z"/><path d="M2 2l20 20"/></svg>',
+    schild: '<svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v4M12 16h.01"/></svg>'
+  };
+  var SZENARIEN = [
+    { id: 'not01', code: 'NOT-01', titel: 'Medizinischer Notfall am Empfang', icon: 'herz', farbe: 'koralle',
+      kurz: 'Kollaps, Atemnot, Brustschmerz, starke Blutung, allergische Reaktion',
+      zust: ['empfang1', 'empfang2'], leitung: ['leitung', 'Medizinische Leitung'],
+      pruef: [['leitung', 'Ereignisleitung'], ['empfang2', 'Vertretung am Empfang'], ['adresse', 'Notruf-Adresse'], ['codewort', 'Codewort'], ['ausstattung', 'Ort der Notfallausstattung'], ['training', 'Notfalltraining']],
+      tun: ['Laut oder per Codewort Hilfe holen, Patient nicht allein lassen.', 'Behandler und Assistenz informieren; bei akuter Lebensgefahr sofort 112.', 'Zweite Person holt Notfallausstattung und weist den Rettungsdienst ein.', 'Telefon freihalten, Zugang freihalten, Wartende ruhig und diskret informieren.'],
+      info: ['Ereignisleitung sofort, 112 bei Lebensgefahr', 'Praxisleitung, sobald die Lage organisiert ist', 'Datenschutzkontakt, wenn Daten sichtbar oder hörbar wurden'],
+      doku: 'Notfallprotokoll: Uhrzeit, Symptome, Maßnahmen, Notruf- und Übergabezeit, Beteiligte, verbrauchtes Material.' },
+    { id: 'not02', code: 'NOT-02', titel: 'Schmerzpatient mit Warnzeichen', icon: 'zahn', farbe: 'gelb',
+      kurz: 'Schwellung, Fieber, Nachblutung, Unfall, Atem- oder Schluckbeschwerden',
+      zust: ['empfang1', 'empfang2'], leitung: ['leitung', 'Entscheidung durch'],
+      pruef: [['leitung', 'Ansprechperson im Behandlungsteam'], ['empfang1', 'Zuständigkeit am Empfang'], ['notdienst', 'Notdienst-Nummer']],
+      tun: ['Patient identifizieren, Rückrufnummer notieren.', 'Warnzeichen abfragen: Schwellung, Fieber, Unfall, Blutung, Atmen/Schlucken, Blutverdünner, Allergien.', 'Luftnot, Schluckprobleme mit Schwellung, starke Blutung: sofort Behandler, 112 nach Praxisregel.', 'Unklare Dringlichkeit: Rücksprache halten. Keine Diagnose, keine Therapieempfehlung.'],
+      info: ['Behandlerin/Behandler bei jedem Warnzeichen', 'Praxisleitung, wenn der Patient trotz Warnzeichen ablehnt oder nicht erreichbar ist', 'Außerhalb der Sprechzeiten: Notdienst bzw. 112'],
+      doku: 'Schmerzpatientenbogen oder PVS: Beginn, Ort, Warnzeichen ja/nein, Rücksprache, Entscheidung, Kontaktversuche.' },
+    { id: 'it01', code: 'IT-01', titel: 'PVS-Ausfall', icon: 'monitor', farbe: 'violett',
+      kurz: 'PVS startet nicht, Server nicht erreichbar, keine Patientendaten sichtbar',
+      zust: ['empfang1', 'empfang2'], leitung: ['pm', 'Steuerung'],
+      pruef: [['it', 'IT-Kontakt'], ['pvs', 'PVS-Hotline'], ['pm', 'Organisatorische Leitung'], ['papier', 'Papier-Ersatzliste'], ['ds', 'Datenschutzkontakt']],
+      tun: ['Uhrzeit notieren: ein Arbeitsplatz oder die ganze Praxis?', 'Keine mehrfachen Neustarts ohne Anweisung, wenn Datenverlust droht.', 'Papier-Ersatzliste starten: Name, Geburtsdatum, Telefon, Terminzeit, Behandler, Terminart.', 'Team und Wartende knapp informieren. Keine Patientendaten auf privaten Geräten.'],
+      info: ['Praxismanagement und IT sofort', 'Praxisleitung bei Komplettausfall, Datenverlust- oder Ransomware-Verdacht', 'Datenschutzkontakt, wenn Patientendaten betroffen sein könnten'],
+      doku: 'IT-Störungsprotokoll; Nachdokumentation im PVS mit Hinweis auf den Ausfall; Papierliste sicher verwahren oder vernichten.' },
+    { id: 'it02', code: 'IT-02', titel: 'Telefon-, Internet- und TI-Ausfall', icon: 'telefon', farbe: 'blau',
+      kurz: 'Telefon tot, kein Internet, Online-Terminbuch oder Kartenterminal gestört',
+      zust: ['empfang1', 'empfang2'], leitung: ['pm', 'Steuerung'],
+      pruef: [['tel', 'Störungsnummer Anbieter'], ['ti', 'TI-Dienstleister'], ['it', 'IT-Kontakt'], ['ersatztel', 'Ersatztelefon/Rufumleitung']],
+      tun: ['Ausfallart eingrenzen, Uhrzeit und Fehlermeldung notieren.', 'Ersatztelefon oder Rufumleitung nach Praxisplan aktivieren.', 'Online-Terminbuch pausieren, E-Mails und Buchungen später nacharbeiten.', 'TI/Kartenterminal: praxisspezifisches Ersatzverfahren anwenden. Keine privaten Messenger.'],
+      info: ['Praxismanagement, Anbieter bzw. IT-/TI-Dienstleister', 'Praxisleitung bei mehr als 30 Minuten Komplettausfall', 'IT sofort bei Verdacht auf Cyberangriff'],
+      doku: 'Störungsprotokoll mit Start, Ende, Ticketnummer; ausfallbedingte Absagen und Rückrufe; TI-Störung nach KZV-/Praxisregel.' },
+    { id: 'sich01', code: 'SICH-01', titel: 'Sicherheitsvorfall am Empfang', icon: 'schild', farbe: 'tuerkis',
+      kurz: 'Aggression, Drohung, Diebstahl, Feuer oder Rauch, unbefugter Zutritt',
+      zust: ['empfang1', 'empfang2'], leitung: ['pm', 'Entscheidung durch'],
+      pruef: [['codewort', 'Codewort'], ['empfang2', 'Zweite Person am Empfang'], ['pm', 'Organisatorische Leitung']],
+      tun: ['Abstand halten, Fluchtweg nicht versperren.', 'Zweite Person per Codewort holen. Ruhig sprechen, Grenze setzen.', 'Gewalt, Waffe, akute Bedrohung: 110. Feuer, Rauch, Verletzte: 112.', 'Andere Patienten aus dem Gefahrenbereich führen.'],
+      info: ['Praxismanagement bzw. Praxisleitung (Hausrecht, Anzeige, Wiederholungsrisiko)', 'Betroffene Teammitglieder entlasten'],
+      doku: 'Sicherheitsvorfallprotokoll: Datum, Ort, Beteiligte, Zeugen, Maßnahmen, 110/112 ja/nein, Folgeentscheidung.' }
+  ];
+  var LABEL = {}; SCHRITTE.forEach(function (s) { s.felder.forEach(function (f) { LABEL[f.id] = f; }); });
+
+  /* ===================== ZUSTAND ===================== */
+  var antworten = {};
+  var schritt = 0;
+  try { antworten = JSON.parse(localStorage.getItem(SPEICHER) || '{}') || {}; } catch (e) { antworten = {}; }
+  function speichern() { try { localStorage.setItem(SPEICHER, JSON.stringify(antworten)); } catch (e) {} }
+  function wert(id) { return (antworten[id] || '').trim(); }
+  function beantwortet() { return Object.keys(LABEL).filter(function (k) { return wert(k); }).length; }
+
+  /* ===================== LANDING ===================== */
+  $('szenario-liste').innerHTML = SZENARIEN.map(function (s) {
+    return '<li><span class="zd-icon zd-icon--' + (s.farbe === 'blau' ? '' : s.farbe) + '">' + ICONS[s.icon] + '</span><div><strong>' + esc(s.titel) + '</strong><span class="zd-klein">' + esc(s.kurz) + '</span></div></li>';
+  }).join('');
+  if (beantwortet() > 0) $('btn-fortsetzen').hidden = false;
+
+  function zeige(ansicht) {
+    $('ansicht-start').hidden = ansicht !== 'start';
+    $('check').hidden = ansicht === 'start';
+    $('ansicht-frage').hidden = ansicht !== 'frage';
+    $('ansicht-ergebnis').hidden = ansicht !== 'ergebnis';
+    $('cta-leiste').hidden = ansicht !== 'start';
+    window.scrollTo(0, 0);
+  }
+
+  /* ===================== WIZARD ===================== */
+  function feldHtml(f) {
+    var v = antworten[f.id] || '';
+    if (f.typ === 'wahl') {
+      return '<div class="np-frage" role="group" aria-labelledby="l-' + f.id + '"><span class="zd-label" id="l-' + f.id + '">' + esc(f.label) + '</span><div class="np-antworten">' +
+        f.optionen.map(function (o) { return '<button type="button" class="np-antwort" data-feld="' + f.id + '" data-wert="' + o[0] + '" aria-pressed="' + (v === o[0]) + '">' + esc(o[1]) + '</button>'; }).join('') + '</div></div>';
+    }
+    return '<div class="zd-feld"><label for="e-' + f.id + '">' + esc(f.label) + '</label><input class="zd-input" id="e-' + f.id + '" data-feld="' + f.id + '" type="' + (f.typ === 'tel' ? 'tel' : 'text') + '"' + (f.typ === 'tel' ? ' inputmode="tel"' : '') + ' autocomplete="' + (f.ac || 'off') + '" placeholder="' + esc(f.ph || '') + '" value="' + esc(v) + '">' + (f.hilfe ? '<span class="zd-feld__hilfe">' + esc(f.hilfe) + '</span>' : '') + '</div>';
+  }
+  function fortschritt() {
+    var n = beantwortet();
+    $('fortschritt-balken').style.width = Math.round(n / ANZAHL * 100) + '%';
+    $('fortschritt').setAttribute('aria-valuenow', n);
+  }
+  function zeigeSchritt(i, fokus) {
+    schritt = i;
+    var s = SCHRITTE[i];
+    $('schritt-badge').textContent = s.badge;
+    $('schritt-zaehler').textContent = 'Schritt ' + (i + 1) + ' von ' + SCHRITTE.length;
+    $('schritt-titel').textContent = s.titel;
+    $('schritt-text').textContent = s.text;
+    $('schritt-felder').innerHTML = s.felder.map(feldHtml).join('');
+    $('btn-zurueck').style.visibility = i === 0 ? 'hidden' : 'visible';
+    $('btn-weiter').textContent = i === SCHRITTE.length - 1 ? 'Ampel und Plan anzeigen' : 'Weiter';
+    fortschritt();
+    zeige('frage');
+    if (fokus !== false) $('schritt-titel').focus();
+  }
+  $('schritt-felder').addEventListener('input', function (e) {
+    var id = e.target.getAttribute('data-feld'); if (!id) return;
+    antworten[id] = e.target.value; speichern(); fortschritt();
+  });
+  $('schritt-felder').addEventListener('click', function (e) {
+    var b = e.target.closest('.np-antwort'); if (!b) return;
+    var id = b.getAttribute('data-feld');
+    antworten[id] = b.getAttribute('data-wert'); speichern();
+    b.parentNode.querySelectorAll('.np-antwort').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+    fortschritt();
+  });
+  $('schritt-felder').addEventListener('submit', function (e) { e.preventDefault(); weiter(); });
+  function weiter() { if (schritt < SCHRITTE.length - 1) zeigeSchritt(schritt + 1); else ergebnis(); }
+  $('btn-weiter').addEventListener('click', weiter);
+  $('btn-zurueck').addEventListener('click', function () { if (schritt > 0) zeigeSchritt(schritt - 1); });
+  document.querySelectorAll('.js-start').forEach(function (b) { b.addEventListener('click', function () { zeigeSchritt(0); }); });
+  $('btn-fortsetzen').addEventListener('click', function () { zeigeSchritt(0); });
+  $('btn-aendern').addEventListener('click', function () { zeigeSchritt(0); });
+  $('btn-neu').addEventListener('click', function () { antworten = {}; speichern(); zeigeSchritt(0); });
+
+  /* ===================== AUSWERTUNG ===================== */
+  function luecke(id) {
+    var v = wert(id);
+    if (LABEL[id].typ === 'wahl') return v === 'ja' ? 0 : v === 'teilweise' ? 0.5 : 1;
+    return v ? 0 : 1;
+  }
+  function bewerte(s) {
+    var offen = s.pruef.filter(function (p) { return luecke(p[0]) > 0; });
+    var summe = s.pruef.reduce(function (n, p) { return n + luecke(p[0]); }, 0);
+    var status = summe === 0 ? 'gruen' : summe <= 1 ? 'gelb' : 'rot';
+    return { offen: offen, summe: summe, status: status };
+  }
+  var STATUS_TEXT = { gruen: 'Geregelt', gelb: 'Lücken', rot: 'Nicht geregelt' };
+
+  var MASSNAHMEN = {
+    empfang1: 'Legen Sie fest, wer im Dienstplan als Empfang 1 gilt – auch für Randzeiten und Teilzeittage.',
+    empfang2: 'Benennen Sie eine zweite Person für den Empfang (Verwaltung oder Assistenz). Ohne Vertretung bleibt im Ernstfall eine Kraft allein am Tresen.',
+    leitung: 'Klären Sie, wer im Behandlungsteam die Ereignisleitung übernimmt, wenn die Praxisleitung nicht im Haus ist.',
+    pm: 'Benennen Sie die organisatorische Leitung samt Vertretung für Terminplan, Patienteninformation und Nachbereitung.',
+    ds: 'Tragen Sie den Datenschutzkontakt ein. Bei IT- und Sicherheitsvorfällen ist schnell zu prüfen, ob Patientendaten betroffen sind.',
+    adresse: 'Ergänzen Sie die vollständige Notruf-Adresse auf der Notruf-Karte am Tresen.',
+    zugang: 'Beschreiben Sie Etage und Zugang, damit der Rettungsdienst Sie ohne Umweg findet.',
+    rueckruf: 'Tragen Sie die Rückrufnummer ein, die Sie der Leitstelle nennen.',
+    it: 'Hinterlegen Sie den IT-Kontakt mit Telefonnummer – inklusive Erreichbarkeit außerhalb der Kernzeiten.',
+    pvs: 'Notieren Sie PVS-Hotline und Kundennummer an einem Ort, den der Empfang ohne PVS erreicht.',
+    tel: 'Notieren Sie die Störungsnummer Ihres Telefon- und Internetanbieters – erreichbar ohne Praxistelefon.',
+    ti: 'Hinterlegen Sie den Kontakt Ihres TI-Dienstleisters und Ihr Ersatzverfahren bei TI-/eGK-Störung.',
+    notdienst: 'Tragen Sie den regionalen zahnärztlichen Notdienst ein – passend zu Ihrer Telefonansage.',
+    codewort: 'Legen Sie ein unauffälliges Codewort fest (z. B. „Bitte bringen Sie die rote Mappe an die Rezeption“) und schulen Sie es intern.',
+    ausstattung: 'Zeigen Sie allen am Empfang den Standort von Notfallkoffer, AED und Sauerstoff, am besten mit Lageplan.',
+    training: 'Planen Sie das Notfalltraining (BLS/AED) für alle und dokumentieren Sie die Teilnahme.',
+    papier: 'Bereiten Sie eine Papier-Ersatzliste mit den Mindestdaten vor und legen Sie fest, wo sie liegt.',
+    ersatztel: 'Legen Sie Ersatztelefon oder Rufumleitung fest und schreiben Sie auf, wer sie aktiviert.',
+    uebung: 'Legen Sie einen Übungsrhythmus fest. Die QM-Vorlage schlägt vor: Notfallrollen halbjährlich, IT- und Telefonausfall jährlich.'
+  };
+  var SCHWER = { empfang2: 1, leitung: 1, codewort: 1, papier: 1, ersatztel: 1, adresse: 1 };
+
+  function ergebnis() {
+    var bew = SZENARIEN.map(bewerte);
+    var geregelt = bew.filter(function (b) { return b.status === 'gruen'; }).length;
+    var alleLuecken = Object.keys(LABEL).filter(function (k) { return luecke(k) > 0; });
+    $('kz-geregelt').textContent = geregelt;
+    $('kz-offen').textContent = alleLuecken.length;
+    $('kz-vertretung').textContent = wert('empfang2') ? 'Ja' : 'Offen';
+    var rot = bew.filter(function (b) { return b.status === 'rot'; }).length;
+    $('ergebnis-titel').textContent = rot === 0 && geregelt === 5 ? 'Ihr Empfang ist gut vorbereitet.' : rot === 0 ? 'Fast geregelt – ' + (5 - geregelt) + ' Szenario' + (5 - geregelt === 1 ? '' : 's') + ' mit Lücken.' : rot + ' von 5 Szenarien sind noch nicht geregelt.';
+    $('ergebnis-text').textContent = geregelt === 5
+      ? 'Halten Sie den Plan aktuell und üben Sie ihn. Drucken Sie ihn aus und legen Sie ihn an den Tresen.'
+      : 'Ihr Plan ist trotzdem schon nutzbar. Offene Punkte sind darin rot markiert – drucken Sie ihn aus und klären Sie sie in der nächsten Teambesprechung.';
+    $('ampel-liste').innerHTML = SZENARIEN.map(function (s, i) {
+      var b = bew[i];
+      var detail = b.offen.length ? 'Offen: ' + b.offen.map(function (p) { return p[1]; }).join(', ') : 'Zuständigkeit, Vertretung und Vorbereitung sind eingetragen.';
+      return '<li><span class="np-lampe" data-status="' + b.status + '" aria-hidden="true"><i></i><i></i><i></i></span><div><div class="np-ampel-kopf"><strong>' + esc(s.code + ' · ' + s.titel) + '</strong><span class="zd-badge zd-badge--' + (b.status === 'gruen' ? 'tuerkis' : b.status === 'gelb' ? 'gelb' : 'koralle') + '">' + STATUS_TEXT[b.status] + '</span></div><p class="zd-klein">' + esc(detail) + '</p></div></li>';
+    }).join('');
+    var sortiert = alleLuecken.slice().sort(function (a, b) { return (SCHWER[b] || 0) - (SCHWER[a] || 0) || luecke(b) - luecke(a); }).slice(0, 6);
+    $('luecken-box').hidden = sortiert.length === 0;
+    $('luecken-liste').innerHTML = sortiert.map(function (k) {
+      return '<div class="np-luecke" data-schwere="' + (SCHWER[k] ? 'hoch' : 'mittel') + '"><strong>' + esc(LABEL[k].label.replace(/\?$/, '')) + '</strong><p>' + esc(MASSNAHMEN[k]) + '</p></div>';
+    }).join('');
+    $('plan').innerHTML = planHtml();
+    zeige('ergebnis');
+    $('ergebnis-titel').focus();
+  }
+
+  /* ===================== PLAN ===================== */
+  function feldText(id, ersatz) { var v = wert(id); return v ? esc(v) : '<span class="offen">' + esc(ersatz || 'eintragen') + '</span>'; }
+  function wahlText(id) {
+    var v = wert(id);
+    if (v === 'ja') return 'vorhanden';
+    if (v === 'teilweise') return '<span class="offen">teilweise – ergänzen</span>';
+    return '<span class="offen">festlegen</span>';
+  }
+  function heute() { return new Date().toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' }); }
+  var UEBUNG = { halbjaehrlich: 'halbjährlich', jaehrlich: 'jährlich' };
+
+  function planHtml() {
+    var praxis = wert('praxis') || 'Ihre Praxis';
+    var h = '';
+    h += '<div class="plan__kopf"><div><h3>Störungs- &amp; Notfallplan Empfang</h3><div class="plan__meta">' + esc(praxis) + ' · Stand ' + heute() + ' · Aushang am Empfang</div></div><div class="plan__meta">Freigegeben: ________________ Datum: ________</div></div>';
+    h += '<div class="plan__notruf"><div><b>Notruf 112</b> (Rettungsdienst, Feuer) · <b>110</b> (Polizei) · Zahnärztlicher Notdienst: ' + feldText('notdienst') + '</div>' +
+      '<div><b>Wo?</b> ' + feldText('praxis', 'Praxisname') + ', ' + feldText('adresse', 'Adresse eintragen') + ' · ' + feldText('zugang', 'Etage/Zugang eintragen') + ' · <b>Rückruf:</b> ' + feldText('rueckruf') + '</div>' +
+      '<div><b>Was?</b> Kurze Beschreibung · <b>Wie viele?</b> Betroffene · <b>Welche Symptome?</b> Bewusstsein, Atmung, Blutung · <b>Warten!</b> Nicht selbst auflegen.</div>' +
+      '<div><b>Codewort für interne Hilfe:</b> ' + (wert('codewort') === 'ja' ? 'intern festgelegt (nicht aushängen)' : '<span class="offen">festlegen</span>') + '</div></div>';
+    h += '<div class="plan__szenarien">' + SZENARIEN.map(function (s) {
+      return '<div class="sz"><div class="sz__kopf"><strong>' + esc(s.titel) + '</strong><span class="sz__code">' + s.code + '</span></div><div class="sz__body">' +
+        '<dl class="sz__wer"><dt>Zuständig</dt><dd>' + feldText(s.zust[0], 'Empfang 1 eintragen') + '</dd><dt>Vertretung</dt><dd>' + feldText(s.zust[1], 'Vertretung eintragen') + '</dd><dt>' + esc(s.leitung[1]) + '</dt><dd>' + feldText(s.leitung[0]) + '</dd></dl>' +
+        '<h4>Erstmaßnahmen Empfang</h4><ol>' + s.tun.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ol>' +
+        '<h4>Wer wird informiert</h4><ul>' + s.info.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' +
+        '<h4>Dokumentieren</h4><div>' + esc(s.doku) + '</div></div></div>';
+    }).join('') +
+      '<div class="sz"><div class="sz__kopf"><strong>Grundsätze für den Empfang</strong><span class="sz__code">Alle</span></div><div class="sz__body"><ol>' +
+      '<li><b>Menschen schützen</b> geht vor Terminplan, Abrechnung und Dokumentation.</li>' +
+      '<li><b>Hilfe früh holen.</b> Niemand bleibt mit einer kritischen Situation allein.</li>' +
+      '<li><b>Betrieb sichern</b> über vorbereitete Ersatzprozesse.</li>' +
+      '<li><b>Diskretion wahren</b> – auch unter Stress keine Patientendaten laut im Wartebereich.</li>' +
+      '<li><b>Nachbereiten:</b> jedes Ereignis mit Protokoll CL-08.7 (Seite 3).</li></ol>' +
+      '<div>Der Empfang stellt keine Diagnose und gibt keine Therapieanweisungen. Medizinische Maßnahmen legt die Praxisleitung fest.</div></div></div>' +
+      '</div>';
+    h += '<div class="plan__fuss">Erstellt mit dem zenday Störungs- &amp; Notfallplan auf Basis der QM-Vorlage „08 Notfälle und Störungen“ (Empfang). Bitte praxisindividuell anpassen und freigeben. Rot = noch offen.</div>';
+
+    // Seite 2: Kontakte, Eskalation, Übung
+    h += '<div class="plan__seite"><h4>Kontaktliste und Rollen</h4><table class="plan__tabelle"><thead><tr><th>Rolle / Kontakt</th><th>Name, Telefon</th><th>Wann</th></tr></thead><tbody>' +
+      [['Empfang 1', 'empfang1', 'erkennt, holt Hilfe, dokumentiert'], ['Empfang 2 / Vertretung', 'empfang2', 'Notruf, Telefon, Rettungsdienst einweisen'], ['Ereignisleitung medizinisch', 'leitung', 'medizinische Notfälle, Warnzeichen'], ['Praxismanagement / org. Leitung', 'pm', 'Störungen, Terminplan, Nachbereitung'], ['Datenschutzkontakt', 'ds', 'Daten möglicherweise betroffen'], ['IT-Verantwortliche/r / Dienstleister', 'it', 'PVS-, Server-, Netzwerkstörung'], ['PVS-Hotline', 'pvs', 'PVS-Fehler'], ['Telefon-/Internetanbieter', 'tel', 'Telefon oder Internet ausgefallen'], ['TI-Dienstleister', 'ti', 'Konnektor, Kartenterminal'], ['Zahnärztlicher Notdienst', 'notdienst', 'außerhalb der Sprechzeiten']].map(function (r) {
+        return '<tr><td>' + esc(r[0]) + '</td><td>' + feldText(r[1]) + '</td><td>' + esc(r[2]) + '</td></tr>';
+      }).join('') + '<tr><td>Notruf / Polizei</td><td>112 / 110</td><td>Lebensgefahr, Feuer / Gewalt, Bedrohung</td></tr></tbody></table>';
+    h += '<h4>Eskalationsmatrix</h4><table class="plan__tabelle"><thead><tr><th>Stufe</th><th>Beispiele</th><th>Maßnahme</th></tr></thead><tbody>' +
+      '<tr><td><span class="stufe stufe--rot"></span>Rot</td><td>Lebensgefahr, Bewusstlosigkeit, Atemnot, starke Blutung, Feuer, akute Gewalt</td><td>Sofort interne Hilfe + 112 bzw. 110; Patient nicht allein lassen; Praxisleitung informieren.</td></tr>' +
+      '<tr><td><span class="stufe stufe--orange"></span>Orange</td><td>Schwellung, Fieber, Schluckbeschwerden, starke Schmerzen, PVS-Komplettausfall, Telefon komplett tot</td><td>Sofort Behandler, Praxismanagement bzw. IT; Terminplan anpassen; Ersatzprozess starten.</td></tr>' +
+      '<tr><td><span class="stufe stufe--gelb"></span>Gelb</td><td>Verzögerung, Teilausfall, unklare Beschwerden, angespannte Gesprächssituation</td><td>Rücksprache mit zuständiger Person; dokumentieren; Verlauf beobachten.</td></tr>' +
+      '<tr><td><span class="stufe stufe--gruen"></span>Grün</td><td>Routinefrage, kleinere Störung ohne Patientengefährdung</td><td>Standardprozess anwenden; bei Wiederholung melden.</td></tr></tbody></table>';
+    h += '<h4>Vorbereitung und Übungsrhythmus</h4><table class="plan__tabelle"><thead><tr><th>Punkt</th><th>Stand</th></tr></thead><tbody>' +
+      [['Codewort intern festgelegt und geschult', 'codewort'], ['Standort Notfallkoffer, AED, Sauerstoff allen am Empfang bekannt', 'ausstattung'], ['Notfalltraining (BLS/AED) aktuell und dokumentiert', 'training'], ['Papier-Ersatzliste für PVS-Ausfall bereit', 'papier'], ['Ersatztelefon / Rufumleitung festgelegt', 'ersatztel']].map(function (r) {
+        return '<tr><td>' + esc(r[0]) + '</td><td>' + wahlText(r[1]) + '</td></tr>';
+      }).join('') +
+      '<tr><td>Übungsrhythmus Notfall- und Störungsabläufe (Praxis legt fest)</td><td>' + (UEBUNG[wert('uebung')] ? UEBUNG[wert('uebung')] + ' · nächste Übung: ________' : '<span class="offen">festlegen</span>') + '</td></tr></tbody></table>' +
+      '<div class="plan__fuss">Vorschlag der QM-Vorlage: Notfalltraining/BLS/AED mindestens jährlich und bei Neueinstellung; Notfallrollen halbjährlich kurz wiederholen; PVS-/IT- und Telefon-/TI-Ausfallübung jährlich; Deeskalation jährlich oder nach Vorfall. Ihre Praxis legt die Intervalle fest.</div></div>';
+
+    // Seite 3: Nachbereitung
+    h += '<div class="plan__seite"><h4>Nachbereitungsprotokoll nach Ereignis (CL-08.7)</h4><table class="plan__tabelle"><tbody>' +
+      ['Datum / Uhrzeit, Szenario', 'Beteiligte'].map(function (t) { return '<tr><th style="width:38%">' + t + '</th><td class="leer"></td></tr>'; }).join('') + '</tbody></table>' +
+      '<table class="plan__tabelle"><thead><tr><th style="width:6%">✓</th><th>Prüfpunkt</th><th style="width:38%">Bemerkung / Ergebnis</th></tr></thead><tbody>' +
+      ['Protokoll vollständig und sachlich (Notfall-, IT-Störungs- oder Sicherheitsvorfallprotokoll).', 'Betroffene Teammitglieder kurz entlastet, Gespräch angeboten.', 'Material, Technik oder Unterlagen wiederhergestellt.', 'Datenschutzrelevanz geprüft.', 'Ursache und Verbesserungsmaßnahme festgelegt.', 'SOP oder Checkliste bei Bedarf angepasst.', 'Schulungsbedarf ermittelt.'].map(function (t) { return '<tr><td>☐</td><td>' + t + '</td><td class="leer"></td></tr>'; }).join('') + '</tbody></table>' +
+      '<h4>Verbesserungsmaßnahmen</h4><table class="plan__tabelle"><thead><tr><th>Problem / Ereignis</th><th>Maßnahme</th><th>Verantwortlich</th><th>Frist</th><th>Wirksam geprüft</th></tr></thead><tbody>' +
+      [1, 2, 3, 4].map(function () { return '<tr><td class="leer"></td><td></td><td></td><td></td><td></td></tr>'; }).join('') + '</tbody></table>' +
+      '<table class="plan__tabelle"><tbody><tr><th style="width:38%">Nachbesprechung durchgeführt am / von</th><td class="leer"></td></tr><tr><th>Unterschrift Praxisleitung</th><td class="leer"></td></tr></tbody></table>' +
+      '<div class="plan__fuss">Kein Ereignis ohne Maßnahme: Eine Maßnahme ohne Verantwortliche und Frist gilt als nicht geplant. Mit zenday laufen Maßnahmen, Übungen und Nachbereitung als Aufgaben mit Erinnerung – Demo: calendly.com/digitalesqm/demo-praesentation</div></div>';
+    return h;
+  }
+
+  function planText() {
+    var z = ['STÖRUNGS- & NOTFALLPLAN EMPFANG – ' + (wert('praxis') || 'Ihre Praxis') + ' (Stand ' + heute() + ')', '',
+      'NOTRUF 112 / Polizei 110', 'Adresse: ' + (wert('adresse') || '[eintragen]') + ' · ' + (wert('zugang') || '[Etage/Zugang]'), 'Rückruf: ' + (wert('rueckruf') || '[eintragen]'), '', 'KONTAKTE'];
+    ['empfang1', 'empfang2', 'leitung', 'pm', 'ds', 'it', 'pvs', 'tel', 'ti', 'notdienst'].forEach(function (k) { z.push('- ' + LABEL[k].label + ': ' + (wert(k) || '[eintragen]')); });
+    z.push('');
+    SZENARIEN.forEach(function (s) {
+      z.push(s.code + ' ' + s.titel.toUpperCase());
+      z.push('Zuständig: ' + (wert(s.zust[0]) || '[eintragen]') + ' · Vertretung: ' + (wert(s.zust[1]) || '[eintragen]'));
+      s.tun.forEach(function (t, i) { z.push((i + 1) + '. ' + t); });
+      z.push('Informieren: ' + s.info.join('; '));
+      z.push('Dokumentieren: ' + s.doku, '');
+    });
+    z.push('Bitte praxisindividuell anpassen und durch die Praxisleitung freigeben. Erstellt mit zenday.');
+    return z.join('\n');
+  }
+
+  /* ===================== AKTIONEN (mit Lead-Gate) ===================== */
+  function gate(aktion, button) {
+    var bew = SZENARIEN.map(bewerte);
+    return window.zdLeadGate({
+      slug: SLUG, aktion: aktion,
+      titel: 'Ihren Notfallplan freischalten',
+      text: 'Einmal Kontaktdaten angeben, dann können Sie Ihren Plan drucken, herunterladen und kopieren.',
+      button: button, praxis: wert('praxis'),
+      extra: { ergebnis: bew.map(function (b, i) { return SZENARIEN[i].code + ':' + b.status; }).join(' '), offene_punkte: Object.keys(LABEL).filter(function (k) { return luecke(k) > 0; }).length }
+    });
+  }
+  function hinweis(t) { var el = $('aktion-hinweis'); el.textContent = t; el.hidden = false; }
+  $('btn-drucken').addEventListener('click', function () {
+    gate('druck', 'Freischalten und drucken').then(function () { setTimeout(function () { window.print(); }, 150); });
+  });
+  $('btn-download').addEventListener('click', function () {
+    gate('download', 'Freischalten und herunterladen').then(function () {
+      var css = Array.prototype.map.call(document.styleSheets, function (s) { try { return Array.prototype.map.call(s.cssRules, function (r) { return r.cssText; }).join('\n'); } catch (e) { return ''; } }).join('\n');
+      var doc = '<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Störungs- & Notfallplan Empfang</title>' +
+        '<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet"><style>' + css + ' body{background:#fff;padding:24px} @media print{body{padding:0}}</style></head><body><main><div id="check"><div class="zd-container"><div id="ansicht-ergebnis"><div id="plan-bereich"><div class="plan" id="plan">' + planHtml() + '</div></div></div></div></div></main></body></html>';
+      var url = URL.createObjectURL(new Blob([doc], { type: 'text/html' }));
+      var a = document.createElement('a');
+      a.href = url; a.download = 'notfallplan-empfang' + (wert('praxis') ? '-' + wert('praxis').toLowerCase().replace(/[^a-z0-9äöüß]+/g, '-').replace(/^-|-$/g, '') : '') + '.html';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+      hinweis('Ihr Plan wurde als HTML-Datei heruntergeladen. Öffnen Sie sie im Browser und drucken Sie sie als PDF.');
+    });
+  });
+  $('btn-kopieren').addEventListener('click', function () {
+    gate('kopie', 'Freischalten und kopieren').then(function () {
+      var text = planText();
+      var ok = function () { hinweis('Plan und Kontakte sind in der Zwischenablage. Fügen Sie sie z. B. in Ihr QM-Dokument ein.'); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(ok, function () { fallback(text); ok(); });
+      else { fallback(text); ok(); }
+    });
+  });
+  function fallback(text) {
+    var t = document.createElement('textarea'); t.value = text; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0';
+    document.body.appendChild(t); t.select(); try { document.execCommand('copy'); } catch (e) {} t.remove();
+  }
+})();
+</script>
+</body>
+</html>
