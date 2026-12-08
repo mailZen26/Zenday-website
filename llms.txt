@@ -48,6 +48,7 @@
 - [Ausfall-Risiko-Check](https://www.zen-day.ai/learning-lab/mini-apps/ausfall-risiko-check/): welche Abläufe an einer Person hängen
 - [Nachhalte-Rechner](https://www.zen-day.ai/learning-lab/mini-apps/nachhalte-rechner/): wie viel Führungszeit pro Jahr ins Erinnern und Nachhalten geht, mit Delegations-Ampel und Abgabeplan
 - [Maßnahmenplan nach der Begehung](https://www.zen-day.ai/learning-lab/mini-apps/massnahmenplan-begehung/): aus den Feststellungen der Begehung ein Plan mit Fristen, Zuständigkeiten, Zwischenterminen und Nachweisen
+- [Störungs- & Notfallplan Empfang](https://www.zen-day.ai/learning-lab/mini-apps/notfallplan-empfang/): druckbarer Plan für 5 Szenarien am Empfang mit Zuständigkeit, Vertretung, Erstmaßnahmen und Kontakten
 
 ## Kostenlose Leitfäden (E-Books)
 
