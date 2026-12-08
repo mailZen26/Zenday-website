@@ -46,6 +46,7 @@
 - [Übernahme-Check](https://www.zen-day.ai/learning-lab/mini-apps/uebernahme-check/): Prüfpunkte bei der Praxisübernahme
 - [Standort-Vergleich](https://www.zen-day.ai/learning-lab/mini-apps/standort-vergleich/): wie einheitlich mehrere Standorte zehn QM-Standards umsetzen, mit Ampel je Standort
 - [Ausfall-Risiko-Check](https://www.zen-day.ai/learning-lab/mini-apps/ausfall-risiko-check/): welche Abläufe an einer Person hängen
+- [Nachhalte-Rechner](https://www.zen-day.ai/learning-lab/mini-apps/nachhalte-rechner/): wie viel Führungszeit pro Jahr ins Erinnern und Nachhalten geht, mit Delegations-Ampel und Abgabeplan
 
 ## Kostenlose Leitfäden (E-Books)
 
