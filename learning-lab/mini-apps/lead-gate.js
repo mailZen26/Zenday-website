@@ -48,6 +48,7 @@
         '<form class="zd-formular" novalidate>' +
           '<div class="zd-grid zd-grid--2">' +
             '<div class="zd-feld"><label for="zdlg-vorname">Vorname<span class="zd-pflicht">*</span></label><input class="zd-input" id="zdlg-vorname" name="vorname" autocomplete="given-name" autofocus required></div>' +
+            '<div class="zd-feld"><label for="zdlg-praxisname">Name der Zahnarztpraxis<span class="zd-pflicht">*</span></label><input class="zd-input" id="zdlg-praxisname" name="praxisname" autocomplete="organization" required></div>' +
             '<div class="zd-feld"><label for="zdlg-rolle">Ihre Rolle<span class="zd-pflicht">*</span></label>' +
               '<select class="zd-select" id="zdlg-rolle" name="rolle" required>' +
                 '<option value="">Bitte wählen</option>' +
