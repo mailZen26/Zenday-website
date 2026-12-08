@@ -1,0 +1,1138 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nachhalte-Rechner für Zahnarztpraxen | zenday</title>
+<meta name="description" content="Wie viele Stunden pro Woche verbringen Sie mit Erinnern? Rechnen Sie mit Ihren eigenen Zahlen aus, wie viel Führungszeit ins Nachhalten geht – und welche 5 Themen Sie zuerst abgeben können.">
+<link rel="canonical" href="https://www.zen-day.ai/learning-lab/mini-apps/nachhalte-rechner/">
+<meta property="og:title" content="Wie viele Stunden pro Woche verbringen Sie mit Erinnern?">
+<meta property="og:description" content="Kostenloser Rechner für Praxisinhaber:innen: Nachhaltezeit pro Jahr mit eigenen Zahlen, Delegations-Ampel und Abgabeplan für die 5 wichtigsten Themen.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="zenday">
+<meta property="og:url" content="https://www.zen-day.ai/learning-lab/mini-apps/nachhalte-rechner/">
+<meta property="og:image" content="https://www.zen-day.ai/learning-lab/mini-apps/nachhalte-rechner/assets/og-bild.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/zenday.css?v=0.5.1">
+<style>
+  /* Nachhalte-Rechner: Landing und App auf derselben Seite (wie Ausfall-Risiko-Check und Maßnahmenplan) */
+  :root { color-scheme: light; }
+  .zd-header { top: env(safe-area-inset-top, 0px); }
+  [hidden] { display: none !important; }
+
+  /* ---------- Landing ---------- */
+  .lp-hero h1 { max-width: 15ch; }
+  .lp-vorschau { background: var(--zd-weiss); border: 1px solid var(--zd-linie); border-radius: var(--zd-radius-l); box-shadow: var(--zd-schatten-l); padding: var(--zd-s-5); display: grid; gap: var(--zd-s-4); }
+  .lp-vorschau__kopf { display: flex; justify-content: space-between; align-items: center; gap: var(--zd-s-3); flex-wrap: wrap; }
+  .lp-vorschau__kopf strong { font-size: var(--zd-fs-m); }
+  .lp-gross { display: flex; align-items: baseline; gap: var(--zd-s-2); flex-wrap: wrap; }
+  .lp-gross b { font-size: clamp(2.25rem, 1.8rem + 2vw, 3.25rem); line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .lp-gross span { color: var(--zd-text-leise); font-size: var(--zd-fs-s); }
+  .lp-balken { list-style: none; padding: 0; display: grid; gap: var(--zd-s-3); }
+  .lp-balken li { margin: 0; display: grid; grid-template-columns: 1fr auto; gap: var(--zd-s-1) var(--zd-s-3); font-size: var(--zd-fs-s); }
+  .lp-balken li > i { grid-column: 1 / -1; height: 8px; border-radius: var(--zd-radius-pill); background: var(--zd-linie); overflow: hidden; }
+  .lp-balken li > i > em { display: block; height: 100%; background: var(--zd-verlauf); border-radius: inherit; }
+  .lp-balken b { font-variant-numeric: tabular-nums; color: var(--zd-anthrazit); }
+
+  .lp-reframe { font-size: var(--zd-fs-h3); line-height: 1.35; color: var(--zd-anthrazit); font-weight: 600; max-width: 30ch; text-wrap: balance; }
+  .lp-fragen { list-style: none; padding: 0; display: grid; gap: var(--zd-s-3); }
+  .lp-fragen li { margin: 0; background: var(--zd-weiss); border: 1px solid var(--zd-linie); border-radius: var(--zd-radius) var(--zd-radius) var(--zd-radius) 6px; padding: var(--zd-s-4) var(--zd-s-5); color: var(--zd-anthrazit); font-weight: 500; }
+  .lp-fragen span { display: block; font-size: var(--zd-fs-xs); color: var(--zd-text-leise); font-weight: 400; margin-top: var(--zd-s-1); }
+
+  /* ---------- App ---------- */
+  .nr-app { padding-block: var(--zd-s-7) var(--zd-s-8); }
+  .nr-schrittleiste { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--zd-s-2); }
+  .nr-schrittleiste li { margin: 0; display: grid; gap: var(--zd-s-2); font-size: var(--zd-fs-xs); font-weight: 600; color: var(--zd-text-leise); }
+  .nr-schrittleiste li::before { content: ""; height: 6px; border-radius: var(--zd-radius-pill); background: var(--zd-linie); }
+  .nr-schrittleiste li[data-stand="fertig"]::before, .nr-schrittleiste li[data-stand="aktiv"]::before { background: var(--zd-verlauf); }
+  .nr-schrittleiste li[data-stand="aktiv"] { color: var(--zd-anthrazit); }
+  @media (max-width: 479px) { .nr-schrittleiste span { display: none; } }
+  .nr-titel:focus { outline: none; }
+  .nr-navi { display: flex; justify-content: space-between; align-items: center; gap: var(--zd-s-3); flex-wrap: wrap; }
+  .nr-felder { display: grid; gap: var(--zd-s-4); }
+  @media (min-width: 640px) { .nr-felder--2 { grid-template-columns: repeat(2, 1fr); } .nr-felder--3 { grid-template-columns: repeat(3, 1fr); } }
+
+  /* Rollen */
+  .nr-rollen { list-style: none; padding: 0; display: grid; gap: var(--zd-s-3); }
+  .nr-rollen > li { margin: 0; }
+  .nr-rolle { display: grid; gap: var(--zd-s-3); background: var(--zd-weiss); border: 1px solid var(--zd-linie); border-radius: var(--zd-radius); padding: var(--zd-s-4) var(--zd-s-5); }
+  .nr-rolle[data-aktiv="nein"] { background: var(--zd-grund); }
+  .nr-rolle[data-aktiv="nein"] .nr-rolle__felder { display: none; }
+  .nr-rolle .zd-check { min-height: 44px; align-items: center; font-weight: 600; color: var(--zd-anthrazit); font-size: var(--zd-fs-m); }
+  .nr-euro { position: relative; }
+  .nr-euro .zd-input { padding-right: 4.5rem; }
+  .nr-euro::after { content: "€ / Std."; position: absolute; right: 1rem; top: 50%; transform: translateY(-50%); font-size: var(--zd-fs-s); color: var(--zd-text-leise); pointer-events: none; }
+
+  /* Kategorien */
+  .nr-kats { list-style: none; padding: 0; display: grid; gap: var(--zd-s-3); }
+  .nr-kats > li { margin: 0; }
+  .nr-kat { display: grid; gap: var(--zd-s-3); background: var(--zd-weiss); border: 1px solid var(--zd-linie); border-radius: var(--zd-radius); padding: var(--zd-s-4) var(--zd-s-5); }
+  .nr-kat__kopf strong { display: block; color: var(--zd-anthrazit); }
+  .nr-kat__kopf span { font-size: var(--zd-fs-s); color: var(--zd-text-leise); }
+  .nr-kat__felder { display: grid; gap: var(--zd-s-3); grid-template-columns: 1fr; }
+  @media (min-width: 640px) { .nr-kat__felder { grid-template-columns: 1.1fr 1fr 1fr; align-items: end; } }
+  @media (min-width: 360px) and (max-width: 639px) { .nr-kat__felder { grid-template-columns: 1fr 1fr; align-items: end; } .nr-kat__felder > :first-child { grid-column: 1 / -1; } }
+  .nr-zaehler { display: grid; grid-template-columns: 44px 1fr 44px; gap: var(--zd-s-2); align-items: center; }
+  .nr-zaehler button { width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--zd-linie-stark); background: var(--zd-weiss); font-size: 1.25rem; line-height: 1; color: var(--zd-anthrazit); }
+  .nr-zaehler button:hover { border-color: var(--zd-anthrazit); }
+  .nr-zaehler .zd-input { text-align: center; font-variant-numeric: tabular-nums; padding-inline: var(--zd-s-2); }
+  .nr-kat__summe { font-size: var(--zd-fs-s); color: var(--zd-text-leise); }
+  .nr-kat__summe b { color: var(--zd-anthrazit); font-variant-numeric: tabular-nums; }
+  .nr-zwischensumme { position: sticky; bottom: calc(var(--zd-s-3) + env(safe-area-inset-bottom)); z-index: 5; display: flex; justify-content: space-between; align-items: center; gap: var(--zd-s-3); flex-wrap: wrap; background: var(--zd-anthrazit); color: rgba(255,255,255,0.85); border-radius: var(--zd-radius-s); padding: var(--zd-s-3) var(--zd-s-5); box-shadow: var(--zd-schatten); font-size: var(--zd-fs-s); }
+  .nr-zwischensumme b { color: var(--zd-weiss); font-size: var(--zd-fs-l); font-variant-numeric: tabular-nums; }
+
+  /* Ampel-Fragen */
+  .nr-fragen { list-style: none; padding: 0; display: grid; gap: var(--zd-s-3); counter-reset: nr-frage; }
+  .nr-fragen > li { margin: 0; counter-increment: nr-frage; }
+  .nr-frage { display: grid; gap: var(--zd-s-3); background: var(--zd-weiss); border: 1px solid var(--zd-linie); border-radius: var(--zd-radius); padding: var(--zd-s-4) var(--zd-s-5); }
+  .nr-frage legend { font-weight: 600; color: var(--zd-anthrazit); padding: 0; display: flex; gap: var(--zd-s-3); }
+  .nr-frage legend::before { content: counter(nr-frage); flex: none; display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--zd-verlauf-button); font-size: var(--zd-fs-xs); font-weight: 700; color: var(--zd-anthrazit); }
+  .nr-frage fieldset { border: 0; padding: 0; margin: 0; min-width: 0; display: grid; gap: var(--zd-s-3); }
+  .nr-optionen { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--zd-s-2); }
+  .nr-optionen label { position: relative; }
+  .nr-optionen input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .nr-optionen span { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 var(--zd-s-2); border-radius: var(--zd-radius-pill); border: 1.5px solid var(--zd-linie-stark); background: var(--zd-weiss); font-size: var(--zd-fs-s); font-weight: 600; color: var(--zd-anthrazit); cursor: pointer; text-align: center; }
+  .nr-optionen input:focus-visible + span { outline: 3px solid rgba(59, 130, 246, 0.55); outline-offset: 2px; }
+  .nr-optionen input:checked + span { border-color: var(--zd-blau); background: var(--zd-blau-hell); }
+  .nr-optionen input[value="2"]:checked + span { border-color: #1FAFA6; background: var(--zd-tuerkis-hell); }
+  .nr-optionen input[value="1"]:checked + span { border-color: #C99A00; background: var(--zd-gelb-hell); }
+  .nr-optionen input[value="0"]:checked + span { border-color: var(--zd-koralle); background: var(--zd-koralle-hell); }
+  .nr-fehler { font-size: var(--zd-fs-s); }
+
+  /* Ergebnis */
+  .nr-kennzahlen { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--zd-s-3); }
+  @media (min-width: 720px) { .nr-kennzahlen { grid-template-columns: repeat(4, 1fr); } }
+  .nr-kennzahlen > div { background: var(--zd-weiss); border: 1px solid var(--zd-linie); border-radius: var(--zd-radius-s); padding: var(--zd-s-4); }
+  .nr-kennzahlen .zd-kennzahl__wert { font-size: clamp(1.5rem, 1.2rem + 1.5vw, 2.25rem); font-variant-numeric: tabular-nums; }
+  .nr-ampel { display: grid; gap: var(--zd-s-3); grid-template-columns: auto 1fr; align-items: start; background: var(--zd-weiss); border: 1px solid var(--zd-linie); border-left: 6px solid var(--zd-tuerkis); border-radius: var(--zd-radius-s); padding: var(--zd-s-4) var(--zd-s-5); }
+  .nr-ampel[data-stufe="rot"] { border-left-color: var(--zd-koralle); }
+  .nr-ampel[data-stufe="gelb"] { border-left-color: var(--zd-gelb); }
+  .nr-ampel__punkte { font-size: var(--zd-fs-h3); font-weight: 700; color: var(--zd-anthrazit); font-variant-numeric: tabular-nums; line-height: 1.1; }
+  .nr-ampel__punkte small { display: block; font-size: var(--zd-fs-xs); font-weight: 400; color: var(--zd-text-leise); }
+  .nr-ampel h3 { font-size: var(--zd-fs-h4); }
+  .nr-ampel p { font-size: var(--zd-fs-s); margin-top: var(--zd-s-1); }
+  .nr-verteilung { list-style: none; padding: 0; display: grid; gap: var(--zd-s-3); }
+  .nr-verteilung li { margin: 0; display: grid; grid-template-columns: 1fr auto; gap: var(--zd-s-1) var(--zd-s-3); font-size: var(--zd-fs-s); }
+  .nr-verteilung li > i { grid-column: 1 / -1; height: 8px; border-radius: var(--zd-radius-pill); background: var(--zd-linie); overflow: hidden; }
+  .nr-verteilung li > i > em { display: block; height: 100%; background: var(--zd-verlauf); border-radius: inherit; }
+  .nr-verteilung b { color: var(--zd-anthrazit); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .nr-verteilung small { display: block; color: var(--zd-text-leise); font-size: var(--zd-fs-xs); }
+  .nr-top { list-style: none; padding: 0; display: grid; gap: var(--zd-s-3); counter-reset: nr-top; }
+  .nr-top > li { margin: 0; counter-increment: nr-top; display: grid; grid-template-columns: 32px 1fr; gap: var(--zd-s-3); align-items: start; background: var(--zd-weiss); border: 1px solid var(--zd-linie); border-radius: var(--zd-radius-s); padding: var(--zd-s-4) var(--zd-s-5); }
+  .nr-top > li::before { content: counter(nr-top); display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--zd-verlauf-button); color: var(--zd-anthrazit); font-weight: 700; font-size: var(--zd-fs-s); }
+  .nr-top strong { display: block; color: var(--zd-anthrazit); }
+  .nr-top p { font-size: var(--zd-fs-s); margin-top: var(--zd-s-1); }
+  .nr-top .nr-gesperrt { color: var(--zd-text-leise); font-style: italic; }
+  .nr-rechenweg { font-size: var(--zd-fs-s); }
+  .nr-rechenweg table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  .nr-rechenweg th, .nr-rechenweg td { text-align: left; padding: var(--zd-s-2) var(--zd-s-2); border-top: 1px solid var(--zd-linie); vertical-align: top; }
+  .nr-rechenweg th { font-weight: 600; color: var(--zd-anthrazit); border-top: 0; }
+  .nr-rechenweg td:not(:first-child), .nr-rechenweg th:not(:first-child) { text-align: right; white-space: nowrap; }
+  .nr-rechenweg-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .nr-details { background: var(--zd-weiss); border: 1px solid var(--zd-linie); border-radius: var(--zd-radius-s); padding: 0 var(--zd-s-5); }
+  .nr-details summary { min-height: 52px; display: flex; align-items: center; cursor: pointer; font-weight: 600; color: var(--zd-anthrazit); }
+  .nr-details > div { padding-bottom: var(--zd-s-5); display: grid; gap: var(--zd-s-3); }
+  .nr-aktionen { display: flex; flex-wrap: wrap; gap: var(--zd-s-3); }
+  .nr-hinweis-klein { font-size: var(--zd-fs-xs); color: var(--zd-text-leise); }
+
+  /* Druckfassung: nur im Druck sichtbar */
+  .nr-druck { display: none; }
+  @media print {
+    @page { size: A4; margin: 14mm 14mm 16mm; }
+    body { background: #fff; font-size: 10.5pt; padding: 0 !important; }
+    .zd-header, .zd-footer, .zd-cta-leiste, .zd-skip-link, .zd-cookie, .zd-cookie-link, #ansicht-start, #app { display: none !important; }
+    .nr-druck { display: block !important; color: var(--zd-anthrazit); }
+    .nr-druck h1 { font-size: 18pt; margin-bottom: 2mm; }
+    .nr-druck h2 { font-size: 13pt; margin: 7mm 0 3mm; break-after: avoid; }
+    .nr-druck h3 { font-size: 11pt; margin: 4mm 0 1.5mm; break-after: avoid; }
+    .nr-druck p, .nr-druck li { font-size: 10pt; max-width: none; }
+    .nr-druck table { width: 100%; border-collapse: collapse; font-size: 8.5pt; }
+    .nr-druck th, .nr-druck td { border: 0.5pt solid #C9CCD3; padding: 1.5mm 2mm; text-align: left; vertical-align: top; }
+    .nr-druck th { background: var(--zd-grund); font-weight: 700; }
+    .nr-druck tr { break-inside: avoid; }
+    .nr-druck td.d-zahl, .nr-druck th.d-zahl { text-align: right; white-space: nowrap; }
+    .nr-druck .d-kopf { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 1.5pt solid var(--zd-anthrazit); padding-bottom: 3mm; margin-bottom: 4mm; }
+    .nr-druck .d-wortmarke { font-size: 16pt; letter-spacing: -0.02em; }
+    .nr-druck .d-wortmarke b { font-weight: 700; } .nr-druck .d-wortmarke span { font-weight: 400; }
+    .nr-druck .d-kz { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; margin: 3mm 0 4mm; }
+    .nr-druck .d-kz div { border: 0.5pt solid #C9CCD3; border-radius: 2.5mm; padding: 2.5mm 3mm; }
+    .nr-druck .d-kz b { display: block; font-size: 15pt; line-height: 1.1; }
+    .nr-druck .d-kz span { font-size: 8pt; color: var(--zd-text-leise); }
+    .nr-druck .d-box { border: 0.5pt solid #C9CCD3; border-radius: 3mm; padding: 2.5mm 4mm; margin-bottom: 2.5mm; break-inside: avoid; }
+    .nr-druck .d-box h3 { margin-top: 0; }
+    .nr-druck .d-box p { margin-top: 1mm; }
+    .nr-druck .d-felder { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2mm 5mm; margin-top: 1.5mm; font-size: 8.5pt; color: var(--zd-text-leise); }
+    .nr-druck .d-linie { border-bottom: 0.5pt solid #9AA0AA; min-height: 5mm; }
+    .nr-druck .d-matrix td { height: 9mm; }
+    .nr-druck .d-seite { break-before: page; }
+    .nr-druck .d-fuss { margin-top: 6mm; font-size: 8pt; color: var(--zd-text-leise); }
+  }
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  { "@type": "Organization", "@id": "https://www.zen-day.ai/#organisation", "name": "Ventria GmbH", "url": "https://www.zen-day.ai/" },
+  {
+   "@type": "WebApplication",
+   "@id": "https://www.zen-day.ai/learning-lab/mini-apps/nachhalte-rechner/#app",
+   "name": "Nachhalte-Rechner für Zahnarztpraxen",
+   "description": "Mit eigenen Zahlen berechnen, wie viel Führungszeit in der Zahnarztpraxis ins Erinnern und Nachhalten geht, und einen Abgabeplan für die 5 wichtigsten Themen erhalten.",
+   "url": "https://www.zen-day.ai/learning-lab/mini-apps/nachhalte-rechner/",
+   "applicationCategory": "BusinessApplication",
+   "operatingSystem": "Web",
+   "inLanguage": "de-DE",
+   "isAccessibleForFree": true,
+   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+   "publisher": { "@id": "https://www.zen-day.ai/#organisation" },
+   "audience": { "@type": "Audience", "audienceType": "Zahnarztpraxen: Praxisinhaber:innen, Praxismanager:innen" }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Startseite", "item": "https://www.zen-day.ai/" },
+    { "@type": "ListItem", "position": 2, "name": "Learning Lab", "item": "https://www.zen-day.ai/learning-lab/" },
+    { "@type": "ListItem", "position": 3, "name": "Nachhalte-Rechner", "item": "https://www.zen-day.ai/learning-lab/mini-apps/nachhalte-rechner/" }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body class="zd-mit-cta-leiste">
+
+<a class="zd-skip-link" href="#inhalt">Zum Inhalt springen</a>
+<header class="zd-header">
+  <div class="zd-container zd-header__innen">
+    <a class="zd-wortmarke" href="https://www.zen-day.ai/"><b>zen</b><span>day</span></a>
+    <div class="zd-header__aktionen">
+      <button type="button" class="zd-btn zd-btn--dunkel zd-btn--klein js-start">Jetzt rechnen</button>
+    </div>
+  </div>
+</header>
+
+<main id="inhalt">
+
+<!-- ======================= LANDING ======================= -->
+<div id="ansicht-start">
+
+  <!-- 1 HERO -->
+  <section class="zd-hero zd-hero--ellipse lp-hero">
+    <div class="zd-container">
+      <div class="zd-split zd-split--text-breit">
+        <div class="zd-stack">
+          <span class="zd-badge zd-badge--violett zd-badge--punkt">Kostenloser Rechner für Praxisinhaber:innen</span>
+          <h1>Wie viele Stunden pro Woche verbringen Sie mit <span class="zd-text-verlauf">Erinnern?</span></h1>
+          <p class="zd-lead">Nachfragen, erinnern, kontrollieren: Rechnen Sie mit <b>Ihren eigenen Zahlen</b> aus, wie viel Führungszeit ins Nachhalten geht. Dazu erhalten Sie die <b>5 Themen, die Sie zuerst abgeben können.</b></p>
+          <div class="zd-reihe zd-reihe--stapeln">
+            <button type="button" class="zd-btn zd-btn--primaer zd-btn--gross js-start">Nachhaltezeit berechnen</button>
+            <button type="button" id="btn-fortsetzen" class="zd-btn zd-btn--sekundaer zd-btn--gross" hidden>Fortsetzen</button>
+          </div>
+          <div class="zd-vertrauen">
+            <span>Ca. 4 Minuten</span>
+            <span>Ergebnis ohne Anmeldung</span>
+            <span>Ihre Eingaben bleiben in Ihrem Browser</span>
+          </div>
+          <button type="button" class="zd-btn zd-btn--link js-beispiel">Beispielrechnung ansehen →</button>
+        </div>
+
+        <div class="lp-vorschau" aria-label="Beispiel eines Ergebnisses">
+          <div class="lp-vorschau__kopf">
+            <strong>Ihre Nachhaltezeit</strong>
+            <span class="zd-badge zd-badge--gelb">Beispielrechnung</span>
+          </div>
+          <div class="lp-gross"><b>3,8 Std.</b><span>pro Woche · 176 Std. im Jahr</span></div>
+          <ul class="lp-balken">
+            <li><span>Aufgaben nachfragen</span><b>60 Min.</b><i><em style="width:100%"></em></i></li>
+            <li><span>„Wo steht das?“ beantworten</span><b>50 Min.</b><i><em style="width:83%"></em></i></li>
+            <li><span>Schulungen &amp; Unterweisungen</span><b>40 Min.</b><i><em style="width:67%"></em></i></li>
+            <li><span>Übergaben klären</span><b>30 Min.</b><i><em style="width:50%"></em></i></li>
+          </ul>
+          <p class="zd-klein zd-leise">Gerechnet wird nur mit Ihren Angaben – ohne Durchschnittswerte.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 REFRAME -->
+  <section class="zd-sektion zd-sektion--weiss">
+    <div class="zd-container">
+      <div class="zd-split">
+        <div class="zd-stack">
+          <span class="zd-eyebrow">Das eigentliche Problem</span>
+          <p class="lp-reframe">Ihr QM ist nicht das Problem. Es fehlt jemand, der <span class="zd-text-verlauf">nachhält.</span></p>
+          <p>Abläufe, Pläne und Unterweisungen gibt es in den meisten Praxen. Doch ob sie auch passieren, hängt oft an einer Person, die erinnert. <b>Diese Zeit taucht in keinem Dienstplan auf – deshalb lohnt es sich, sie einmal zu rechnen.</b></p>
+        </div>
+        <ul class="lp-fragen" aria-label="Typische Nachfragen im Praxisalltag">
+          <li>„Ist die Wartung schon beauftragt?“<span>Aufgaben nachfragen</span></li>
+          <li>„Wer hat die Unterweisung noch nicht unterschrieben?“<span>Schulungen</span></li>
+          <li>„Wo steht nochmal, wie das geht?“<span>Wissen suchen</span></li>
+          <li>„Hat die Frühschicht das weitergegeben?“<span>Übergaben</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 SO FUNKTIONIERT ES -->
+  <section class="zd-sektion">
+    <div class="zd-container">
+      <div class="zd-sektion-kopf">
+        <span class="zd-eyebrow">So funktioniert der Rechner</span>
+        <h2>3 Schritte zu Ihrer eigenen Zahl</h2>
+        <p>Sie schätzen, wie oft Sie in einer normalen Woche erinnern und wie lange das jeweils dauert. Der Rechner zeigt die Summe, wer sie trägt und wo Sie anfangen.</p>
+      </div>
+      <ol class="zd-schritte">
+        <li class="zd-schritt">
+          <h3>Wer hält nach?</h3>
+          <p>Sie selbst, Ihre Praxismanagerin oder weitere Führungskräfte – optional mit Ihrem eigenen Stundenansatz.</p>
+        </li>
+        <li class="zd-schritt">
+          <h3>Wie oft &amp; wie lange?</h3>
+          <p>6 typische Situationen: Aufgaben, Schulungen, Prüfungen, Übergaben, Rückfragen, Nacharbeit.</p>
+        </li>
+        <li class="zd-schritt">
+          <h3>Was ist geregelt?</h3>
+          <p>8 kurze Fragen zu Zuständigkeit, Vertretung, Jahresübersicht und Eskalation.</p>
+        </li>
+      </ol>
+      <div class="zd-split zd-mt-8">
+        <div class="zd-stack">
+          <h3>Das erhalten Sie</h3>
+          <ul class="zd-checkliste">
+            <li><b>Sofort:</b> Ihre Nachhaltezeit pro Woche und Jahr, wer sie trägt und – falls angegeben – ihren Gegenwert.</li>
+            <li><b>Delegations-Ampel:</b> wie gut Ihre Praxis heute ohne Erinnern läuft.</li>
+            <li><b>Abgabeplan:</b> die 5 Themen, die Sie zuerst abgeben können, mit erstem Schritt.</li>
+            <li><b>Vorlage Zuständigkeitsmatrix</b> mit Vertretung – zum Ausdrucken für die Teambesprechung.</li>
+          </ul>
+        </div>
+        <p class="zd-hinweis zd-hinweis--info">Der Rechner arbeitet ausschließlich mit Ihren Schätzungen. Er enthält keine Durchschnittswerte anderer Praxen und keine Versprechen, wie viel Zeit Sie sparen.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 EMOTIONAL -->
+  <section class="zd-sektion zd-sektion--weiss">
+    <div class="zd-container zd-container--schmal zd-stack zd-stack--weit">
+      <div class="zd-sektion-kopf zd-mb-6">
+        <span class="zd-eyebrow">Kennen Sie das?</span>
+        <h2>Wenn Sie 2 Wochen nicht erreichbar wären – was bliebe liegen?</h2>
+      </div>
+      <ul class="zd-checkliste">
+        <li>Zwischen zwei Patienten fragen Sie nach, ob etwas erledigt ist.</li>
+        <li>Fristen und Prüftermine haben Sie im Kopf – nicht das Team.</li>
+        <li>Wer in Teilzeit arbeitet, erfährt manches erst, wenn es schon zu spät ist.</li>
+        <li>„Wenn ich es nicht mache, macht es niemand.“</li>
+      </ul>
+      <figure class="zd-zitat">
+        <blockquote>„Unser Team muss immer erinnert werden – an Aufgaben, Schulungen, Termine. Sonst vergessen die das.“</blockquote>
+        <figcaption>Das hören wir von Praxisinhabern immer wieder.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 5 UND DANACH -->
+  <section class="zd-sektion">
+    <div class="zd-container">
+      <div class="zd-sektion-kopf">
+        <span class="zd-eyebrow">Und danach?</span>
+        <h2>Erst rechnen, dann abgeben</h2>
+        <p>Die Zahl zeigt, wie viel Zeit es ist. Der Abgabeplan zeigt, wo Sie anfangen. Dauerhaft entlastet sind Sie, wenn nicht mehr eine Person erinnern muss.</p>
+      </div>
+      <ol class="zd-schritte" style="--zd-schritte-spalten: 2;">
+        <li class="zd-schritt">
+          <h3>Heute: Ihre Zahl und Ihr Abgabeplan</h3>
+          <p>Nachhaltezeit, Verteilung im Team, 5 Themen mit erstem Schritt und eine Zuständigkeitsmatrix zum Ausfüllen.</p>
+        </li>
+        <li class="zd-schritt">
+          <h3>Mit zenday: Erinnern übernimmt das System</h3>
+          <p>Wiederkehrende Aufgaben mit Verantwortlicher und <b>Vertretung</b>, Jahresvorschau und Heute-Ansicht. Offene und überfällige Aufgaben werden sichtbar, erinnert und eskaliert – ohne dass Sie jedes Mal nachfragen.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 6 BEWEIS + FAQ -->
+  <section class="zd-sektion zd-sektion--weiss">
+    <div class="zd-container">
+      <div class="zd-sektion-kopf zd-sektion-kopf--mitte">
+        <span class="zd-eyebrow">Von zenday</span>
+        <h2>Speziell für Zahnarztpraxen entwickelt</h2>
+      </div>
+      <div class="zd-grid zd-grid--3">
+        <div class="zd-kennzahl zd-mitte"><span class="zd-kennzahl__wert">200+</span><span class="zd-kennzahl__label">Praxisstandorte arbeiten mit zenday</span></div>
+        <div class="zd-kennzahl zd-mitte"><span class="zd-kennzahl__wert">2.000+</span><span class="zd-kennzahl__label">Nutzerinnen und Nutzer in Praxisteams</span></div>
+        <div class="zd-kennzahl zd-mitte"><span class="zd-kennzahl__wert">4–6</span><span class="zd-kennzahl__label">Wochen bis zum aufgebauten QM</span></div>
+      </div>
+
+      <div class="zd-container--schmal zd-mt-8" style="margin-inline: auto; padding: 0;">
+        <h3 class="zd-mb-6">Fragen und Antworten</h3>
+        <div class="zd-faq">
+          <details><summary>Was kostet der Rechner?</summary><p>Nichts. Ergebnis, Abgabeplan und Zuständigkeitsmatrix sind kostenlos.</p></details>
+          <details><summary>Muss ich mich anmelden?</summary><p>Nein. Ihr Ergebnis sehen Sie direkt nach dem letzten Schritt. Nur für den ausführlichen Abgabeplan zum Drucken fragen wir einmal nach Ihren Kontaktdaten.</p></details>
+          <details><summary>Mit welchen Zahlen rechnet der Rechner?</summary><p>Ausschließlich mit Ihren Angaben: wie oft pro Woche, wie viele Minuten je Mal, Ihre Arbeitswochen im Jahr und – falls Sie möchten – Ihr Stundenansatz. Der Rechenweg wird im Ergebnis vollständig angezeigt.</p></details>
+          <details><summary>Was ist mit „Stundenansatz“ gemeint?</summary><p>Der Wert, den eine Stunde der jeweiligen Person für Ihre Praxis hat – etwa ein interner Kalkulationssatz. Das Feld ist freiwillig. Ohne Angabe zeigt der Rechner nur Stunden.</p></details>
+          <details><summary>Was passiert mit meinen Eingaben?</summary><p>Ihre Eingaben bleiben in Ihrem Browser. Wenn Sie den Abgabeplan freischalten, senden wir Ihre Kontaktdaten und einige Kennzahlen (z. B. Stunden pro Woche und Ampel-Stufe) – keine Stundenansätze. Details in der <a href="https://www.zen-day.ai/datenschutz" target="_blank" rel="noopener">Datenschutzerklärung</a>.</p></details>
+          <details><summary>Fällt bei Ihnen eher eine Person aus?</summary><p>Dann passt der <a href="https://www.zen-day.ai/learning-lab/mini-apps/ausfall-risiko-check/">Ausfall-Risiko-Check</a>: 15 Fragen und ein Vertretungsplan für den Fall, dass Ihre Assistenz morgen fehlt.</p></details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABSCHLUSS-CTA -->
+  <section class="zd-sektion zd-sektion--dunkel">
+    <div class="zd-container zd-container--schmal zd-mitte zd-stack">
+      <h2>Ihre Nachhaltezeit – in 4 Minuten gerechnet.</h2>
+      <p>6 Situationen schätzen, 8 Fragen beantworten. Danach wissen Sie, wie viel Zeit es ist und was Sie zuerst abgeben.</p>
+      <div class="zd-reihe zd-reihe--mitte zd-reihe--stapeln"><button type="button" class="zd-btn zd-btn--primaer zd-btn--gross js-start">Nachhaltezeit berechnen</button></div>
+    </div>
+  </section>
+</div>
+
+<!-- ======================= APP ======================= -->
+<div class="nr-app" id="app" hidden>
+  <div class="zd-container zd-container--schmal zd-stack zd-stack--weit">
+
+    <ol class="nr-schrittleiste" id="schrittleiste" aria-label="Fortschritt">
+      <li data-schritt="1"><span>1 Wer hält nach</span></li>
+      <li data-schritt="2"><span>2 Wie oft</span></li>
+      <li data-schritt="3"><span>3 Was ist geregelt</span></li>
+      <li data-schritt="4"><span>Ihr Ergebnis</span></li>
+    </ol>
+
+    <!-- SCHRITT 1 -->
+    <section id="ansicht-1" class="zd-stack zd-stack--weit" hidden>
+      <div class="zd-stack zd-stack--eng">
+        <span class="zd-eyebrow">Schritt 1 von 3</span>
+        <h2 class="nr-titel" tabindex="-1">Wer erinnert in Ihrer Praxis?</h2>
+        <p>Wählen Sie die Personen, die nachfragen, erinnern und kontrollieren. Der Stundenansatz ist freiwillig.</p>
+      </div>
+      <ul class="nr-rollen" id="rollen"></ul>
+      <div class="zd-karte zd-stack">
+        <div class="nr-felder nr-felder--2">
+          <div class="zd-feld">
+            <label for="wochen">Ihre Arbeitswochen pro Jahr</label>
+            <input class="zd-input" id="wochen" type="number" inputmode="numeric" min="1" max="52" step="1">
+            <span class="zd-feld__hilfe">Wochen mit Praxisbetrieb, ohne Urlaub und Schließzeiten. Bitte an Ihre Praxis anpassen.</span>
+          </div>
+        </div>
+      </div>
+      <p class="zd-feld__fehler nr-fehler" id="s1-fehler" role="alert" hidden></p>
+      <div class="nr-navi">
+        <button type="button" class="zd-btn zd-btn--link" id="s1-zurueck">← Zur Übersicht</button>
+        <button type="button" class="zd-btn zd-btn--primaer" id="s1-weiter">Weiter</button>
+      </div>
+    </section>
+
+    <!-- SCHRITT 2 -->
+    <section id="ansicht-2" class="zd-stack zd-stack--weit" hidden>
+      <div class="zd-stack zd-stack--eng">
+        <span class="zd-eyebrow">Schritt 2 von 3</span>
+        <h2 class="nr-titel" tabindex="-1">Wie oft – und wie lange – in einer normalen Woche?</h2>
+        <p>Schätzen Sie für jede Situation, wie oft sie pro Woche vorkommt und wie lange sie jeweils dauert. Was nicht vorkommt, bleibt bei 0.</p>
+      </div>
+      <ul class="nr-kats" id="kats"></ul>
+      <div class="nr-zwischensumme" aria-live="polite"><span>Zusammen pro Woche</span><b id="zwischensumme">0 Min.</b></div>
+      <div class="nr-navi">
+        <button type="button" class="zd-btn zd-btn--link" id="s2-zurueck">← Zurück</button>
+        <button type="button" class="zd-btn zd-btn--primaer" id="s2-weiter">Weiter</button>
+      </div>
+      <p class="zd-feld__fehler nr-fehler" id="s2-fehler" role="alert" hidden>Bitte tragen Sie bei mindestens einer Situation ein, wie oft sie vorkommt.</p>
+    </section>
+
+    <!-- SCHRITT 3 -->
+    <section id="ansicht-3" class="zd-stack zd-stack--weit" hidden>
+      <div class="zd-stack zd-stack--eng">
+        <span class="zd-eyebrow">Schritt 3 von 3</span>
+        <h2 class="nr-titel" tabindex="-1">Was ist bei Ihnen heute geregelt?</h2>
+        <p>8 Aussagen. Antworten Sie so, wie es im Alltag tatsächlich läuft.</p>
+      </div>
+      <ol class="nr-fragen" id="fragen"></ol>
+      <p class="zd-feld__fehler nr-fehler" id="s3-fehler" role="alert" hidden>Bitte beantworten Sie alle 8 Aussagen.</p>
+      <div class="nr-navi">
+        <button type="button" class="zd-btn zd-btn--link" id="s3-zurueck">← Zurück</button>
+        <button type="button" class="zd-btn zd-btn--primaer" id="s3-weiter">Ergebnis anzeigen</button>
+      </div>
+    </section>
+
+    <!-- ERGEBNIS -->
+    <section id="ansicht-4" class="zd-stack zd-stack--weit" hidden>
+      <div class="zd-stack">
+        <span class="zd-eyebrow">Ihr Ergebnis</span>
+        <h2 class="nr-titel" id="ergebnis-titel" tabindex="-1">…</h2>
+        <p class="zd-lead" id="ergebnis-text"></p>
+      </div>
+      <p class="zd-hinweis zd-hinweis--info" id="beispiel-hinweis" hidden>Das ist eine Beispielrechnung mit erfundenen Werten. <button type="button" class="zd-btn zd-btn--link js-eigener" style="min-height:0">Mit eigenen Zahlen rechnen →</button></p>
+
+      <div class="nr-kennzahlen">
+        <div class="zd-kennzahl"><span class="zd-kennzahl__wert" id="kz-woche">0</span><span class="zd-kennzahl__label">Stunden pro Woche</span></div>
+        <div class="zd-kennzahl"><span class="zd-kennzahl__wert" id="kz-jahr">0</span><span class="zd-kennzahl__label" id="kz-jahr-label">Stunden im Jahr</span></div>
+        <div class="zd-kennzahl"><span class="zd-kennzahl__wert" id="kz-anzahl">0</span><span class="zd-kennzahl__label">Erinnerungen pro Woche</span></div>
+        <div class="zd-kennzahl"><span class="zd-kennzahl__wert" id="kz-wert">–</span><span class="zd-kennzahl__label" id="kz-wert-label">Gegenwert im Jahr</span></div>
+      </div>
+
+      <p class="zd-hinweis zd-hinweis--warnung" id="urlaub-hinweis"></p>
+
+      <div class="nr-ampel" id="ampel">
+        <div class="nr-ampel__punkte"><span id="ampel-punkte">0</span>/16<small>Punkte</small></div>
+        <div><h3 id="ampel-titel">…</h3><p id="ampel-text"></p></div>
+      </div>
+
+      <div class="zd-karte zd-stack">
+        <h3 class="zd-h4">Wofür die Zeit draufgeht</h3>
+        <ul class="nr-verteilung" id="verteilung-kat"></ul>
+      </div>
+
+      <div class="zd-karte zd-stack" id="personen-box">
+        <h3 class="zd-h4">Wer die Zeit trägt</h3>
+        <ul class="nr-verteilung" id="verteilung-person"></ul>
+      </div>
+
+      <details class="nr-details">
+        <summary>Rechenweg anzeigen</summary>
+        <div class="nr-rechenweg-wrap"><div class="nr-rechenweg" id="rechenweg"></div></div>
+      </details>
+
+      <div class="zd-stack">
+        <h3>Das können Sie zuerst abgeben</h3>
+        <p class="zd-klein zd-leise" id="top-hinweis">Sortiert nach Ihrer Zeit pro Woche und danach, was bei Ihnen noch nicht geregelt ist.</p>
+        <ol class="nr-top" id="top"></ol>
+      </div>
+
+      <!-- LEAD-GATE: vor Abgabeplan, Druck und Kopie -->
+      <div class="zd-formular-box" id="report-box">
+        <h3>Ihren Abgabeplan freischalten</h3>
+        <p>Sie erhalten zu jedem der 5 Themen den <b>ersten Schritt zum Abgeben</b>, Ihre Ergebnisse als <b>Druckfassung</b> und die <b>Zuständigkeitsmatrix mit Vertretung</b> als Vorlage für die Teambesprechung.</p>
+        <form class="zd-formular" id="lead-form" novalidate>
+          <div class="zd-grid zd-grid--2">
+            <div class="zd-feld"><label for="f-vorname">Vorname<span class="zd-pflicht">*</span></label><input class="zd-input" id="f-vorname" name="vorname" autocomplete="given-name" required></div>
+            <div class="zd-feld">
+              <label for="f-rolle">Ihre Rolle<span class="zd-pflicht">*</span></label>
+              <select class="zd-select" id="f-rolle" name="rolle" required>
+                <option value="">Bitte wählen</option>
+                <option value="Praxisinhaber/in">Praxisinhaber:in</option>
+                <option value="Praxismanager/in">Praxismanager:in</option>
+                <option value="QM-Beauftragte/r">QM-Beauftragte:r</option>
+                <option value="Empfang/Assistenz">Empfang/Assistenz</option>
+                <option value="Andere">Andere</option>
+              </select>
+            </div>
+          </div>
+          <div class="zd-feld"><label for="f-praxis">Name der Praxis</label><input class="zd-input" id="f-praxis" name="praxis" autocomplete="organization"><span class="zd-feld__hilfe">Erscheint im Kopf Ihres Abgabeplans.</span></div>
+          <div class="zd-grid zd-grid--2">
+            <div class="zd-feld">
+              <label for="f-email">E-Mail<span class="zd-pflicht">*</span></label>
+              <input class="zd-input" id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required>
+            </div>
+            <div class="zd-feld">
+              <label for="f-telefon">Telefon<span class="zd-pflicht">*</span></label>
+              <input class="zd-input" id="f-telefon" name="telefon" type="tel" autocomplete="tel" inputmode="tel" pattern="[0-9+\(\)\/ \-]{6,}" required>
+              <span class="zd-feld__hilfe">Für eine kurze Rückfrage zu Ihrem Ergebnis.</span>
+            </div>
+          </div>
+          <div aria-hidden="true">
+            <label class="zd-sr-only" for="f-website">Website</label>
+            <input class="zd-sr-only" id="f-website" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <input type="hidden" name="ebook" value="nachhalte-rechner">
+          <input type="hidden" name="persona" value="inhaber-praxismanagement">
+          <input type="hidden" name="quelle" value="website-organisch">
+          <input type="hidden" name="utm_source">
+          <input type="hidden" name="utm_medium">
+          <input type="hidden" name="utm_campaign">
+          <input type="hidden" name="utm_content">
+          <label class="zd-check">
+            <input type="checkbox" name="consent" value="ja">
+            <span>Ja, ich möchte weitere Praxis-Tipps von zenday per E-Mail erhalten. Abmeldung jederzeit möglich.</span>
+          </label>
+          <button type="submit" class="zd-btn zd-btn--primaer zd-btn--voll" id="btn-senden">Abgabeplan freischalten</button>
+          <p class="zd-feld__fehler" id="form-error" role="alert" hidden>Das hat leider nicht geklappt. Bitte versuchen Sie es erneut oder schreiben Sie an support@zen-day.de.</p>
+          <p class="nr-hinweis-klein">Kostenlos. Ihre Stundenansätze werden nicht übertragen. Wir melden uns ggf. kurz telefonisch. Mehr in der <a href="https://www.zen-day.ai/datenschutz" target="_blank" rel="noopener">Datenschutzerklärung</a>.</p>
+        </form>
+      </div>
+
+      <div class="zd-stack zd-stack--weit" id="danke" hidden>
+        <p class="zd-hinweis zd-hinweis--erfolg" id="danke-hinweis" role="status"></p>
+        <div class="zd-karte zd-stack">
+          <h3 class="zd-h4">Ihre Unterlagen</h3>
+          <div class="nr-aktionen">
+            <button type="button" class="zd-btn zd-btn--sekundaer" id="btn-drucken">Drucken oder als PDF speichern</button>
+            <button type="button" class="zd-btn zd-btn--sekundaer" id="btn-kopieren">Als Text kopieren</button>
+          </div>
+          <p class="zd-klein zd-leise" id="aktion-status" role="status"></p>
+          <details class="nr-details"><summary>Vorlage: Zuständigkeitsmatrix mit Vertretung</summary><div id="matrix-vorschau"></div></details>
+        </div>
+      </div>
+
+      <div class="zd-karte zd-karte--akzent zd-stack">
+        <h3>Geben Sie das Nachhalten ab</h3>
+        <p>In zenday laufen wiederkehrende Aufgaben, Schulungen und Prüfungen mit Verantwortlicher und Vertretung. Die Jahresvorschau zeigt, was ansteht, die Heute-Ansicht, was jede Person heute erledigt. Offene und überfällige Aufgaben werden sichtbar, erinnert und eskaliert – ohne dass Sie jedes Mal nachfragen müssen.</p>
+        <div><a class="zd-btn zd-btn--primaer js-demo" href="https://calendly.com/digitalesqm/demo-praesentation" target="_blank" rel="noopener">15-Minuten-Demo buchen</a></div>
+        <p class="zd-klein zd-leise">In der Demo zeigen wir Ihnen an Ihren 5 Themen, wie zenday das Erinnern übernimmt.</p>
+      </div>
+
+      <div class="nr-navi">
+        <button type="button" class="zd-btn zd-btn--link" id="btn-aendern">← Eingaben ändern</button>
+        <button type="button" class="zd-btn zd-btn--link" id="btn-neu">Neu beginnen</button>
+      </div>
+      <p class="nr-hinweis-klein">Die Berechnung beruht ausschließlich auf Ihren Schätzungen und ist eine Orientierung, keine Messung.</p>
+    </section>
+  </div>
+</div>
+
+<!-- Druckfassung (wird nach dem Freischalten befüllt) -->
+<div class="nr-druck" id="druck" aria-hidden="true"></div>
+</main>
+
+<footer class="zd-footer">
+  <div class="zd-container">
+    <a class="zd-wortmarke" href="https://www.zen-day.ai/"><b>zen</b><span>day</span></a>
+    <p class="zd-mt-4">Digitales QM speziell für Zahnarztpraxen. Ventria GmbH, Malkastenstraße 8, 40211 Düsseldorf.</p>
+    <div class="zd-footer__unten">
+      <span>© 2026 Ventria GmbH</span>
+      <ul class="zd-footer__links">
+        <li><a href="https://www.zen-day.ai/impressum" target="_blank" rel="noopener">Impressum</a></li>
+        <li><a href="https://www.zen-day.ai/datenschutz" target="_blank" rel="noopener">Datenschutz</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<div class="zd-cta-leiste" id="cta-leiste"><button type="button" class="zd-btn zd-btn--primaer js-start">Nachhaltezeit berechnen</button></div>
+
+<script src="/zenday.js?v=0.6.0" defer></script>
+<script>
+(function () {
+  /* ===================== KONFIGURATION ===================== */
+  // Zapier-Workflow „zenday-landingpage-leads“ (Catch Hook → Sheet „FB Leads“ → Slack #leads), wie Ausfall-Risiko-Check und Maßnahmenplan
+  var FORM_ENDPOINT = 'https://hooks.zapier.com/hooks/catch/5504389/C5lwaBt49fBLCqbw/';
+  var SLUG = 'nachhalte-rechner';
+  // Außerhalb von zen-day.ai (z. B. Vorschau) wird nichts gesendet; die Freischaltung erfolgt mit Hinweis.
+  var LIVE = /(^|\.)zen-day\.ai$/.test(location.hostname);
+
+  /* ===================== INHALT ===================== */
+  var ROLLEN = [
+    { id: 'inh', name: 'Ich als Praxisinhaber:in', kurz: 'Inhaber:in', standard: true },
+    { id: 'pm', name: 'Praxismanager:in', kurz: 'Praxismanagement', standard: true },
+    { id: 'fk', name: 'Weitere Führungskraft (z. B. QMB, Bereichsleitung)', kurz: 'Weitere Führungskraft', standard: false }
+  ];
+
+  // Situationen, in denen nachgehalten wird; "fragen" verknüpft sie mit den Delegationsfragen
+  var KATS = [
+    { id: 'auf', name: 'Aufgaben nachfragen', bsp: '„Ist das erledigt?“ – Bestellungen, Wartungen, Rückrufe, Kleinigkeiten im Tagesgeschäft', fragen: ['zust', 'sicht'],
+      thema: 'Wiederkehrende Aufgaben im Tagesgeschäft', schritt: 'Listen Sie die Aufgaben, nach denen Sie am häufigsten fragen. Tragen Sie je Aufgabe eine zuständige Person und eine Vertretung ein und vereinbaren Sie, woran Sie „erledigt“ erkennen, ohne nachzufragen.' },
+    { id: 'sch', name: 'An Schulungen und Unterweisungen erinnern', bsp: 'Termine ansetzen, Abwesende nachholen, Unterschriften einsammeln', fragen: ['jahr', 'auto'],
+      thema: 'Schulungen und Unterweisungen', schritt: 'Legen Sie fest, wer die Unterweisungen organisiert und wer vertritt. Planen Sie alle Termine des Jahres auf einmal und klären Sie, wer Abwesende nachholt und Unterschriften ablegt.' },
+    { id: 'pru', name: 'Prüfungen und Fristen im Blick halten', bsp: 'Gerätewartungen, Prüftermine, Fristen aus Hygiene, Röntgen und Arbeitsschutz', fragen: ['jahr', 'auto'],
+      thema: 'Prüfungen und Fristen', schritt: 'Übertragen Sie alle Prüftermine und Fristen in eine Jahresübersicht. Je Termin: zuständige Person, Vertretung und ein fester Vorlauf, ab dem die Person selbst tätig wird.' },
+    { id: 'ueb', name: 'Übergaben klären', bsp: 'Zwischen Teilzeitkräften, Schichten, nach Urlaub oder Krankheit', fragen: ['vert', 'sicht'],
+      thema: 'Übergaben zwischen Teilzeit und Schichten', schritt: 'Vereinbaren Sie einen festen Ort und eine feste Form für Übergaben (z. B. eine kurze Liste offener Punkte je Tag). Benennen Sie für jede Rolle eine Vertretung, die Übergaben annimmt.' },
+    { id: 'wis', name: 'Fragen beantworten, die irgendwo stehen', bsp: '„Wo steht das?“, „Wie ging das nochmal?“, „Wen rufe ich da an?“', fragen: ['wiss', 'einarb'],
+      thema: 'Wissen und Anleitungen', schritt: 'Sammeln Sie 1 Woche lang die Fragen, die Ihnen gestellt werden. Die 5 häufigsten werden als kurze Anleitung abgelegt – an einem Ort, den jede im Team ohne Sie findet.' },
+    { id: 'nach', name: 'Nacharbeiten, wenn etwas vergessen wurde', bsp: 'Liegengebliebenes selbst erledigen, Fehler ausbügeln, Termine neu ansetzen', fragen: ['eskal', 'sicht'],
+      thema: 'Überfälliges und Eskalation', schritt: 'Legen Sie fest, wer reagiert, wenn eine Aufgabe überfällig ist – und ab wann Sie selbst informiert werden. So landet nicht alles Vergessene automatisch bei Ihnen.' }
+  ];
+
+  var FRAGEN = [
+    { id: 'zust', text: 'Für jede wiederkehrende Aufgabe ist schriftlich festgelegt, wer zuständig ist.', thema: 'Zuständigkeiten festlegen', schritt: 'Nutzen Sie die Zuständigkeitsmatrix: je wiederkehrende Aufgabe 1 Name – nicht „das Team“.' },
+    { id: 'vert', text: 'Für jede Zuständigkeit ist eine Vertretung benannt.', thema: 'Vertretungen benennen', schritt: 'Ergänzen Sie in der Matrix je Aufgabe eine Vertretung und sagen Sie es beiden Personen.' },
+    { id: 'jahr', text: 'Es gibt eine Übersicht, was in diesem Jahr wann ansteht – Prüfungen, Schulungen, Fristen.', thema: 'Jahresübersicht anlegen', schritt: 'Tragen Sie alle wiederkehrenden Termine des Jahres in eine Übersicht ein, mit Monat und zuständiger Person.' },
+    { id: 'auto', text: 'Erinnerungen an Fälligkeiten kommen nicht von Ihnen, sondern laufen von selbst.', thema: 'Erinnerungen von Ihnen lösen', schritt: 'Vereinbaren Sie je Termin einen Vorlauf, ab dem die zuständige Person selbst startet – ohne Ihren Anstoß.' },
+    { id: 'sicht', text: 'Sie sehen ohne Nachfragen, was erledigt und was offen ist.', thema: 'Stand sichtbar machen', schritt: 'Vereinbaren Sie einen Ort, an dem „erledigt“ vermerkt wird, und einen festen wöchentlichen Blick darauf.' },
+    { id: 'eskal', text: 'Wenn etwas überfällig ist, ist geregelt, wer reagiert und wann Sie informiert werden.', thema: 'Eskalation regeln', schritt: 'Legen Sie 2 Stufen fest: Wer reagiert bei Überfälligkeit – und ab wann Sie Bescheid bekommen.' },
+    { id: 'wiss', text: 'Anleitungen und Abläufe sind so abgelegt, dass das Team sie ohne Sie findet.', thema: 'Wissen auffindbar machen', schritt: 'Legen Sie die 5 meistgestellten Fragen als kurze Anleitung an einem Ort ab, den alle kennen.' },
+    { id: 'einarb', text: 'Neue Mitarbeitende lernen Abläufe, ohne dass erfahrene Kräfte alles einzeln erklären.', thema: 'Einarbeitung strukturieren', schritt: 'Halten Sie fest, was eine neue Kraft in den ersten Wochen lernen muss und wo die Anleitung dazu liegt.' }
+  ];
+  var MINUTEN = [2, 5, 10, 15, 20, 30];
+
+  /* ===================== ZUSTAND ===================== */
+  var SPEICHER = 'zd-nachhalte-rechner-v1';
+  var FREI_KEY = 'zd-lead-frei:' + SLUG;
+  function leer() {
+    var z = { rollen: {}, wochen: 46, kats: {}, antworten: {}, ansicht: 1, begonnen: false };
+    ROLLEN.forEach(function (r) { z.rollen[r.id] = { aktiv: r.standard, satz: '' }; });
+    KATS.forEach(function (k) { z.kats[k.id] = { anzahl: 0, minuten: 5, wer: 'inh' }; });
+    return z;
+  }
+  var zustand = leer();
+  var beispiel = false;
+  var gesendet = false;
+  var praxisName = '';
+
+  function laden() { try { var s = JSON.parse(localStorage.getItem(SPEICHER) || 'null'); if (s && s.kats && s.rollen) zustand = s; } catch (e) {} }
+  function speichern() { if (beispiel) return; try { localStorage.setItem(SPEICHER, JSON.stringify(zustand)); } catch (e) {} }
+  function istFrei() { try { return localStorage.getItem(FREI_KEY) === '1'; } catch (e) { return false; } }
+  function merkeFrei() { try { localStorage.setItem(FREI_KEY, '1'); } catch (e) {} }
+  function $(id) { return document.getElementById(id); }
+  function esc(t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function rolle(id) { for (var i = 0; i < ROLLEN.length; i++) if (ROLLEN[i].id === id) return ROLLEN[i]; return ROLLEN[0]; }
+  function frage(id) { for (var i = 0; i < FRAGEN.length; i++) if (FRAGEN[i].id === id) return FRAGEN[i]; }
+  function aktiveRollen() { return ROLLEN.filter(function (r) { return zustand.rollen[r.id] && zustand.rollen[r.id].aktiv; }); }
+  function zahl(v, min, max) { v = parseFloat(String(v).replace(',', '.')); if (!isFinite(v)) return 0; return Math.min(max, Math.max(min, v)); }
+
+  /* ===================== ZAHLENFORMAT ===================== */
+  function fmt(n, stellen) { return n.toLocaleString('de-DE', { minimumFractionDigits: stellen || 0, maximumFractionDigits: stellen || 0 }); }
+  function std(min) { var h = min / 60; return fmt(h, h < 10 ? 1 : 0); }
+  function minText(min) { return min < 60 ? fmt(min) + ' Min.' : std(min) + ' Std.'; }
+  function euro(n) { return fmt(Math.round(n / 10) * 10) + ' €'; }
+
+  /* ===================== RECHNEN ===================== */
+  function auswerten() {
+    var aktiv = aktiveRollen().map(function (r) { return r.id; });
+    var wochen = Math.round(zahl(zustand.wochen, 1, 52)) || 46;
+    var zeilen = KATS.map(function (k) {
+      var e = zustand.kats[k.id];
+      var anzahl = Math.round(zahl(e.anzahl, 0, 200));
+      var minuten = zahl(e.minuten, 1, 120);
+      var wer = aktiv.indexOf(e.wer) > -1 ? e.wer : aktiv[0];
+      var proWoche = anzahl * minuten;
+      return { k: k, anzahl: anzahl, minuten: minuten, wer: wer, proWoche: proWoche, proJahr: proWoche * wochen };
+    });
+    var summeWoche = 0, anzahlWoche = 0;
+    zeilen.forEach(function (z) { summeWoche += z.proWoche; anzahlWoche += z.anzahl; });
+    var personen = {};
+    aktiv.forEach(function (id) { personen[id] = 0; });
+    zeilen.forEach(function (z) { if (z.wer) personen[z.wer] = (personen[z.wer] || 0) + z.proWoche; });
+    // Gegenwert nur, wenn für jede Person mit Zeit ein Stundenansatz vorliegt
+    var wert = 0, wertVollst = true, wertTeil = false;
+    Object.keys(personen).forEach(function (id) {
+      if (!personen[id]) return;
+      var satz = zahl(zustand.rollen[id].satz, 0, 10000);
+      if (satz > 0) { wert += personen[id] * wochen / 60 * satz; wertTeil = true; } else wertVollst = false;
+    });
+    var punkte = 0, beantwortet = 0;
+    FRAGEN.forEach(function (f) { var a = zustand.antworten[f.id]; if (a === 0 || a === 1 || a === 2) { punkte += a; beantwortet++; } });
+    var stufe = punkte <= 6 ? 'rot' : (punkte <= 11 ? 'gelb' : 'gruen');
+
+    // Top 5: Situationen nach Zeit, angereichert um ungeregelte Punkte; danach ungeregelte Punkte ohne Zeitbezug
+    var top = [];
+    zeilen.filter(function (z) { return z.proWoche > 0; }).sort(function (a, b) { return b.proWoche - a.proWoche; }).forEach(function (z) {
+      var luecken = z.k.fragen.filter(function (fid) { var a = zustand.antworten[fid]; return a === 0 || a === 1; });
+      top.push({ art: 'kat', titel: z.k.thema, zeit: z.proWoche, wer: z.wer, schritt: z.k.schritt, luecken: luecken.map(frage) });
+    });
+    var genutzt = {};
+    top.forEach(function (t) { t.luecken.forEach(function (f) { genutzt[f.id] = true; }); });
+    FRAGEN.filter(function (f) { return zustand.antworten[f.id] === 0 && !genutzt[f.id]; }).forEach(function (f) {
+      top.push({ art: 'frage', titel: f.thema, zeit: 0, schritt: f.schritt, luecken: [] });
+    });
+    FRAGEN.filter(function (f) { return zustand.antworten[f.id] === 1 && !genutzt[f.id]; }).forEach(function (f) {
+      top.push({ art: 'frage', titel: f.thema, zeit: 0, schritt: f.schritt, luecken: [] });
+    });
+    top = top.slice(0, 5);
+
+    return { zeilen: zeilen, wochen: wochen, summeWoche: summeWoche, summeJahr: summeWoche * wochen, anzahlWoche: anzahlWoche,
+      personen: personen, wert: wert, wertVollst: wertVollst, wertTeil: wertTeil, punkte: punkte, beantwortet: beantwortet, stufe: stufe, top: top };
+  }
+
+  var STUFEN = {
+    rot: { titel: 'Sie sind die Erinnerungs-Zentrale Ihrer Praxis', text: 'Vieles läuft nur, weil Sie oder Ihre Praxismanagerin daran denken. Fallen Sie aus, fehlt der Anstoß. Fangen Sie bei Zuständigkeit und Vertretung an – das trägt alle weiteren Schritte.' },
+    gelb: { titel: 'Teilweise abgegeben – das Nachhalten bleibt bei Ihnen', text: 'Zuständigkeiten sind zum Teil geregelt. Der Anstoß und der Überblick liegen aber noch bei wenigen Personen. Der größte Hebel liegt meist bei Jahresübersicht, Erinnerungen und Eskalation.' },
+    gruen: { titel: 'Ihre Praxis läuft weitgehend ohne Erinnern', text: 'Zuständigkeiten, Vertretungen und Übersicht sind überwiegend geregelt. Prüfen Sie, ob die verbleibende Nachhaltezeit dort anfällt, wo es noch Lücken gibt.' }
+  };
+
+  /* ===================== ANSICHTEN ===================== */
+  function zeige(name) {
+    var landing = name === 'start';
+    $('ansicht-start').hidden = !landing;
+    $('app').hidden = landing;
+    [1, 2, 3, 4].forEach(function (n) { $('ansicht-' + n).hidden = name !== n; });
+    $('cta-leiste').hidden = !landing;
+    document.body.classList.toggle('zd-mit-cta-leiste', landing);
+    document.querySelectorAll('.zd-header .js-start').forEach(function (b) { b.hidden = !landing; });
+    if (!landing) {
+      zustand.ansicht = name;
+      Array.prototype.forEach.call($('schrittleiste').children, function (li) {
+        var s = +li.getAttribute('data-schritt');
+        li.setAttribute('data-stand', s < name ? 'fertig' : (s === name ? 'aktiv' : 'offen'));
+        if (s === name) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current');
+      });
+      speichern();
+    }
+    window.scrollTo(0, 0);
+    if (!landing) { var t = $('ansicht-' + name).querySelector('.nr-titel'); if (t) t.focus({ preventScroll: true }); }
+  }
+  function startStatus() { $('btn-fortsetzen').hidden = !zustand.begonnen; }
+
+  /* ---------- Schritt 1 ---------- */
+  function rollenZeichnen() {
+    $('rollen').innerHTML = ROLLEN.map(function (r) {
+      var e = zustand.rollen[r.id];
+      return '<li class="nr-rolle" data-rolle="' + r.id + '" data-aktiv="' + (e.aktiv ? 'ja' : 'nein') + '">' +
+        '<label class="zd-check"><input type="checkbox" data-feld="aktiv"' + (e.aktiv ? ' checked' : '') + '><span>' + esc(r.name) + '</span></label>' +
+        '<div class="nr-rolle__felder"><div class="zd-feld"><label for="satz-' + r.id + '">Stundenansatz <span class="zd-leise">(freiwillig)</span></label>' +
+        '<div class="nr-euro"><input class="zd-input" id="satz-' + r.id + '" data-feld="satz" type="number" inputmode="decimal" min="0" step="1" placeholder="z. B. Ihr interner Satz" value="' + esc(e.satz) + '"></div></div></div></li>';
+    }).join('');
+    $('wochen').value = zustand.wochen;
+  }
+
+  /* ---------- Schritt 2 ---------- */
+  function katsZeichnen() {
+    var aktiv = aktiveRollen();
+    $('kats').innerHTML = KATS.map(function (k) {
+      var e = zustand.kats[k.id];
+      if (!aktiv.some(function (r) { return r.id === e.wer; })) e.wer = aktiv[0].id;
+      var werFeld = aktiv.length > 1
+        ? '<div class="zd-feld"><label for="wer-' + k.id + '">Wer meistens?</label><select class="zd-select" id="wer-' + k.id + '" data-feld="wer">' +
+          aktiv.map(function (r) { return '<option value="' + r.id + '"' + (r.id === e.wer ? ' selected' : '') + '>' + esc(r.kurz) + '</option>'; }).join('') + '</select></div>'
+        : '<div class="zd-feld"><span class="zd-label">Wer?</span><span class="zd-klein">' + esc(aktiv[0].kurz) + '</span></div>';
+      return '<li class="nr-kat" data-kat="' + k.id + '">' +
+        '<div class="nr-kat__kopf"><strong>' + esc(k.name) + '</strong><span>' + esc(k.bsp) + '</span></div>' +
+        '<div class="nr-kat__felder">' +
+          '<div class="zd-feld"><label for="anz-' + k.id + '">Wie oft pro Woche?</label><div class="nr-zaehler">' +
+            '<button type="button" data-schritt="-1" aria-label="Weniger">−</button>' +
+            '<input class="zd-input" id="anz-' + k.id + '" data-feld="anzahl" type="number" inputmode="numeric" min="0" max="200" step="1" value="' + e.anzahl + '">' +
+            '<button type="button" data-schritt="1" aria-label="Mehr">+</button></div></div>' +
+          '<div class="zd-feld"><label for="min-' + k.id + '">Minuten je Mal</label><select class="zd-select" id="min-' + k.id + '" data-feld="minuten">' +
+            MINUTEN.map(function (m) { return '<option value="' + m + '"' + (+e.minuten === m ? ' selected' : '') + '>' + m + ' Min.</option>'; }).join('') + '</select></div>' +
+          werFeld +
+        '</div><div class="nr-kat__summe" data-summe="' + k.id + '"></div></li>';
+    }).join('');
+    summenAktualisieren();
+  }
+  function summenAktualisieren() {
+    var r = auswerten();
+    r.zeilen.forEach(function (z) {
+      var el = document.querySelector('[data-summe="' + z.k.id + '"]');
+      if (el) el.innerHTML = z.anzahl ? z.anzahl + ' × ' + fmt(z.minuten) + ' Min. = <b>' + minText(z.proWoche) + ' pro Woche</b>' : 'Kommt nicht vor';
+    });
+    $('zwischensumme').textContent = minText(r.summeWoche);
+  }
+
+  /* ---------- Schritt 3 ---------- */
+  function fragenZeichnen() {
+    var opt = [['2', 'Ja'], ['1', 'Teilweise'], ['0', 'Nein']];
+    $('fragen').innerHTML = FRAGEN.map(function (f) {
+      var a = zustand.antworten[f.id];
+      return '<li class="nr-frage"><fieldset><legend>' + esc(f.text) + '</legend><div class="nr-optionen">' +
+        opt.map(function (o) { return '<label><input type="radio" name="fr-' + f.id + '" value="' + o[0] + '" data-frage="' + f.id + '"' + (String(a) === o[0] ? ' checked' : '') + '><span>' + o[1] + '</span></label>'; }).join('') +
+        '</div></fieldset></li>';
+    }).join('');
+  }
+
+  /* ---------- Ergebnis ---------- */
+  function balken(liste, max) {
+    return liste.map(function (x) {
+      var b = max ? Math.max(2, Math.round(x.wert / max * 100)) : 0;
+      return '<li><span>' + esc(x.name) + (x.unter ? '<small>' + esc(x.unter) + '</small>' : '') + '</span><b>' + x.text + '</b><i><em style="width:' + b + '%"></em></i></li>';
+    }).join('');
+  }
+
+  function ergebnisZeigen() {
+    var r = auswerten();
+    zustand.begonnen = true;
+    $('beispiel-hinweis').hidden = !beispiel;
+    $('ergebnis-titel').textContent = r.summeWoche
+      ? 'Rund ' + std(r.summeWoche) + ' Stunden pro Woche gehen ins Nachhalten.'
+      : 'Nach Ihren Angaben fällt kaum Nachhaltezeit an.';
+    $('ergebnis-text').textContent = r.summeWoche
+      ? 'Bei ' + r.wochen + ' Arbeitswochen sind das ' + fmt(Math.round(r.summeJahr / 60)) + ' Stunden im Jahr – gerechnet nur mit Ihren Schätzungen.'
+      : 'Prüfen Sie Ihre Angaben in Schritt 2 – oder schauen Sie auf die Delegations-Ampel unten.';
+
+    $('kz-woche').textContent = std(r.summeWoche);
+    $('kz-jahr').textContent = fmt(Math.round(r.summeJahr / 60));
+    $('kz-jahr-label').textContent = 'Stunden im Jahr (' + r.wochen + ' Wochen)';
+    $('kz-anzahl').textContent = fmt(r.anzahlWoche);
+    if (r.wertTeil && r.summeWoche) {
+      $('kz-wert').textContent = euro(r.wert);
+      $('kz-wert-label').textContent = r.wertVollst ? 'Gegenwert im Jahr (Ihr Stundenansatz)' : 'Gegenwert im Jahr (nur Personen mit Stundenansatz)';
+    } else { $('kz-wert').textContent = '–'; $('kz-wert-label').textContent = 'Gegenwert: ohne Stundenansatz nicht berechnet'; }
+
+    var u = $('urlaub-hinweis');
+    u.hidden = !r.anzahlWoche;
+    u.textContent = 'Wären Sie 2 Wochen nicht da, blieben rund ' + fmt(r.anzahlWoche * 2) + ' Erinnerungen liegen – oder jemand anderes müsste sie übernehmen.';
+
+    var s = STUFEN[r.stufe];
+    $('ampel').setAttribute('data-stufe', r.stufe);
+    $('ampel-punkte').textContent = r.punkte;
+    $('ampel-titel').textContent = s.titel;
+    $('ampel-text').textContent = s.text;
+
+    var kats = r.zeilen.filter(function (z) { return z.proWoche; }).sort(function (a, b) { return b.proWoche - a.proWoche; });
+    var maxK = kats.length ? kats[0].proWoche : 0;
+    $('verteilung-kat').innerHTML = kats.length ? balken(kats.map(function (z) { return { name: z.k.name, wert: z.proWoche, text: minText(z.proWoche) + ' / Woche' }; }), maxK) : '<li><span class="zd-leise">Keine Angaben.</span></li>';
+
+    var pers = Object.keys(r.personen).map(function (id) { return { id: id, wert: r.personen[id] }; });
+    $('personen-box').hidden = pers.length < 2 || !r.summeWoche;
+    var maxP = Math.max.apply(null, pers.map(function (p) { return p.wert; }).concat([0]));
+    $('verteilung-person').innerHTML = balken(pers.map(function (p) {
+      var anteil = r.summeWoche ? Math.round(p.wert / r.summeWoche * 100) : 0;
+      return { name: rolle(p.id).kurz, unter: anteil + ' % der Nachhaltezeit', wert: p.wert, text: std(p.wert) + ' Std. / Woche' };
+    }), maxP);
+
+    $('rechenweg').innerHTML = rechenwegHtml(r);
+    topZeichnen(r);
+
+    var frei = gesendet || istFrei();
+    $('report-box').hidden = frei;
+    $('danke').hidden = !frei;
+    if (frei) {
+      if (!$('danke-hinweis').textContent) $('danke-hinweis').textContent = 'Ihr Abgabeplan ist freigeschaltet: je Thema der erste Schritt, dazu Druckfassung und Zuständigkeitsmatrix.';
+      unterlagen(r);
+    }
+    speichern();
+    zeige(4);
+  }
+
+  function rechenwegHtml(r) {
+    var zeilen = r.zeilen.map(function (z) {
+      return '<tr><td>' + esc(z.k.name) + (aktiveRollen().length > 1 && z.anzahl ? '<br><span class="zd-leise">' + esc(rolle(z.wer).kurz) + '</span>' : '') + '</td><td>' + z.anzahl + ' × ' + fmt(z.minuten) + ' Min.</td><td>' + fmt(z.proWoche) + ' Min.</td><td>' + fmt(z.proJahr / 60, 1) + ' Std.</td></tr>';
+    }).join('');
+    var wertZeilen = '';
+    Object.keys(r.personen).forEach(function (id) {
+      var satz = zahl(zustand.rollen[id].satz, 0, 10000);
+      if (!r.personen[id]) return;
+      wertZeilen += '<li>' + esc(rolle(id).kurz) + ': ' + fmt(r.personen[id] * r.wochen / 60, 1) + ' Std. × ' + (satz > 0 ? fmt(satz) + ' € = ' + euro(r.personen[id] * r.wochen / 60 * satz) : 'kein Stundenansatz angegeben') + '</li>';
+    });
+    return '<table><thead><tr><th>Situation</th><th>pro Woche</th><th>Minuten</th><th>im Jahr</th></tr></thead><tbody>' + zeilen +
+      '<tr><th>Summe</th><th>' + fmt(r.anzahlWoche) + ' ×</th><th>' + fmt(r.summeWoche) + ' Min.</th><th>' + fmt(r.summeJahr / 60, 1) + ' Std.</th></tr></tbody></table>' +
+      '<p class="zd-mt-4">Im Jahr = Minuten pro Woche × ' + r.wochen + ' Arbeitswochen ÷ 60.</p>' +
+      (wertZeilen ? '<p>Gegenwert = Stunden im Jahr × Stundenansatz der Person:</p><ul>' + wertZeilen + '</ul>' : '');
+  }
+
+  function topZeichnen(r) {
+    var frei = gesendet || istFrei();
+    if (!r.top.length) { $('top').innerHTML = '<li><div><strong>Keine offenen Themen</strong><p>Nach Ihren Angaben ist das Wesentliche geregelt.</p></div></li>'; return; }
+    $('top').innerHTML = r.top.map(function (t) {
+      var meta = t.zeit ? minText(t.zeit) + ' pro Woche' + (aktiveRollen().length > 1 && t.wer ? ' · trägt heute: ' + rolle(t.wer).kurz : '') : 'Bei Ihnen noch nicht geregelt';
+      var luecken = t.luecken.length ? ' Noch offen: ' + t.luecken.map(function (f) { return f.thema; }).join(', ') + '.' : '';
+      return '<li><div><strong>' + esc(t.titel) + '</strong><span class="zd-klein zd-leise">' + esc(meta) + '</span>' +
+        (frei ? '<p><b>Erster Schritt:</b> ' + esc(t.schritt) + esc(luecken) + '</p>' : '<p class="nr-gesperrt">Erster Schritt im Abgabeplan – unten freischalten.</p>') + '</div></li>';
+    }).join('');
+  }
+
+  /* ===================== UNTERLAGEN ===================== */
+  var MATRIX = ['Pflichtunterweisungen organisieren und Unterschriften ablegen', 'Hygieneplan prüfen und Team informieren', 'Prüf- und Wartungstermine der Geräte', 'Notfallausstattung kontrollieren', 'Datenschutz: Schulung und Dokumentation', 'Bestellungen und Materialwirtschaft', 'Einarbeitung neuer Mitarbeitender', 'Teambesprechung vorbereiten und protokollieren', 'Vorbereitung auf Begehungen', '', '', ''];
+  function matrixHtml(druck) {
+    var kopf = '<tr><th>Wiederkehrende Aufgabe</th><th>Rhythmus</th><th>Zuständig</th><th>Vertretung</th><th>Startet ohne Erinnerung ab</th><th>Nachweis / „erledigt“ erkennbar an</th></tr>';
+    var zeilen = MATRIX.map(function (a) { return '<tr><td>' + esc(a) + '</td><td></td><td></td><td></td><td></td><td></td></tr>'; }).join('');
+    return (druck ? '' : '<p class="zd-klein">Beispielzeilen zum Anpassen. Rhythmus und Nachweise legen Sie nach Ihrem QM fest. In der Druckfassung mit leeren Zeilen zum Ausfüllen.</p><div class="nr-rechenweg-wrap"><div class="nr-rechenweg">') +
+      '<table class="d-matrix">' + kopf + zeilen + '</table>' + (druck ? '' : '</div></div>');
+  }
+
+  function druckHtml(r) {
+    var kopf = '<div class="d-kopf"><div><h1>Nachhalte-Rechner: Ihr Ergebnis</h1><div>' + esc(praxisName || 'Praxis: ____________________') + ' · ' + new Date().toLocaleDateString('de-DE') + '</div></div><div class="d-wortmarke"><b>zen</b><span>day</span></div></div>';
+    var kz = '<div class="d-kz"><div><b>' + std(r.summeWoche) + '</b><span>Stunden pro Woche</span></div><div><b>' + fmt(Math.round(r.summeJahr / 60)) + '</b><span>Stunden im Jahr (' + r.wochen + ' Wochen)</span></div><div><b>' + fmt(r.anzahlWoche) + '</b><span>Erinnerungen pro Woche</span></div><div><b>' + (r.wertTeil && r.summeWoche ? euro(r.wert) : '–') + '</b><span>Gegenwert im Jahr' + (r.wertTeil && !r.wertVollst ? ' (teilweise)' : '') + '</span></div></div>';
+    var tab = '<table><tr><th>Situation</th><th>Wer</th><th class="d-zahl">pro Woche</th><th class="d-zahl">Min./Woche</th><th class="d-zahl">Std./Jahr</th></tr>' +
+      r.zeilen.map(function (z) { return '<tr><td>' + esc(z.k.name) + '</td><td>' + (z.anzahl ? esc(rolle(z.wer).kurz) : '') + '</td><td class="d-zahl">' + z.anzahl + ' × ' + fmt(z.minuten) + ' Min.</td><td class="d-zahl">' + fmt(z.proWoche) + '</td><td class="d-zahl">' + fmt(z.proJahr / 60, 1) + '</td></tr>'; }).join('') +
+      '<tr><th>Summe</th><th></th><th class="d-zahl">' + fmt(r.anzahlWoche) + ' ×</th><th class="d-zahl">' + fmt(r.summeWoche) + '</th><th class="d-zahl">' + fmt(r.summeJahr / 60, 1) + '</th></tr></table>';
+    var s = STUFEN[r.stufe];
+    var ampel = '<h2>Delegations-Ampel: ' + r.punkte + ' von 16 Punkten</h2><p><b>' + esc(s.titel) + '.</b> ' + esc(s.text) + '</p><table><tr><th>Aussage</th><th>Ihre Antwort</th></tr>' +
+      FRAGEN.map(function (f) { var a = zustand.antworten[f.id]; return '<tr><td>' + esc(f.text) + '</td><td>' + (a === 2 ? 'Ja' : a === 1 ? 'Teilweise' : a === 0 ? 'Nein' : '–') + '</td></tr>'; }).join('') + '</table>';
+    var plan = '<div class="d-seite"><h2>Ihr Abgabeplan: 5 Themen, die Sie zuerst abgeben</h2>' +
+      r.top.map(function (t, i) {
+        return '<div class="d-box"><h3>' + (i + 1) + '. ' + esc(t.titel) + '</h3><p>' + (t.zeit ? minText(t.zeit) + ' pro Woche' : 'Bei Ihnen noch nicht geregelt') + '</p><p><b>Erster Schritt:</b> ' + esc(t.schritt) + (t.luecken.length ? ' Noch offen: ' + esc(t.luecken.map(function (f) { return f.thema; }).join(', ')) + '.' : '') + '</p>' +
+          '<div class="d-felder"><div>Übernimmt<div class="d-linie"></div></div><div>Vertretung<div class="d-linie"></div></div><div>Ab wann<div class="d-linie"></div></div></div></div>';
+      }).join('') + '</div>';
+    var matrix = '<div class="d-seite"><h2>Zuständigkeitsmatrix mit Vertretung</h2><p>Je Aufgabe 1 Name – nicht „das Team“. Rhythmus und Nachweise nach Ihrem QM festlegen; Beispielzeilen anpassen oder streichen.</p>' + matrixHtml(true) +
+      '<p class="d-fuss">Erstellt mit dem Nachhalte-Rechner von zenday · zen-day.ai · Berechnung auf Basis Ihrer Schätzungen, keine Messung.</p></div>';
+    return kopf + kz + '<h2>So setzt sich Ihre Nachhaltezeit zusammen</h2>' + tab + ampel + plan + matrix;
+  }
+
+  function unterlagen(r) {
+    $('matrix-vorschau').innerHTML = matrixHtml(false);
+    $('druck').innerHTML = druckHtml(r);
+  }
+
+  function textFassung(r) {
+    var t = 'Nachhalte-Rechner – Ergebnis' + (praxisName ? ' – ' + praxisName : '') + '\n\n';
+    t += 'Nachhaltezeit: ' + std(r.summeWoche) + ' Std. pro Woche, ' + fmt(Math.round(r.summeJahr / 60)) + ' Std. im Jahr (' + r.wochen + ' Wochen)\n';
+    t += 'Erinnerungen pro Woche: ' + fmt(r.anzahlWoche) + '\n';
+    if (r.wertTeil && r.summeWoche) t += 'Gegenwert im Jahr: ' + euro(r.wert) + (r.wertVollst ? '' : ' (nur Personen mit Stundenansatz)') + '\n';
+    t += 'Delegations-Ampel: ' + r.punkte + ' von 16 Punkten – ' + STUFEN[r.stufe].titel + '\n\n';
+    t += 'Abgabeplan:\n';
+    r.top.forEach(function (x, i) { t += (i + 1) + '. ' + x.titel + (x.zeit ? ' (' + minText(x.zeit) + ' pro Woche)' : '') + '\n   Erster Schritt: ' + x.schritt + '\n   Übernimmt: ______  Vertretung: ______  Ab wann: ______\n'; });
+    return t;
+  }
+
+  /* ===================== FORMULAR (Logik wie Ausfall-Risiko-Check) ===================== */
+  var form = $('lead-form');
+  var params = new URLSearchParams(location.search);
+  ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'].forEach(function (k) {
+    var el = form.querySelector('[name="' + k + '"]');
+    if (el) el.value = params.get(k) || '';
+  });
+  if (params.get('utm_medium') === 'paid') form.querySelector('[name="quelle"]').value = 'meta-paid';
+  else if (params.get('utm_source')) form.querySelector('[name="quelle"]').value = params.get('utm_source');
+
+  form.addEventListener('input', function (ev) {
+    if (ev.target.getAttribute('aria-invalid') === 'true' && ev.target.checkValidity()) ev.target.setAttribute('aria-invalid', 'false');
+  });
+
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var err = $('form-error');
+    err.hidden = true;
+    form.querySelectorAll('[required]').forEach(function (f) { f.setAttribute('aria-invalid', f.checkValidity() ? 'false' : 'true'); });
+    if (!form.reportValidity()) return;
+
+    var data = new URLSearchParams(new FormData(form));
+    praxisName = (data.get('praxis') || '').trim();
+    var fertig = function (hinweis) {
+      gesendet = true; merkeFrei();
+      $('danke-hinweis').textContent = hinweis || ('Danke, ' + (data.get('vorname') || '') + '. Ihr Abgabeplan ist freigeschaltet: je Thema der erste Schritt, dazu Druckfassung und Zuständigkeitsmatrix.');
+      ergebnisZeigen();
+      $('top').scrollIntoView({ block: 'start' });
+    };
+    if (data.get('website')) { fertig(); return; } // Honeypot: still verwerfen
+    data.delete('website');
+
+    var r = auswerten();
+    data.set('consent', form.querySelector('[name=consent]').checked ? 'ja' : 'nein');
+    data.set('zeitstempel', new Date().toISOString());
+    data.set('seite', location.href.split('?')[0]);
+    // Nur Kennzahlen, keine Stundenansätze (siehe FAQ)
+    data.set('stunden_woche', (r.summeWoche / 60).toFixed(1));
+    data.set('stunden_jahr', String(Math.round(r.summeJahr / 60)));
+    data.set('erinnerungen_woche', String(r.anzahlWoche));
+    data.set('anteil_inhaber', r.summeWoche && r.personen.inh != null ? String(Math.round(r.personen.inh / r.summeWoche * 100)) : '');
+    data.set('ampel_punkte', String(r.punkte));
+    data.set('ampel_stufe', r.stufe);
+    data.set('top_thema', r.top.length ? r.top[0].titel : '');
+    data.set('rollen', aktiveRollen().map(function (x) { return x.kurz; }).join(' · '));
+    data.set('beispieldaten', beispiel ? 'ja' : 'nein');
+
+    if (!LIVE) { fertig('Vorschau: Das Formular wurde nicht gesendet. Auf zen-day.ai geht der Lead an den Zapier-Workflow. Ihr Abgabeplan ist freigeschaltet.'); return; }
+
+    var btn = $('btn-senden');
+    btn.disabled = true; btn.textContent = 'Wird gesendet …';
+    fetch(FORM_ENDPOINT, { method: 'POST', body: data })
+      .then(function (res) {
+        if (!res.ok) throw new Error('Status ' + res.status);
+        if (typeof window.fbq === 'function') window.fbq('track', 'Lead', { content_name: SLUG }, window.zdLeadId ? { eventID: window.zdLeadId() } : {});
+        fertig();
+      })
+      .catch(function () {
+        err.hidden = false;
+        btn.disabled = false; btn.textContent = 'Abgabeplan freischalten';
+      });
+  });
+
+  /* ===================== BEISPIEL ===================== */
+  function beispielLaden() {
+    beispiel = true;
+    zustand = leer();
+    zustand.rollen.inh = { aktiv: true, satz: '' };
+    zustand.rollen.pm = { aktiv: true, satz: '' };
+    zustand.wochen = 46;
+    zustand.kats = {
+      auf: { anzahl: 12, minuten: 5, wer: 'inh' },
+      sch: { anzahl: 4, minuten: 10, wer: 'pm' },
+      pru: { anzahl: 2, minuten: 10, wer: 'pm' },
+      ueb: { anzahl: 6, minuten: 5, wer: 'pm' },
+      wis: { anzahl: 10, minuten: 5, wer: 'inh' },
+      nach: { anzahl: 2, minuten: 15, wer: 'inh' }
+    };
+    zustand.antworten = { zust: 1, vert: 0, jahr: 1, auto: 0, sicht: 0, eskal: 0, wiss: 1, einarb: 1 };
+    ergebnisZeigen();
+  }
+
+  /* ===================== EREIGNISSE ===================== */
+  function eigenesLaden() { beispiel = false; zustand = leer(); laden(); }
+  function starten(ansicht) { rollenZeichnen(); zeige(ansicht || 1); }
+  document.querySelectorAll('.js-start').forEach(function (b) { b.addEventListener('click', function () { if (beispiel) eigenesLaden(); starten(1); }); });
+  document.querySelectorAll('.js-beispiel').forEach(function (b) { b.addEventListener('click', beispielLaden); });
+  document.querySelectorAll('.js-eigener').forEach(function (b) { b.addEventListener('click', function () { eigenesLaden(); starten(1); }); });
+  $('btn-fortsetzen').addEventListener('click', function () {
+    if (beispiel) eigenesLaden();
+    var a = zustand.ansicht || 1;
+    if (a === 4) { ergebnisZeigen(); return; }
+    rollenZeichnen(); if (a >= 2) katsZeichnen(); if (a >= 3) fragenZeichnen(); zeige(a);
+  });
+  document.querySelectorAll('.js-demo').forEach(function (a) {
+    a.addEventListener('click', function () { if (typeof window.fbq === 'function') window.fbq('track', 'Schedule', { content_name: SLUG }); });
+  });
+
+  // Schritt 1
+  $('rollen').addEventListener('change', function (ev) {
+    var li = ev.target.closest('[data-rolle]'); if (!li) return;
+    var id = li.getAttribute('data-rolle'), feld = ev.target.getAttribute('data-feld');
+    if (feld === 'aktiv') { zustand.rollen[id].aktiv = ev.target.checked; li.setAttribute('data-aktiv', ev.target.checked ? 'ja' : 'nein'); $('s1-fehler').hidden = true; }
+    speichern();
+  });
+  $('rollen').addEventListener('input', function (ev) {
+    var li = ev.target.closest('[data-rolle]'); if (!li || ev.target.getAttribute('data-feld') !== 'satz') return;
+    zustand.rollen[li.getAttribute('data-rolle')].satz = ev.target.value; speichern();
+  });
+  $('wochen').addEventListener('input', function () { zustand.wochen = $('wochen').value; speichern(); });
+  $('s1-zurueck').addEventListener('click', function () { startStatus(); zeige('start'); });
+  $('s1-weiter').addEventListener('click', function () {
+    var f = $('s1-fehler');
+    if (!aktiveRollen().length) { f.textContent = 'Bitte wählen Sie mindestens eine Person.'; f.hidden = false; return; }
+    var w = parseFloat(zustand.wochen);
+    if (!(w >= 1 && w <= 52)) { f.textContent = 'Bitte tragen Sie Ihre Arbeitswochen ein (1 bis 52).'; f.hidden = false; $('wochen').setAttribute('aria-invalid', 'true'); $('wochen').focus(); return; }
+    $('wochen').setAttribute('aria-invalid', 'false'); f.hidden = true;
+    zustand.begonnen = true;
+    katsZeichnen(); zeige(2);
+  });
+
+  // Schritt 2
+  $('kats').addEventListener('click', function (ev) {
+    var b = ev.target.closest('[data-schritt]'); if (!b) return;
+    var li = b.closest('[data-kat]'); var e = zustand.kats[li.getAttribute('data-kat')];
+    e.anzahl = Math.max(0, Math.min(200, (parseInt(e.anzahl, 10) || 0) + (+b.getAttribute('data-schritt'))));
+    li.querySelector('[data-feld="anzahl"]').value = e.anzahl;
+    $('s2-fehler').hidden = true;
+    speichern(); summenAktualisieren();
+  });
+  function katFeld(ev) {
+    var li = ev.target.closest('[data-kat]'); var feld = ev.target.getAttribute('data-feld'); if (!li || !feld) return;
+    var e = zustand.kats[li.getAttribute('data-kat')];
+    e[feld] = feld === 'wer' ? ev.target.value : ev.target.value === '' ? 0 : +ev.target.value;
+    $('s2-fehler').hidden = true;
+    speichern(); summenAktualisieren();
+  }
+  $('kats').addEventListener('input', katFeld);
+  $('kats').addEventListener('change', katFeld);
+  $('s2-zurueck').addEventListener('click', function () { rollenZeichnen(); zeige(1); });
+  $('s2-weiter').addEventListener('click', function () {
+    if (!auswerten().anzahlWoche) { $('s2-fehler').hidden = false; return; }
+    fragenZeichnen(); zeige(3);
+  });
+
+  // Schritt 3
+  $('fragen').addEventListener('change', function (ev) {
+    var id = ev.target.getAttribute('data-frage'); if (!id) return;
+    zustand.antworten[id] = +ev.target.value; $('s3-fehler').hidden = true; speichern();
+  });
+  $('s3-zurueck').addEventListener('click', function () { katsZeichnen(); zeige(2); });
+  $('s3-weiter').addEventListener('click', function () {
+    var offen = FRAGEN.filter(function (f) { var a = zustand.antworten[f.id]; return !(a === 0 || a === 1 || a === 2); });
+    if (offen.length) {
+      $('s3-fehler').hidden = false;
+      var el = document.querySelector('[name="fr-' + offen[0].id + '"]'); if (el) el.focus();
+      return;
+    }
+    ergebnisZeigen();
+  });
+
+  // Ergebnis
+  $('btn-aendern').addEventListener('click', function () { if (beispiel) eigenesLaden(); starten(1); });
+  $('btn-neu').addEventListener('click', function () { beispiel = false; zustand = leer(); speichern(); starten(1); });
+
+  function status(t) { $('aktion-status').textContent = t; }
+  $('btn-drucken').addEventListener('click', function () { unterlagen(auswerten()); window.print(); });
+  $('btn-kopieren').addEventListener('click', function () {
+    var t = textFassung(auswerten());
+    var fallback = function () {
+      var ta = document.createElement('textarea'); ta.value = t; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); status('Ergebnis als Text kopiert.'); } catch (e) { status('Kopieren nicht möglich.'); }
+      ta.remove();
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(function () { status('Ergebnis als Text kopiert – z. B. für eine E-Mail ans Team.'); }, fallback);
+    else fallback();
+  });
+
+  /* ===================== START ===================== */
+  laden();
+  startStatus();
+  zeige('start');
+  // #beispiel: Beispielrechnung direkt anzeigen (zum Testen und für Screenshots)
+  if (/^#beispiel/.test(location.hash)) beispielLaden();
+})();
+</script>
+</body>
+</html>
