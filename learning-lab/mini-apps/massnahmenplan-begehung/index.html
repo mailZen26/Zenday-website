@@ -1,0 +1,1162 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Maßnahmenplan nach der Begehung | zenday</title>
+<meta name="description" content="Mängelbericht nach der Begehung? Tragen Sie die Feststellungen ein, dazu Frist, Verantwortliche und Nachweis. Sie erhalten sofort einen Maßnahmenplan mit Zwischenterminen für Ihre Zahnarztpraxis.">
+<link rel="canonical" href="https://www.zen-day.ai/learning-lab/mini-apps/massnahmenplan-begehung/">
+<meta property="og:title" content="Mängelbericht nach der Begehung? Daraus wird Ihr Maßnahmenplan mit Fristen.">
+<meta property="og:description" content="Kostenlose Mini-App für Zahnarztpraxen: Feststellungen eintragen, Fristen und Zuständigkeiten festlegen, Plan drucken.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="zenday">
+<meta property="og:url" content="https://www.zen-day.ai/learning-lab/mini-apps/massnahmenplan-begehung/">
+<meta property="og:image" content="https://www.zen-day.ai/learning-lab/mini-apps/massnahmenplan-begehung/assets/og-bild.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/zenday.css?v=0.5.1">
+<style>
+  /* Maßnahmenplan nach der Begehung: Landing und App auf derselben Seite (wie Ausfall-Risiko-Check) */
+  :root { color-scheme: light; }
+  .zd-header { top: env(safe-area-inset-top, 0px); }
+  [hidden] { display: none !important; }
+
+  /* ---------- Landing ---------- */
+  .lp-hero h1 { max-width: 17ch; }
+  .lp-vorschau { background: var(--zd-weiss); border: 1px solid var(--zd-linie); border-radius: var(--zd-radius-l); box-shadow: var(--zd-schatten-l); padding: var(--zd-s-5); display: grid; gap: var(--zd-s-3); }
+  .lp-vorschau__kopf { display: flex; justify-content: space-between; align-items: center; gap: var(--zd-s-3); flex-wrap: wrap; }
+  .lp-vorschau__kopf strong { font-size: var(--zd-fs-m); }
+  .lp-zeilen { list-style: none; padding: 0; display: grid; gap: 0; }
+  .lp-zeilen li { margin: 0; display: grid; grid-template-columns: auto 1fr auto; gap: var(--zd-s-3); align-items: center; padding: var(--zd-s-3) 0; border-top: 1px solid var(--zd-linie); font-size: var(--zd-fs-s); }
+  .lp-zeilen li:first-child { border-top: 0; }
+  .lp-zeilen b { display: block; color: var(--zd-anthrazit); }
+  .lp-zeilen .zd-leise { font-size: var(--zd-fs-xs); }
+  .lp-datum { font-variant-numeric: tabular-nums; font-weight: 600; color: var(--zd-anthrazit); white-space: nowrap; text-align: right; }
+  .lp-punkt { width: 12px; height: 12px; border-radius: 50%; }
+  .lp-punkt[data-status="rot"] { background: var(--zd-koralle); }
+  .lp-punkt[data-status="gelb"] { background: var(--zd-gelb); }
+  .lp-punkt[data-status="gruen"] { background: var(--zd-tuerkis); }
+  .lp-offen { color: var(--zd-koralle); font-weight: 600; }
+
+  .lp-reframe { font-size: var(--zd-fs-h3); line-height: 1.35; color: var(--zd-anthrazit); font-weight: 600; max-width: 30ch; text-wrap: balance; }
+  .lp-fragen { list-style: none; padding: 0; display: grid; gap: var(--zd-s-3); }
+  .lp-fragen li { margin: 0; background: var(--zd-weiss); border: 1px solid var(--zd-linie); border-radius: var(--zd-radius) var(--zd-radius) var(--zd-radius) 6px; padding: var(--zd-s-4) var(--zd-s-5); color: var(--zd-anthrazit); font-weight: 500; }
+  .lp-fragen span { display: block; font-size: var(--zd-fs-xs); color: var(--zd-text-leise); font-weight: 400; margin-top: var(--zd-s-1); }
+
+  /* ---------- App ---------- */
+  .mp-app { padding-block: var(--zd-s-7) var(--zd-s-8); }
+  .mp-schrittleiste { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--zd-s-2); }
+  .mp-schrittleiste li { margin: 0; display: grid; gap: var(--zd-s-2); font-size: var(--zd-fs-xs); font-weight: 600; color: var(--zd-text-leise); }
+  .mp-schrittleiste li::before { content: ""; height: 6px; border-radius: var(--zd-radius-pill); background: var(--zd-linie); }
+  .mp-schrittleiste li[data-stand="fertig"]::before, .mp-schrittleiste li[data-stand="aktiv"]::before { background: var(--zd-verlauf); }
+  .mp-schrittleiste li[data-stand="aktiv"] { color: var(--zd-anthrazit); }
+  @media (max-width: 479px) { .mp-schrittleiste span { display: none; } }
+  .mp-titel:focus { outline: none; }
+
+  .mp-felder { display: grid; gap: var(--zd-s-4); }
+  @media (min-width: 640px) { .mp-felder--3 { grid-template-columns: repeat(3, 1fr); } .mp-felder--2 { grid-template-columns: repeat(2, 1fr); } }
+  .mp-bereiche { display: flex; flex-wrap: wrap; gap: var(--zd-s-2); }
+  .mp-chip { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--zd-s-4); border-radius: var(--zd-radius-pill); border: 1.5px solid var(--zd-linie-stark); background: var(--zd-weiss); font-size: var(--zd-fs-s); font-weight: 600; color: var(--zd-anthrazit); }
+  .mp-chip[aria-pressed="true"] { border-color: var(--zd-blau); background: var(--zd-blau-hell); }
+  .mp-vorschlaege { display: flex; flex-wrap: wrap; gap: var(--zd-s-2); }
+  .mp-vorschlag { min-height: 44px; padding: var(--zd-s-2) var(--zd-s-4); border-radius: var(--zd-radius-s); border: 1px dashed var(--zd-linie-stark); background: var(--zd-grund); font-size: var(--zd-fs-s); text-align: left; color: var(--zd-anthrazit); }
+  .mp-vorschlag:hover { border-color: var(--zd-blau); }
+
+  .mp-liste { list-style: none; padding: 0; display: grid; gap: var(--zd-s-3); }
+  .mp-liste > li { margin: 0; }
+  .mp-eintrag { display: grid; gap: var(--zd-s-3); background: var(--zd-weiss); border: 1px solid var(--zd-linie); border-radius: var(--zd-radius); padding: var(--zd-s-4) var(--zd-s-5); }
+  .mp-eintrag__kopf { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--zd-s-3); }
+  .mp-eintrag__kopf strong { display: block; color: var(--zd-anthrazit); }
+  .mp-eintrag__kopf .zd-klein { color: var(--zd-text-leise); }
+  .mp-nr { flex: none; display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--zd-verlauf-button); color: var(--zd-anthrazit); font-weight: 700; font-size: var(--zd-fs-s); }
+  .mp-eintrag__text { display: flex; gap: var(--zd-s-3); align-items: flex-start; min-width: 0; }
+  .mp-eintrag__text > div { min-width: 0; }
+  .mp-entfernen { flex: none; min-width: 44px; min-height: 44px; border: 0; background: none; color: var(--zd-text-leise); font-size: 1.4rem; line-height: 1; }
+  .mp-entfernen:hover { color: var(--zd-koralle); }
+  .mp-leer { padding: var(--zd-s-5); border: 1.5px dashed var(--zd-linie-stark); border-radius: var(--zd-radius); color: var(--zd-text-leise); font-size: var(--zd-fs-s); text-align: center; }
+  .mp-nachweise { display: grid; gap: var(--zd-s-2); }
+  @media (min-width: 640px) { .mp-nachweise { grid-template-columns: repeat(2, 1fr); } }
+  .mp-nachweise .zd-check { min-height: 44px; align-items: center; }
+  .mp-navi { display: flex; justify-content: space-between; align-items: center; gap: var(--zd-s-3); flex-wrap: wrap; }
+  .mp-fehler { font-size: var(--zd-fs-s); }
+
+  /* Ergebnis */
+  .mp-kennzahlen { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--zd-s-3); }
+  @media (min-width: 720px) { .mp-kennzahlen { grid-template-columns: repeat(4, 1fr); } }
+  .mp-kennzahlen > div { background: var(--zd-weiss); border: 1px solid var(--zd-linie); border-radius: var(--zd-radius-s); padding: var(--zd-s-4); }
+  .mp-kennzahlen .zd-kennzahl__wert { font-size: clamp(1.5rem, 1.2rem + 1.5vw, 2.25rem); font-variant-numeric: tabular-nums; }
+  .mp-kennzahlen [data-warn="ja"] .zd-kennzahl__wert { color: var(--zd-koralle); }
+  .mp-plan { list-style: none; padding: 0; display: grid; gap: var(--zd-s-4); }
+  .mp-plan > li { margin: 0; }
+  .mp-massnahme { display: grid; gap: var(--zd-s-3); background: var(--zd-weiss); border: 1px solid var(--zd-linie); border-left: 4px solid var(--zd-tuerkis); border-radius: var(--zd-radius-s); padding: var(--zd-s-4) var(--zd-s-5); }
+  .mp-massnahme[data-status="rot"] { border-left-color: var(--zd-koralle); }
+  .mp-massnahme[data-status="gelb"] { border-left-color: var(--zd-gelb); }
+  .mp-massnahme[data-status="grau"] { border-left-color: var(--zd-linie-stark); }
+  .mp-massnahme__kopf { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--zd-s-2) var(--zd-s-4); flex-wrap: wrap; }
+  .mp-massnahme__kopf strong { color: var(--zd-anthrazit); }
+  .mp-massnahme p { font-size: var(--zd-fs-s); }
+  .mp-termine { list-style: none; padding: 0; display: grid; gap: var(--zd-s-2); grid-template-columns: 1fr; }
+  @media (min-width: 640px) { .mp-termine { grid-template-columns: repeat(4, 1fr); } }
+  .mp-termine li { margin: 0; background: var(--zd-grund); border-radius: var(--zd-radius-s); padding: var(--zd-s-2) var(--zd-s-3); font-size: var(--zd-fs-xs); color: var(--zd-text-leise); }
+  .mp-termine b { display: block; font-size: var(--zd-fs-s); color: var(--zd-anthrazit); font-variant-numeric: tabular-nums; }
+  .mp-termine li[data-knapp="ja"] b { color: #B23A1C; }
+  .mp-termine li.mp-termine__frist { background: var(--zd-blau-hell); }
+  .mp-personen { display: flex; flex-wrap: wrap; gap: var(--zd-s-2) var(--zd-s-5); font-size: var(--zd-fs-s); }
+  .mp-personen .mp-offen { color: #B23A1C; font-weight: 600; }
+  .mp-team { list-style: none; padding: 0; display: grid; gap: var(--zd-s-2); }
+  .mp-team li { margin: 0; display: grid; grid-template-columns: 1fr auto; gap: var(--zd-s-3); align-items: center; font-size: var(--zd-fs-s); padding: var(--zd-s-2) 0; border-top: 1px solid var(--zd-linie); }
+  .mp-team li:first-child { border-top: 0; }
+  .mp-team .mp-balken { grid-column: 1 / -1; height: 6px; border-radius: var(--zd-radius-pill); background: var(--zd-linie); overflow: hidden; }
+  .mp-team .mp-balken span { display: block; height: 100%; background: var(--zd-verlauf); border-radius: inherit; }
+  .mp-aktionen { display: flex; flex-wrap: wrap; gap: var(--zd-s-3); }
+  .mp-unterlagen details { background: var(--zd-weiss); border: 1px solid var(--zd-linie); border-radius: var(--zd-radius-s); padding: 0 var(--zd-s-5); }
+  .mp-unterlagen summary { min-height: 52px; display: flex; align-items: center; cursor: pointer; font-weight: 600; color: var(--zd-anthrazit); }
+  .mp-unterlagen details > div { padding-bottom: var(--zd-s-5); display: grid; gap: var(--zd-s-4); font-size: var(--zd-fs-s); }
+  .mp-unterlagen h4 { font-size: var(--zd-fs-m); }
+  .mp-hinweis-klein { font-size: var(--zd-fs-xs); color: var(--zd-text-leise); }
+
+  /* Druckfassung: nur im Druck sichtbar */
+  .mp-druck { display: none; }
+  @media print {
+    @page { size: A4; margin: 14mm 14mm 16mm; }
+    body { background: #fff; font-size: 10.5pt; padding: 0 !important; }
+    .zd-header, .zd-footer, .zd-cta-leiste, .zd-skip-link, .zd-cookie, .zd-cookie-link, #ansicht-start, #app { display: none !important; }
+    .mp-druck { display: block !important; color: var(--zd-anthrazit); }
+    .mp-druck h1 { font-size: 18pt; margin-bottom: 2mm; }
+    .mp-druck h2 { font-size: 13pt; margin: 7mm 0 3mm; break-after: avoid; }
+    .mp-druck h3 { font-size: 11pt; margin: 4mm 0 1.5mm; break-after: avoid; }
+    .mp-druck p, .mp-druck li { font-size: 10pt; max-width: none; }
+    .mp-druck table { width: 100%; border-collapse: collapse; font-size: 8.5pt; }
+    .mp-druck th, .mp-druck td { border: 0.5pt solid #C9CCD3; padding: 1.5mm 2mm; text-align: left; vertical-align: top; }
+    .mp-druck th { background: var(--zd-grund); font-weight: 700; }
+    .mp-druck tr { break-inside: avoid; }
+    .mp-druck .d-kopf { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 1.5pt solid var(--zd-anthrazit); padding-bottom: 3mm; margin-bottom: 4mm; }
+    .mp-druck .d-wortmarke { font-size: 16pt; letter-spacing: -0.02em; }
+    .mp-druck .d-wortmarke b { font-weight: 700; } .mp-druck .d-wortmarke span { font-weight: 400; }
+    .mp-druck .d-meta { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2mm 6mm; font-size: 9pt; margin-bottom: 4mm; }
+    .mp-druck .d-meta b { display: block; }
+    .mp-druck .d-box { border: 0.5pt solid #C9CCD3; border-radius: 3mm; padding: 3mm 4mm; margin-bottom: 3mm; break-inside: avoid; }
+    .mp-druck .d-box ul { list-style: none; padding: 0; margin: 1.5mm 0 0; }
+    .mp-druck .d-box li { margin: 0.8mm 0; padding-left: 6mm; position: relative; }
+    .mp-druck .d-box li::before { content: ""; position: absolute; left: 0; top: 0.6mm; width: 3mm; height: 3mm; border: 0.8pt solid var(--zd-anthrazit); border-radius: 0.6mm; }
+    .mp-druck .d-linie { border-bottom: 0.5pt solid #9AA0AA; min-height: 6mm; }
+    .mp-druck .d-seite { break-before: page; }
+    .mp-druck .d-fuss { margin-top: 6mm; font-size: 8pt; color: var(--zd-text-leise); }
+    .mp-druck .d-offen { color: #B23A1C; font-weight: 700; }
+  }
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  { "@type": "Organization", "@id": "https://www.zen-day.ai/#organisation", "name": "Ventria GmbH", "url": "https://www.zen-day.ai/" },
+  {
+   "@type": "WebApplication",
+   "@id": "https://www.zen-day.ai/learning-lab/mini-apps/massnahmenplan-begehung/#app",
+   "name": "Maßnahmenplan nach der Begehung",
+   "description": "Feststellungen aus dem Begehungsbericht eintragen, Fristen, Verantwortliche und Nachweise festlegen und einen priorisierten Maßnahmenplan für die Zahnarztpraxis erhalten.",
+   "url": "https://www.zen-day.ai/learning-lab/mini-apps/massnahmenplan-begehung/",
+   "applicationCategory": "BusinessApplication",
+   "operatingSystem": "Web",
+   "inLanguage": "de-DE",
+   "isAccessibleForFree": true,
+   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+   "publisher": { "@id": "https://www.zen-day.ai/#organisation" },
+   "audience": { "@type": "Audience", "audienceType": "Zahnarztpraxen: Praxisinhaber:innen, Praxismanager:innen, QM-Beauftragte" }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Startseite", "item": "https://www.zen-day.ai/" },
+    { "@type": "ListItem", "position": 2, "name": "Learning Lab", "item": "https://www.zen-day.ai/learning-lab/" },
+    { "@type": "ListItem", "position": 3, "name": "Maßnahmenplan nach der Begehung", "item": "https://www.zen-day.ai/learning-lab/mini-apps/massnahmenplan-begehung/" }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body class="zd-mit-cta-leiste">
+
+<a class="zd-skip-link" href="#inhalt">Zum Inhalt springen</a>
+<header class="zd-header">
+  <div class="zd-container zd-header__innen">
+    <a class="zd-wortmarke" href="https://www.zen-day.ai/"><b>zen</b><span>day</span></a>
+    <div class="zd-header__aktionen">
+      <button type="button" class="zd-btn zd-btn--dunkel zd-btn--klein js-start">Plan erstellen</button>
+    </div>
+  </div>
+</header>
+
+<main id="inhalt">
+
+<!-- ======================= LANDING ======================= -->
+<div id="ansicht-start">
+
+  <!-- 1 HERO -->
+  <section class="zd-hero zd-hero--ellipse lp-hero">
+    <div class="zd-container">
+      <div class="zd-split zd-split--text-breit">
+        <div class="zd-stack">
+          <span class="zd-badge zd-badge--violett zd-badge--punkt">Kostenlose Mini-App für Zahnarztpraxen nach der Begehung</span>
+          <h1>Mängelbericht nach der Begehung? Daraus wird Ihr <span class="zd-text-verlauf">Maßnahmenplan</span> mit Fristen.</h1>
+          <p class="zd-lead">Tragen Sie die Feststellungen aus dem Bericht ein – dazu Frist, Verantwortliche und Nachweis. Sie sehen sofort, <b>was wann fällig ist</b> und wo noch niemand zuständig ist.</p>
+          <div class="zd-reihe zd-reihe--stapeln">
+            <button type="button" class="zd-btn zd-btn--primaer zd-btn--gross js-start">Maßnahmenplan erstellen</button>
+            <button type="button" id="btn-fortsetzen" class="zd-btn zd-btn--sekundaer zd-btn--gross" hidden>Fortsetzen</button>
+          </div>
+          <div class="zd-vertrauen">
+            <span>Ca. 10 Minuten</span>
+            <span>Ergebnis ohne Anmeldung</span>
+            <span>Ihre Eingaben bleiben in Ihrem Browser</span>
+          </div>
+          <button type="button" class="zd-btn zd-btn--link js-beispiel">Beispielplan ansehen →</button>
+        </div>
+
+        <div class="lp-vorschau" aria-label="Beispiel eines Maßnahmenplans">
+          <div class="lp-vorschau__kopf">
+            <strong>Ihr Maßnahmenplan</strong>
+            <span class="zd-badge zd-badge--blau">sortiert nach Frist</span>
+          </div>
+          <ul class="lp-zeilen">
+            <li><span class="lp-punkt" data-status="rot"></span><div><b>Unterweisung Strahlenschutz nachholen</b><span class="zd-leise">Röntgen · <span class="lp-offen">Zuständigkeit offen</span></span></div><span class="lp-datum">in 9 Tagen</span></li>
+            <li><span class="lp-punkt" data-status="gelb"></span><div><b>Hygieneplan aktualisieren</b><span class="zd-leise">Hygiene · Praxismanagerin, Vertretung QMB</span></div><span class="lp-datum">in 21 Tagen</span></li>
+            <li><span class="lp-punkt" data-status="gruen"></span><div><b>Gefahrstoffverzeichnis ergänzen</b><span class="zd-leise">Gefahrstoffe · QMB, Vertretung Inhaber</span></div><span class="lp-datum">in 35 Tagen</span></li>
+            <li><span class="lp-punkt" data-status="gruen"></span><div><b>Einweisungen dokumentieren</b><span class="zd-leise">Medizinprodukte · Assistenz, Vertretung PM</span></div><span class="lp-datum">in 42 Tagen</span></li>
+          </ul>
+          <p class="zd-klein zd-leise">Je Maßnahme: Zwischentermine, Nachweis-Checkliste und Stand für die Rückmeldung an die Behörde.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 REFRAME -->
+  <section class="zd-sektion zd-sektion--weiss">
+    <div class="zd-container">
+      <div class="zd-split">
+        <div class="zd-stack">
+          <span class="zd-eyebrow">Nach der Begehung</span>
+          <p class="lp-reframe">Der Bericht sagt, was fehlt. Er sagt nicht, <span class="zd-text-verlauf">wer es bis wann</span> erledigt.</p>
+          <p>Mit dem Schreiben der Behörde beginnt die eigentliche Arbeit: Maßnahmen verteilen, Zwischenstände nachhalten, Nachweise sammeln, die Rückmeldung vorbereiten. <b>Das Problem ist selten die einzelne Maßnahme – sondern das Nachhalten über Wochen.</b></p>
+        </div>
+        <ul class="lp-fragen" aria-label="Typische Fragen nach dem Mängelbericht">
+          <li>„Wer kümmert sich um die Unterweisung – und wann?“<span>Zuständigkeit</span></li>
+          <li>„Bis wann muss das Prüfprotokoll vorliegen, damit wir die Frist halten?“<span>Zwischentermine</span></li>
+          <li>„Wo ist der Nachweis, dass das erledigt ist?“<span>Nachweise</span></li>
+          <li>„Was schreiben wir der Behörde zum Stand?“<span>Rückmeldung</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 SO FUNKTIONIERT ES -->
+  <section class="zd-sektion">
+    <div class="zd-container">
+      <div class="zd-sektion-kopf">
+        <span class="zd-eyebrow">So funktioniert die Mini-App</span>
+        <h2>3 Schritte vom Bericht zum Plan</h2>
+        <p>Sie übernehmen Feststellungen und Fristen aus dem Schreiben Ihrer Behörde. Die App ordnet, rechnet Zwischentermine zurück und zeigt Lücken bei den Zuständigkeiten.</p>
+      </div>
+      <ol class="zd-schritte">
+        <li class="zd-schritt">
+          <h3>Feststellungen eintragen</h3>
+          <p>Freitext oder Vorschlag nach Bereich: Hygiene, Medizinprodukte, Röntgen, Arbeitsschutz, Gefahrstoffe, Datenschutz, Notfall.</p>
+        </li>
+        <li class="zd-schritt">
+          <h3>Frist, Verantwortliche & Vertretung</h3>
+          <p>Je Feststellung die Frist aus dem Bericht, wer sie übernimmt und wer vertritt.</p>
+        </li>
+        <li class="zd-schritt">
+          <h3>Nachweis festlegen</h3>
+          <p>Dokument, Unterweisung mit Unterschrift, Prüfprotokoll, Foto oder Rechnung – je Maßnahme.</p>
+        </li>
+      </ol>
+      <div class="zd-split zd-mt-8">
+        <div class="zd-stack">
+          <h3>Das erhalten Sie</h3>
+          <ul class="zd-checkliste">
+            <li><b>Sofort:</b> Plan nach Fristdatum, Zwischentermine rückwärts gerechnet, offene Zuständigkeiten rot markiert.</li>
+            <li><b>Zum Drucken:</b> Maßnahmenplan für die Teambesprechung und die Praxisakte.</li>
+            <li><b>Nachweis-Checkliste</b> je Maßnahme, damit am Ende nichts fehlt.</li>
+            <li><b>Gliederungsvorlage</b> für Ihre Rückmeldung an die Behörde (nur Struktur).</li>
+            <li><b>Tabelle</b> zum Weiterbearbeiten in Excel.</li>
+          </ul>
+        </div>
+        <p class="zd-hinweis zd-hinweis--info">Die Mini-App bewertet keine Feststellungen und ersetzt keine Rechtsberatung. Fristen und Inhalte übernehmen Sie aus dem Schreiben Ihrer Behörde – praxisindividuell anpassen.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 EMOTIONAL -->
+  <section class="zd-sektion zd-sektion--weiss">
+    <div class="zd-container zd-container--schmal zd-stack zd-stack--weit">
+      <div class="zd-sektion-kopf zd-mb-6">
+        <span class="zd-eyebrow">Kennen Sie das?</span>
+        <h2>Die Frist ist in 6 Wochen. In Woche 5 fällt auf, was fehlt.</h2>
+      </div>
+      <ul class="zd-checkliste">
+        <li>Der Bericht liegt bei der Praxisleitung – das Team kennt nur Bruchstücke.</li>
+        <li>Eine Maßnahme hängt an einer Person, und die ist genau dann im Urlaub.</li>
+        <li>Erledigt ist erledigt – aber der <b>Nachweis</b> liegt in einer E-Mail, auf dem Handy oder nirgends.</li>
+        <li>Nach der Rückmeldung atmen alle durch. Bis zur nächsten Begehung.</li>
+      </ul>
+      <figure class="zd-zitat">
+        <blockquote>„Unser Team muss immer erinnert werden – an Aufgaben, Schulungen, Termine. Sonst vergessen die das.“</blockquote>
+        <figcaption>Das hören wir von Praxisinhabern immer wieder.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 5 UND DANACH -->
+  <section class="zd-sektion">
+    <div class="zd-container">
+      <div class="zd-sektion-kopf">
+        <span class="zd-eyebrow">Und danach?</span>
+        <h2>Damit Sie bei der nächsten Begehung nicht wieder mit einer Liste starten</h2>
+        <p>Der Plan bringt Sie durch die Frist. Dauerhaft vorbereitet sind Sie, wenn das Nachhalten nicht mehr an einer Person hängt.</p>
+      </div>
+      <ol class="zd-schritte" style="--zd-schritte-spalten: 2;">
+        <li class="zd-schritt">
+          <h3>Heute: Ihr Maßnahmenplan</h3>
+          <p>Feststellungen, Fristen und Zuständigkeiten auf einer Seite. Ein guter Start für die Teambesprechung.</p>
+        </li>
+        <li class="zd-schritt">
+          <h3>Mit zenday: Aufgaben, die sich selbst nachhalten</h3>
+          <p>Jede Feststellung wird eine Aufgabe mit Frist, Verantwortlicher und <b>Vertretung</b>. Offene und überfällige Aufgaben werden sichtbar, erinnert und eskaliert. Nachweise per Prüfliste oder digitaler Unterschrift.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 6 BEWEIS + FAQ -->
+  <section class="zd-sektion zd-sektion--weiss">
+    <div class="zd-container">
+      <div class="zd-sektion-kopf zd-sektion-kopf--mitte">
+        <span class="zd-eyebrow">Von zenday</span>
+        <h2>Speziell für Zahnarztpraxen entwickelt</h2>
+      </div>
+      <div class="zd-grid zd-grid--3">
+        <div class="zd-kennzahl zd-mitte"><span class="zd-kennzahl__wert">200+</span><span class="zd-kennzahl__label">Praxisstandorte arbeiten mit zenday</span></div>
+        <div class="zd-kennzahl zd-mitte"><span class="zd-kennzahl__wert">2.000+</span><span class="zd-kennzahl__label">Nutzerinnen und Nutzer in Praxisteams</span></div>
+        <div class="zd-kennzahl zd-mitte"><span class="zd-kennzahl__wert">25+</span><span class="zd-kennzahl__label">Begehungen mit Praxen begleitet</span></div>
+      </div>
+
+      <div class="zd-container--schmal zd-mt-8" style="margin-inline: auto; padding: 0;">
+        <h3 class="zd-mb-6">Fragen und Antworten</h3>
+        <div class="zd-faq">
+          <details><summary>Was kostet die Mini-App?</summary><p>Nichts. Plan, Checklisten und Gliederungsvorlage sind kostenlos.</p></details>
+          <details><summary>Muss ich mich anmelden?</summary><p>Nein. Ihren Plan sehen Sie direkt nach dem letzten Schritt. Nur zum Drucken, Herunterladen oder Kopieren fragen wir einmal nach Ihren Kontaktdaten.</p></details>
+          <details><summary>Bewertet die App meine Feststellungen?</summary><p>Nein. Sie tragen Feststellungen und Fristen so ein, wie sie im Schreiben Ihrer Behörde stehen. Die App ordnet sie, rechnet Zwischentermine zurück und zeigt, wo Zuständigkeit oder Nachweis fehlen. Sie gibt keine Rechtsauskunft.</p></details>
+          <details><summary>Was steht in der Vorlage für die Rückmeldung?</summary><p>Eine Gliederung: Bezug, Übersicht der Feststellungen mit Stand, laufende Maßnahmen, Anlagen, Ansprechperson. Formulierungen und Form richten sich nach dem Schreiben Ihrer Behörde und sind praxisindividuell anzupassen.</p></details>
+          <details><summary>Was passiert mit meinen Eingaben?</summary><p>Ihre Feststellungen bleiben in Ihrem Browser. Wenn Sie den Plan freischalten, senden wir nur Ihre Kontaktdaten und Kennzahlen (z. B. Anzahl der Maßnahmen und Bereiche) – nicht die Texte Ihrer Feststellungen. Details in der <a href="https://www.zen-day.ai/datenschutz" target="_blank" rel="noopener">Datenschutzerklärung</a>.</p></details>
+          <details><summary>Ich stehe noch vor der Begehung. Passt das trotzdem?</summary><p>Dann ist der <a href="https://www.zen-day.ai/learning-lab/mini-apps/begehungs-check/">Begehungs-Check</a> der bessere Start: 19 Fragen, Ampel für 5 Bereiche. Diese Mini-App hilft, wenn der Bericht schon vorliegt.</p></details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABSCHLUSS-CTA -->
+  <section class="zd-sektion zd-sektion--dunkel">
+    <div class="zd-container zd-container--schmal zd-mitte zd-stack">
+      <h2>Aus dem Bericht wird ein Plan – in 10 Minuten.</h2>
+      <p>Feststellungen eintragen, Zuständigkeit festlegen, Plan drucken. Danach weiß jede im Team, was bis wann zu tun ist.</p>
+      <div class="zd-reihe zd-reihe--mitte zd-reihe--stapeln"><button type="button" class="zd-btn zd-btn--primaer zd-btn--gross js-start">Maßnahmenplan erstellen</button></div>
+    </div>
+  </section>
+</div>
+
+<!-- ======================= APP ======================= -->
+<div class="mp-app" id="app" hidden>
+  <div class="zd-container zd-container--schmal zd-stack zd-stack--weit">
+
+    <ol class="mp-schrittleiste" id="schrittleiste" aria-label="Fortschritt">
+      <li data-schritt="1"><span>1 Feststellungen</span></li>
+      <li data-schritt="2"><span>2 Fristen &amp; Zuständigkeit</span></li>
+      <li data-schritt="3"><span>3 Nachweise</span></li>
+      <li data-schritt="4"><span>Ihr Plan</span></li>
+    </ol>
+
+    <!-- SCHRITT 1 -->
+    <section id="ansicht-1" class="zd-stack zd-stack--weit" hidden>
+      <div class="zd-stack zd-stack--eng">
+        <span class="zd-eyebrow">Schritt 1 von 3</span>
+        <h2 class="mp-titel" tabindex="-1">Was steht im Bericht?</h2>
+        <p>Übernehmen Sie jede Feststellung aus dem Schreiben der Behörde. Ein Stichwort genügt.</p>
+      </div>
+
+      <div class="zd-karte zd-stack">
+        <h3 class="zd-h4">Zur Begehung</h3>
+        <div class="mp-felder mp-felder--3">
+          <div class="zd-feld"><label for="b-datum">Datum der Begehung</label><input class="zd-input" id="b-datum" type="date"></div>
+          <div class="zd-feld"><label for="b-stelle">Prüfende Stelle</label><input class="zd-input" id="b-stelle" type="text" placeholder="z. B. Gesundheitsamt" autocomplete="off"></div>
+          <div class="zd-feld"><label for="b-zeichen">Aktenzeichen</label><input class="zd-input" id="b-zeichen" type="text" placeholder="aus dem Schreiben" autocomplete="off"></div>
+        </div>
+      </div>
+
+      <div class="zd-karte zd-stack" id="neu-box">
+        <h3 class="zd-h4">Feststellung hinzufügen</h3>
+        <div class="zd-feld">
+          <span class="zd-label" id="bereich-label">Bereich</span>
+          <div class="mp-bereiche" id="bereich-wahl" role="group" aria-labelledby="bereich-label"></div>
+        </div>
+        <div class="zd-feld">
+          <label for="n-text">Feststellung<span class="zd-pflicht">*</span></label>
+          <textarea class="zd-textarea" id="n-text" rows="2" placeholder="z. B. Hygieneplan nicht aktuell"></textarea>
+          <span class="zd-feld__hilfe" id="vorschlag-hilfe">Häufige Feststellungen zum Übernehmen und Anpassen:</span>
+          <div class="mp-vorschlaege" id="vorschlaege"></div>
+        </div>
+        <div class="zd-feld">
+          <label for="n-massnahme">Geplante Maßnahme <span class="zd-leise">(optional)</span></label>
+          <input class="zd-input" id="n-massnahme" type="text" placeholder="z. B. Hygieneplan überarbeiten und Team unterweisen" autocomplete="off">
+        </div>
+        <p class="zd-feld__fehler" id="n-fehler" role="alert" hidden>Bitte tragen Sie die Feststellung ein.</p>
+        <div><button type="button" class="zd-btn zd-btn--sekundaer" id="btn-hinzu">+ Feststellung hinzufügen</button></div>
+      </div>
+
+      <div class="zd-stack">
+        <h3 class="zd-h4" id="liste-titel">Ihre Feststellungen</h3>
+        <ul class="mp-liste" id="liste-1" aria-labelledby="liste-titel"></ul>
+      </div>
+
+      <p class="zd-feld__fehler mp-fehler" id="s1-fehler" role="alert" hidden>Bitte fügen Sie mindestens eine Feststellung hinzu.</p>
+      <div class="mp-navi">
+        <button type="button" class="zd-btn zd-btn--link" id="s1-zurueck">← Zur Übersicht</button>
+        <button type="button" class="zd-btn zd-btn--primaer" id="s1-weiter">Weiter zu Fristen</button>
+      </div>
+    </section>
+
+    <!-- SCHRITT 2 -->
+    <section id="ansicht-2" class="zd-stack zd-stack--weit" hidden>
+      <div class="zd-stack zd-stack--eng">
+        <span class="zd-eyebrow">Schritt 2 von 3</span>
+        <h2 class="mp-titel" tabindex="-1">Bis wann – und wer übernimmt?</h2>
+        <p>Die Frist steht im Bericht. Verantwortliche und Vertretung legen Sie fest.</p>
+      </div>
+
+      <div class="zd-karte zd-stack">
+        <h3 class="zd-h4">Ihr Team für die Maßnahmen</h3>
+        <div class="zd-feld">
+          <label for="t-namen">Namen oder Rollen, durch Komma getrennt</label>
+          <input class="zd-input" id="t-namen" type="text" placeholder="z. B. Dr. Weber, Frau Koch (PM), Frau Arslan (Hygiene)" autocomplete="off">
+          <span class="zd-feld__hilfe">Erscheinen danach als Auswahl bei jeder Feststellung.</span>
+        </div>
+        <div class="mp-felder mp-felder--2">
+          <div class="zd-feld">
+            <label for="t-rueckmeldung">Rückmeldung an die Behörde bis <span class="zd-leise">(falls genannt)</span></label>
+            <input class="zd-input" id="t-rueckmeldung" type="date">
+          </div>
+          <div class="zd-feld">
+            <label for="t-puffer">Puffer vor jeder Frist</label>
+            <select class="zd-select" id="t-puffer">
+              <option value="3">3 Tage</option>
+              <option value="7" selected>7 Tage</option>
+              <option value="14">14 Tage</option>
+            </select>
+            <span class="zd-feld__hilfe">Damit Nachweise vor der Frist vollständig sind.</span>
+          </div>
+        </div>
+      </div>
+
+      <ul class="mp-liste" id="liste-2"></ul>
+
+      <div class="mp-navi">
+        <button type="button" class="zd-btn zd-btn--link" id="s2-zurueck">← Zurück</button>
+        <button type="button" class="zd-btn zd-btn--primaer" id="s2-weiter">Weiter zu Nachweisen</button>
+      </div>
+    </section>
+
+    <!-- SCHRITT 3 -->
+    <section id="ansicht-3" class="zd-stack zd-stack--weit" hidden>
+      <div class="zd-stack zd-stack--eng">
+        <span class="zd-eyebrow">Schritt 3 von 3</span>
+        <h2 class="mp-titel" tabindex="-1">Woran erkennen Sie, dass es erledigt ist?</h2>
+        <p>Wählen Sie je Maßnahme, welcher Nachweis am Ende vorliegen soll. Mehrfachauswahl möglich.</p>
+      </div>
+      <ul class="mp-liste" id="liste-3"></ul>
+      <div class="mp-navi">
+        <button type="button" class="zd-btn zd-btn--link" id="s3-zurueck">← Zurück</button>
+        <button type="button" class="zd-btn zd-btn--primaer" id="s3-weiter">Maßnahmenplan anzeigen</button>
+      </div>
+    </section>
+
+    <!-- ERGEBNIS -->
+    <section id="ansicht-4" class="zd-stack zd-stack--weit" hidden>
+      <div class="zd-stack">
+        <span class="zd-eyebrow">Ihr Maßnahmenplan</span>
+        <h2 class="mp-titel" id="ergebnis-titel" tabindex="-1">…</h2>
+        <p class="zd-lead" id="ergebnis-text"></p>
+      </div>
+      <p class="zd-hinweis zd-hinweis--info" id="beispiel-hinweis" hidden>Das ist ein Beispielplan mit erfundenen Daten. <button type="button" class="zd-btn zd-btn--link js-eigener" style="min-height:0">Eigenen Plan erstellen →</button></p>
+
+      <div class="mp-kennzahlen">
+        <div class="zd-kennzahl"><span class="zd-kennzahl__wert" id="kz-anzahl">0</span><span class="zd-kennzahl__label">Maßnahmen</span></div>
+        <div class="zd-kennzahl" id="kz-offen-box"><span class="zd-kennzahl__wert" id="kz-offen">0</span><span class="zd-kennzahl__label">ohne Verantwortliche oder Vertretung</span></div>
+        <div class="zd-kennzahl" id="kz-bald-box"><span class="zd-kennzahl__wert" id="kz-bald">0</span><span class="zd-kennzahl__label">Fristen in den nächsten 14 Tagen</span></div>
+        <div class="zd-kennzahl"><span class="zd-kennzahl__wert" id="kz-naechste">–</span><span class="zd-kennzahl__label">nächste Frist</span></div>
+      </div>
+
+      <p class="zd-hinweis zd-hinweis--warnung" id="rueckmeldung-hinweis" hidden></p>
+
+      <ol class="mp-plan" id="plan" aria-label="Maßnahmen nach Frist sortiert"></ol>
+
+      <div class="zd-karte zd-stack">
+        <h3 class="zd-h4">Verteilung im Team</h3>
+        <ul class="mp-team" id="team-verteilung"></ul>
+        <p class="zd-klein zd-leise" id="team-hinweis"></p>
+      </div>
+
+      <!-- LEAD-GATE: vor Druck, Download und Kopie -->
+      <div class="zd-formular-box" id="report-box">
+        <h3>Plan drucken, herunterladen oder kopieren</h3>
+        <p>Sie erhalten den <b>druckfertigen Maßnahmenplan</b>, eine <b>Nachweis-Checkliste je Maßnahme</b>, die <b>Gliederungsvorlage für Ihre Rückmeldung</b> an die Behörde und eine Tabelle für Excel.</p>
+        <form class="zd-formular" id="lead-form" novalidate>
+          <div class="zd-grid zd-grid--2">
+            <div class="zd-feld"><label for="f-vorname">Vorname<span class="zd-pflicht">*</span></label><input class="zd-input" id="f-vorname" name="vorname" autocomplete="given-name" required></div>
+            <div class="zd-feld">
+              <label for="f-rolle">Ihre Rolle<span class="zd-pflicht">*</span></label>
+              <select class="zd-select" id="f-rolle" name="rolle" required>
+                <option value="">Bitte wählen</option>
+                <option value="Praxisinhaber/in">Praxisinhaber:in</option>
+                <option value="Praxismanager/in">Praxismanager:in</option>
+                <option value="QM-Beauftragte/r">QM-Beauftragte:r</option>
+                <option value="Empfang/Assistenz">Empfang/Assistenz</option>
+                <option value="Andere">Andere</option>
+              </select>
+            </div>
+          </div>
+          <div class="zd-feld"><label for="f-praxis">Name der Praxis</label><input class="zd-input" id="f-praxis" name="praxis" autocomplete="organization"><span class="zd-feld__hilfe">Erscheint im Kopf Ihres Plans.</span></div>
+          <div class="zd-grid zd-grid--2">
+            <div class="zd-feld">
+              <label for="f-email">E-Mail<span class="zd-pflicht">*</span></label>
+              <input class="zd-input" id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required>
+            </div>
+            <div class="zd-feld">
+              <label for="f-telefon">Telefon<span class="zd-pflicht">*</span></label>
+              <input class="zd-input" id="f-telefon" name="telefon" type="tel" autocomplete="tel" inputmode="tel" pattern="[0-9+\(\)\/ \-]{6,}" required>
+              <span class="zd-feld__hilfe">Für eine kurze Rückfrage zu Ihrem Plan.</span>
+            </div>
+          </div>
+          <div aria-hidden="true">
+            <label class="zd-sr-only" for="f-website">Website</label>
+            <input class="zd-sr-only" id="f-website" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <input type="hidden" name="ebook" value="massnahmenplan-begehung">
+          <input type="hidden" name="persona" value="inhaber-praxismanagement">
+          <input type="hidden" name="quelle" value="website-organisch">
+          <input type="hidden" name="utm_source">
+          <input type="hidden" name="utm_medium">
+          <input type="hidden" name="utm_campaign">
+          <input type="hidden" name="utm_content">
+          <label class="zd-check">
+            <input type="checkbox" name="consent" value="ja">
+            <span>Ja, ich möchte weitere Praxis-Tipps von zenday per E-Mail erhalten. Abmeldung jederzeit möglich.</span>
+          </label>
+          <button type="submit" class="zd-btn zd-btn--primaer zd-btn--voll" id="btn-senden">Plan freischalten</button>
+          <p class="zd-feld__fehler" id="form-error" role="alert" hidden>Das hat leider nicht geklappt. Bitte versuchen Sie es erneut oder schreiben Sie an support@zen-day.de.</p>
+          <p class="mp-hinweis-klein">Kostenlos. Die Texte Ihrer Feststellungen werden nicht übertragen. Wir melden uns ggf. kurz telefonisch. Mehr in der <a href="https://www.zen-day.ai/datenschutz" target="_blank" rel="noopener">Datenschutzerklärung</a>.</p>
+        </form>
+      </div>
+
+      <div class="zd-stack zd-stack--weit" id="danke" hidden>
+        <p class="zd-hinweis zd-hinweis--erfolg" id="danke-hinweis" role="status"></p>
+        <div class="zd-karte zd-stack">
+          <h3 class="zd-h4">Ihre Unterlagen</h3>
+          <div class="mp-aktionen">
+            <button type="button" class="zd-btn zd-btn--sekundaer" id="btn-drucken">Drucken oder als PDF speichern</button>
+            <button type="button" class="zd-btn zd-btn--sekundaer" id="btn-csv">Tabelle für Excel (CSV)</button>
+            <button type="button" class="zd-btn zd-btn--sekundaer" id="btn-kopieren">Als Text kopieren</button>
+          </div>
+          <p class="zd-klein zd-leise" id="aktion-status" role="status"></p>
+          <div class="mp-unterlagen zd-stack zd-stack--eng">
+            <details><summary>Nachweis-Checkliste je Maßnahme</summary><div id="checklisten"></div></details>
+            <details><summary>Gliederungsvorlage: Rückmeldung an die Behörde</summary><div id="gliederung"></div></details>
+          </div>
+        </div>
+      </div>
+
+      <div class="zd-karte zd-karte--akzent zd-stack">
+        <h3>Damit Sie bei der nächsten Begehung nicht wieder mit einer Liste starten</h3>
+        <p>In zenday wird jede Feststellung eine Aufgabe mit Frist, Verantwortlicher und Vertretung. Offene und überfällige Aufgaben werden sichtbar, erinnert und eskaliert – Nachweise liegen direkt an der Aufgabe. Seit den Smart Fields sind neue Praxen nach 3 Wochen begehungsbereit.</p>
+        <div><a class="zd-btn zd-btn--primaer js-demo" href="https://calendly.com/digitalesqm/demo-praesentation" target="_blank" rel="noopener">15-Minuten-Demo buchen</a></div>
+        <p class="zd-klein zd-leise">In der Demo zeigen wir Ihnen an Ihrem Plan, wie die Maßnahmen in zenday nachgehalten werden.</p>
+      </div>
+
+      <div class="mp-navi">
+        <button type="button" class="zd-btn zd-btn--link" id="btn-aendern">← Eingaben ändern</button>
+        <button type="button" class="zd-btn zd-btn--link" id="btn-neu">Neuen Plan beginnen</button>
+      </div>
+      <p class="mp-hinweis-klein">Organisationshilfe, keine Rechtsberatung. Maßgeblich sind die Feststellungen und Fristen im Schreiben Ihrer Behörde.</p>
+    </section>
+  </div>
+</div>
+
+<!-- Druckfassung (wird nach dem Freischalten befüllt) -->
+<div class="mp-druck" id="druck" aria-hidden="true"></div>
+</main>
+
+<footer class="zd-footer">
+  <div class="zd-container">
+    <a class="zd-wortmarke" href="https://www.zen-day.ai/"><b>zen</b><span>day</span></a>
+    <p class="zd-mt-4">Digitales QM speziell für Zahnarztpraxen. Ventria GmbH, Malkastenstraße 8, 40211 Düsseldorf.</p>
+    <div class="zd-footer__unten">
+      <span>© 2026 Ventria GmbH</span>
+      <ul class="zd-footer__links">
+        <li><a href="https://www.zen-day.ai/impressum" target="_blank" rel="noopener">Impressum</a></li>
+        <li><a href="https://www.zen-day.ai/datenschutz" target="_blank" rel="noopener">Datenschutz</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<div class="zd-cta-leiste" id="cta-leiste"><button type="button" class="zd-btn zd-btn--primaer js-start">Maßnahmenplan erstellen</button></div>
+
+<script src="/zenday.js?v=0.6.0" defer></script>
+<script>
+(function () {
+  /* ===================== KONFIGURATION ===================== */
+  // Zapier-Workflow „zenday-landingpage-leads“ (Catch Hook → Sheet „FB Leads“ → Slack #leads), wie Ausfall-Risiko-Check und E-Book-Seiten
+  var FORM_ENDPOINT = 'https://hooks.zapier.com/hooks/catch/5504389/C5lwaBt49fBLCqbw/';
+  var SLUG = 'massnahmenplan-begehung';
+  // Außerhalb von zen-day.ai (z. B. Vorschau) wird nichts gesendet; die Freischaltung erfolgt mit Hinweis.
+  var LIVE = /(^|\.)zen-day\.ai$/.test(location.hostname);
+
+  /* ===================== INHALT ===================== */
+  var BEREICHE = [
+    { id: 'hyg', name: 'Hygiene', badge: 'tuerkis', vorschlaege: ['Hygieneplan nicht aktuell oder dem Team nicht nachweislich bekannt', 'Arbeitsanweisungen zur Aufbereitung unvollständig', 'Validierung der Aufbereitungsgeräte nicht nachgewiesen', 'Spülprotokolle oder Wasserproben der Behandlungseinheiten fehlen'] },
+    { id: 'mp', name: 'Medizinprodukte', badge: 'blau', vorschlaege: ['Bestandsverzeichnis der Medizinprodukte unvollständig', 'Einweisungen in Medizinprodukte nicht dokumentiert', 'Fristen für sicherheitstechnische Kontrollen nicht lückenlos'] },
+    { id: 'rnt', name: 'Röntgen', badge: 'violett', vorschlaege: ['Aktualisierung von Fachkunde oder Kenntnissen nicht für alle nachgewiesen', 'Konstanzprüfungen nicht lückenlos dokumentiert', 'Jährliche Strahlenschutzunterweisung nicht dokumentiert'] },
+    { id: 'as', name: 'Arbeitsschutz', badge: 'gelb', vorschlaege: ['Gefährdungsbeurteilung fehlt oder ist veraltet', 'Unterweisung im Arbeitsschutz nicht dokumentiert', 'Prüfung elektrischer Geräte nicht nachgewiesen'] },
+    { id: 'gef', name: 'Gefahrstoffe', badge: 'koralle', vorschlaege: ['Gefahrstoffverzeichnis unvollständig', 'Betriebsanweisungen für Gefahrstoffe fehlen', 'Sicherheitsdatenblätter nicht aktuell'] },
+    { id: 'ds', name: 'Datenschutz', badge: 'blau', vorschlaege: ['Verzeichnis der Verarbeitungstätigkeiten unvollständig', 'Datenschutzschulung des Teams nicht dokumentiert', 'Verträge zur Auftragsverarbeitung fehlen'] },
+    { id: 'not', name: 'Notfall', badge: 'koralle', vorschlaege: ['Notfallausstattung unvollständig oder abgelaufen', 'Notfallplan nicht aktuell', 'Notfalltraining des Teams nicht dokumentiert'] },
+    { id: 'son', name: 'Sonstiges', badge: '', vorschlaege: [] }
+  ];
+
+  var NACHWEISE = [
+    { id: 'dok', name: 'Dokument (neu oder überarbeitet)', kurz: 'Dokument',
+      check: ['Neue oder überarbeitete Fassung erstellt', 'Version und Datum vermerkt', 'Von der Praxisleitung freigegeben', 'Team informiert, Kenntnisnahme festgehalten', 'Alte Fassung archiviert'] },
+    { id: 'unt', name: 'Unterweisung mit Unterschrift', kurz: 'Unterweisung',
+      check: ['Inhalt der Unterweisung festgelegt', 'Termin angesetzt', 'Teilnehmerliste mit Datum und Unterschrift', 'Nachholtermin für Abwesende geplant', 'Unterlagen abgelegt'] },
+    { id: 'pru', name: 'Prüfprotokoll', kurz: 'Prüfprotokoll',
+      check: ['Prüfung beauftragt (Dienstleister, Termin)', 'Prüfung durchgeführt', 'Protokoll liegt vor', 'Festgestellte Mängel aus der Prüfung behoben', 'Nächster Prüftermin vermerkt'] },
+    { id: 'fot', name: 'Foto', kurz: 'Foto',
+      check: ['Foto vorher (falls sinnvoll)', 'Foto nachher mit Datum', 'Raum oder Gerät erkennbar', 'Foto abgelegt und der Maßnahme zugeordnet'] },
+    { id: 'rec', name: 'Rechnung oder Beleg', kurz: 'Beleg',
+      check: ['Auftrag oder Bestellung vorhanden', 'Rechnung oder Lieferschein mit Datum', 'Leistung auf dem Beleg erkennbar', 'Beleg der Maßnahme zugeordnet'] }
+  ];
+
+  /* ===================== ZUSTAND ===================== */
+  var SPEICHER = 'zd-massnahmenplan-begehung-v1';
+  var FREI_KEY = 'zd-lead-frei:' + SLUG;
+  function leer() { return { begehung: { datum: '', stelle: '', zeichen: '' }, team: '', rueckmeldung: '', puffer: 7, eintraege: [], ansicht: 1, laufNr: 0 }; }
+  var zustand = leer();
+  var beispiel = false;
+  var gesendet = false;
+  var bereichAktiv = 'hyg';
+  var praxisName = '';
+
+  function laden() { try { var s = JSON.parse(localStorage.getItem(SPEICHER) || 'null'); if (s && s.eintraege) zustand = s; } catch (e) {} }
+  function speichern() { if (beispiel) return; try { localStorage.setItem(SPEICHER, JSON.stringify(zustand)); } catch (e) {} }
+  function istFrei() { try { return localStorage.getItem(FREI_KEY) === '1'; } catch (e) { return false; } }
+  function merkeFrei() { try { localStorage.setItem(FREI_KEY, '1'); } catch (e) {} }
+  function $(id) { return document.getElementById(id); }
+  function esc(t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function bereich(id) { for (var i = 0; i < BEREICHE.length; i++) if (BEREICHE[i].id === id) return BEREICHE[i]; return BEREICHE[BEREICHE.length - 1]; }
+  function nachweis(id) { for (var i = 0; i < NACHWEISE.length; i++) if (NACHWEISE[i].id === id) return NACHWEISE[i]; }
+
+  /* ===================== DATUM ===================== */
+  var TAG = 86400000;
+  function heute() { var d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+  function parse(s) { if (!s || !/^\d{4}-\d{2}-\d{2}$/.test(s)) return null; var p = s.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  function iso(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+  function plus(d, n) { return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); }
+  function tage(a, b) { return Math.round((b - a) / TAG); }
+  var WT = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
+  function de(d, mitTag) { if (!d) return '–'; var s = String(d.getDate()).padStart(2, '0') + '.' + String(d.getMonth() + 1).padStart(2, '0') + '.' + d.getFullYear(); return mitTag ? WT[d.getDay()] + ', ' + s : s; }
+  function relativ(d) { var n = tage(heute(), d); if (n === 0) return 'heute'; if (n === 1) return 'morgen'; if (n > 0) return 'in ' + n + ' Tagen'; return 'seit ' + (-n) + (n === -1 ? ' Tag' : ' Tagen') + ' überschritten'; }
+
+  /* ===================== TEAM ===================== */
+  function teamListe() {
+    return zustand.team.split(',').map(function (s) { return s.trim(); }).filter(function (s, i, a) { return s && a.indexOf(s) === i; });
+  }
+
+  /* ===================== ANSICHTEN ===================== */
+  function zeige(name) {
+    var landing = name === 'start';
+    $('ansicht-start').hidden = !landing;
+    $('app').hidden = landing;
+    [1, 2, 3, 4].forEach(function (n) { $('ansicht-' + n).hidden = name !== n; });
+    $('cta-leiste').hidden = !landing;
+    document.body.classList.toggle('zd-mit-cta-leiste', landing);
+    document.querySelectorAll('.zd-header .js-start').forEach(function (b) { b.hidden = !landing; });
+    if (!landing) {
+      zustand.ansicht = name;
+      Array.prototype.forEach.call($('schrittleiste').children, function (li) {
+        var s = +li.getAttribute('data-schritt');
+        li.setAttribute('data-stand', s < name ? 'fertig' : (s === name ? 'aktiv' : 'offen'));
+        if (s === name) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current');
+      });
+      speichern();
+    }
+    window.scrollTo(0, 0);
+    if (!landing) { var t = $('ansicht-' + name).querySelector('.mp-titel'); if (t) t.focus({ preventScroll: true }); }
+  }
+
+  function startStatus() { $('btn-fortsetzen').hidden = !(zustand.eintraege.length > 0); }
+
+  /* ---------- Schritt 1 ---------- */
+  function bereichWahl() {
+    $('bereich-wahl').innerHTML = BEREICHE.map(function (b) {
+      return '<button type="button" class="mp-chip" data-bereich="' + b.id + '" aria-pressed="' + (b.id === bereichAktiv) + '">' + esc(b.name) + '</button>';
+    }).join('');
+    var v = bereich(bereichAktiv).vorschlaege;
+    $('vorschlag-hilfe').hidden = !v.length;
+    $('vorschlaege').innerHTML = v.map(function (t) { return '<button type="button" class="mp-vorschlag">' + esc(t) + '</button>'; }).join('');
+  }
+
+  function liste1() {
+    if (!zustand.eintraege.length) { $('liste-1').innerHTML = '<li class="mp-leer">Noch keine Feststellung. Wählen Sie oben einen Bereich und fügen Sie die erste hinzu.</li>'; return; }
+    $('liste-1').innerHTML = zustand.eintraege.map(function (e, i) {
+      return '<li class="mp-eintrag"><div class="mp-eintrag__kopf"><div class="mp-eintrag__text"><span class="mp-nr">' + (i + 1) + '</span><div>' +
+        '<strong>' + esc(e.text) + '</strong>' +
+        '<span class="zd-klein">' + esc(bereich(e.bereich).name) + (e.massnahme ? ' · Maßnahme: ' + esc(e.massnahme) : '') + '</span></div></div>' +
+        '<button type="button" class="mp-entfernen" data-entfernen="' + e.id + '" aria-label="Feststellung ' + (i + 1) + ' entfernen">×</button></div></li>';
+    }).join('');
+  }
+
+  function hinzufuegen() {
+    var text = $('n-text').value.trim();
+    if (!text) { $('n-fehler').hidden = false; $('n-text').setAttribute('aria-invalid', 'true'); $('n-text').focus(); return; }
+    $('n-fehler').hidden = true; $('n-text').setAttribute('aria-invalid', 'false');
+    zustand.laufNr = (zustand.laufNr || 0) + 1;
+    zustand.eintraege.push({ id: 'e' + zustand.laufNr, bereich: bereichAktiv, text: text, massnahme: $('n-massnahme').value.trim(), frist: '', verantwortlich: '', vertretung: '', nachweise: [] });
+    $('n-text').value = ''; $('n-massnahme').value = '';
+    $('s1-fehler').hidden = true;
+    speichern(); liste1();
+    $('n-text').focus();
+  }
+
+  /* ---------- Schritt 2 ---------- */
+  function optionen(gewaehlt, ohne) {
+    var t = teamListe();
+    if (gewaehlt && t.indexOf(gewaehlt) === -1) t.push(gewaehlt);
+    return '<option value="">– offen –</option>' + t.filter(function (n) { return n !== ohne || n === gewaehlt; }).map(function (n) {
+      return '<option value="' + esc(n) + '"' + (n === gewaehlt ? ' selected' : '') + '>' + esc(n) + '</option>';
+    }).join('');
+  }
+
+  function liste2() {
+    $('liste-2').innerHTML = zustand.eintraege.map(function (e, i) {
+      return '<li class="mp-eintrag" data-id="' + e.id + '"><div class="mp-eintrag__text"><span class="mp-nr">' + (i + 1) + '</span><div><strong>' + esc(e.text) + '</strong><span class="zd-klein zd-leise">' + esc(bereich(e.bereich).name) + '</span></div></div>' +
+        '<div class="mp-felder mp-felder--3">' +
+          '<div class="zd-feld"><label for="fr-' + e.id + '">Frist laut Bericht</label><input class="zd-input" type="date" id="fr-' + e.id + '" data-feld="frist" value="' + esc(e.frist) + '"></div>' +
+          '<div class="zd-feld"><label for="ve-' + e.id + '">Verantwortlich</label><select class="zd-select" id="ve-' + e.id + '" data-feld="verantwortlich">' + optionen(e.verantwortlich) + '</select></div>' +
+          '<div class="zd-feld"><label for="vt-' + e.id + '">Vertretung</label><select class="zd-select" id="vt-' + e.id + '" data-feld="vertretung">' + optionen(e.vertretung) + '</select></div>' +
+        '</div></li>';
+    }).join('');
+  }
+
+  /* ---------- Schritt 3 ---------- */
+  function liste3() {
+    $('liste-3').innerHTML = zustand.eintraege.map(function (e, i) {
+      return '<li class="mp-eintrag" data-id="' + e.id + '"><div class="mp-eintrag__text"><span class="mp-nr">' + (i + 1) + '</span><div><strong>' + esc(e.massnahme || e.text) + '</strong><span class="zd-klein zd-leise">' + esc(bereich(e.bereich).name) + (e.massnahme ? ' · ' + esc(e.text) : '') + '</span></div></div>' +
+        '<fieldset class="mp-nachweise" style="border:0;padding:0;margin:0"><legend class="zd-sr-only">Nachweis für Maßnahme ' + (i + 1) + '</legend>' +
+        NACHWEISE.map(function (n) {
+          return '<label class="zd-check"><input type="checkbox" data-nachweis="' + n.id + '"' + (e.nachweise.indexOf(n.id) > -1 ? ' checked' : '') + '><span>' + esc(n.name) + '</span></label>';
+        }).join('') + '</fieldset></li>';
+    }).join('');
+  }
+
+  /* ===================== AUSWERTUNG ===================== */
+  function auswerten() {
+    var h = heute(), P = +zustand.puffer || 7;
+    var punkte = zustand.eintraege.map(function (e, i) {
+      var F = parse(e.frist);
+      var p = { e: e, nr: i + 1, frist: F, termine: null, status: 'grau', offen: !e.verantwortlich || !e.vertretung, ohneNachweis: !e.nachweise.length };
+      if (F) {
+        var rest = tage(h, F);
+        var start = plus(F, -4 * P), umsetzung = plus(F, -2 * P), nachweisBis = plus(F, -P);
+        p.termine = [
+          { label: 'Beginnen bis', d: start < h ? h : start, knapp: start < h },
+          { label: 'Umsetzung fertig', d: umsetzung < h ? h : umsetzung, knapp: umsetzung < h },
+          { label: 'Nachweis vollständig', d: nachweisBis < h ? h : nachweisBis, knapp: nachweisBis < h }
+        ];
+        p.status = rest < 0 || rest <= P ? 'rot' : (rest <= 14 || p.offen ? 'gelb' : 'gruen');
+        if (p.offen && rest <= 14) p.status = 'rot';
+      }
+      return p;
+    });
+    punkte.sort(function (a, b) {
+      if (a.frist && b.frist) return a.frist - b.frist || a.nr - b.nr;
+      if (a.frist) return -1; if (b.frist) return 1; return a.nr - b.nr;
+    });
+    var mitFrist = punkte.filter(function (p) { return p.frist; });
+    var bald = mitFrist.filter(function (p) { return tage(h, p.frist) <= 14; }).length;
+    var ueber = mitFrist.filter(function (p) { return tage(h, p.frist) < 0; }).length;
+    var offen = punkte.filter(function (p) { return p.offen; }).length;
+    var ohneFrist = punkte.length - mitFrist.length;
+    var naechste = mitFrist.filter(function (p) { return tage(h, p.frist) >= 0; })[0] || null;
+    var last = {};
+    teamListe().forEach(function (n) { last[n] = { v: 0, vt: 0 }; });
+    punkte.forEach(function (p) {
+      if (p.e.verantwortlich) { last[p.e.verantwortlich] = last[p.e.verantwortlich] || { v: 0, vt: 0 }; last[p.e.verantwortlich].v++; }
+      if (p.e.vertretung) { last[p.e.vertretung] = last[p.e.vertretung] || { v: 0, vt: 0 }; last[p.e.vertretung].vt++; }
+    });
+    var rm = parse(zustand.rueckmeldung);
+    var nachRueckmeldung = rm ? mitFrist.filter(function (p) { return p.frist > rm; }).length : 0;
+    var bereiche = {};
+    punkte.forEach(function (p) { bereiche[bereich(p.e.bereich).name] = (bereiche[bereich(p.e.bereich).name] || 0) + 1; });
+    return { punkte: punkte, bald: bald, ueber: ueber, offen: offen, ohneFrist: ohneFrist, naechste: naechste, last: last, rueckmeldung: rm, nachRueckmeldung: nachRueckmeldung, bereiche: bereiche };
+  }
+
+  var STATUS_TEXT = { rot: 'Dringend', gelb: 'Im Blick behalten', gruen: 'Im Plan', grau: 'Frist fehlt' };
+  var STATUS_BADGE = { rot: 'koralle', gelb: 'gelb', gruen: 'tuerkis', grau: '' };
+
+  function ergebnisZeigen() {
+    var r = auswerten(), n = r.punkte.length;
+    $('kz-anzahl').textContent = n;
+    $('kz-offen').textContent = r.offen; $('kz-offen-box').setAttribute('data-warn', r.offen ? 'ja' : 'nein');
+    $('kz-bald').textContent = r.bald; $('kz-bald-box').setAttribute('data-warn', r.bald ? 'ja' : 'nein');
+    $('kz-naechste').textContent = r.naechste ? de(r.naechste.frist).slice(0, 6) : '–';
+
+    var titel, text;
+    if (r.ueber) {
+      titel = r.ueber + (r.ueber === 1 ? ' Frist ist' : ' Fristen sind') + ' bereits überschritten.';
+      text = 'Klären Sie das weitere Vorgehen mit der Praxisleitung. Die übrigen Maßnahmen sind unten nach Frist sortiert.';
+    } else if (r.offen) {
+      titel = n + (n === 1 ? ' Maßnahme' : ' Maßnahmen') + ' – ' + r.offen + ' davon ohne vollständige Zuständigkeit.';
+      text = 'Rot markiert ist, wo Verantwortliche oder Vertretung fehlen. Legen Sie das zuerst fest, dann steht der Plan.';
+    } else if (r.ohneFrist) {
+      titel = n + (n === 1 ? ' Maßnahme' : ' Maßnahmen') + ', ' + r.ohneFrist + ' noch ohne Frist.';
+      text = 'Tragen Sie die Fristen aus dem Bericht nach, damit Zwischentermine berechnet werden.';
+    } else {
+      titel = n + (n === 1 ? ' Maßnahme' : ' Maßnahmen') + ' – verteilt und terminiert.';
+      text = 'Jede Maßnahme hat Frist, Verantwortliche und Vertretung. Jetzt kommt es aufs Nachhalten an.';
+    }
+    $('ergebnis-titel').textContent = titel;
+    $('ergebnis-text').textContent = text;
+    $('beispiel-hinweis').hidden = !beispiel;
+
+    var rh = $('rueckmeldung-hinweis');
+    if (r.rueckmeldung) {
+      rh.hidden = false;
+      rh.textContent = 'Rückmeldung an die Behörde bis ' + de(r.rueckmeldung, true) + ' (' + relativ(r.rueckmeldung) + ').' +
+        (r.nachRueckmeldung ? ' ' + r.nachRueckmeldung + (r.nachRueckmeldung === 1 ? ' Maßnahme endet danach – sie erscheint' : ' Maßnahmen enden danach – sie erscheinen') + ' in der Gliederung als „laufend“.' : '');
+    } else rh.hidden = true;
+
+    $('plan').innerHTML = r.punkte.map(function (p) {
+      var e = p.e, b = bereich(e.bereich);
+      var termine = p.termine ? '<ul class="mp-termine">' + p.termine.map(function (t) {
+        return '<li data-knapp="' + (t.knapp ? 'ja' : 'nein') + '">' + t.label + '<b>' + de(t.d) + '</b></li>';
+      }).join('') + '<li class="mp-termine__frist">Frist<b>' + de(p.frist) + '</b></li></ul>' : '<p class="zd-hinweis zd-hinweis--warnung">Frist fehlt – bitte aus dem Bericht nachtragen.</p>';
+      var nachw = e.nachweise.length ? e.nachweise.map(function (id) { return nachweis(id).kurz; }).join(', ') : '<span class="mp-offen">noch festlegen</span>';
+      return '<li><article class="mp-massnahme" data-status="' + p.status + '">' +
+        '<div class="mp-massnahme__kopf"><div class="mp-eintrag__text"><span class="mp-nr">' + p.nr + '</span><div><strong>' + esc(e.massnahme || e.text) + '</strong>' +
+          '<p class="zd-leise">' + esc(b.name) + (e.massnahme ? ' · Feststellung: ' + esc(e.text) : '') + '</p></div></div>' +
+          '<span class="zd-badge' + (STATUS_BADGE[p.status] ? ' zd-badge--' + STATUS_BADGE[p.status] : '') + '">' + (p.frist ? esc(relativ(p.frist)) : STATUS_TEXT.grau) + '</span></div>' +
+        termine +
+        '<div class="mp-personen">' +
+          '<span>Verantwortlich: ' + (e.verantwortlich ? '<b>' + esc(e.verantwortlich) + '</b>' : '<span class="mp-offen">offen</span>') + '</span>' +
+          '<span>Vertretung: ' + (e.vertretung ? '<b>' + esc(e.vertretung) + '</b>' : '<span class="mp-offen">offen</span>') + '</span>' +
+          '<span>Nachweis: ' + nachw + '</span>' +
+        '</div></article></li>';
+    }).join('');
+
+    var namen = Object.keys(r.last);
+    var max = 1; namen.forEach(function (k) { max = Math.max(max, r.last[k].v + r.last[k].vt); });
+    if (!namen.length) {
+      $('team-verteilung').innerHTML = '<li>Noch niemand zugeordnet.</li>';
+    } else {
+      $('team-verteilung').innerHTML = namen.map(function (k) {
+        var x = r.last[k];
+        return '<li><span><b>' + esc(k) + '</b></span><span class="zd-leise">' + x.v + ' verantwortlich · ' + x.vt + ' Vertretung</span>' +
+          '<span class="mp-balken" aria-hidden="true"><span style="width:' + Math.round((x.v + x.vt) / max * 100) + '%"></span></span></li>';
+      }).join('');
+    }
+    var ballung = namen.filter(function (k) { return r.last[k].v >= 3 && r.last[k].v > n / 2; })[0];
+    $('team-hinweis').textContent = ballung ? 'Mehr als die Hälfte der Maßnahmen liegt bei ' + ballung + '. Prüfen Sie, ob sich Aufgaben verteilen lassen.' : '';
+
+    gesendet = gesendet || istFrei();
+    $('report-box').hidden = gesendet;
+    $('danke').hidden = !gesendet;
+    if (gesendet) unterlagen(r);
+    zeige(4);
+  }
+
+  /* ===================== UNTERLAGEN ===================== */
+  function checklistenHtml(r, druck) {
+    return r.punkte.map(function (p) {
+      var e = p.e;
+      var ns = e.nachweise.length ? e.nachweise : [];
+      var inhalt = ns.length ? ns.map(function (id) { var n = nachweis(id); return '<p><b>' + esc(n.name) + '</b></p><ul class="zd-checkliste">' + n.check.map(function (c) { return '<li>' + esc(c) + '</li>'; }).join('') + '</ul>'; }).join('')
+        : '<p class="mp-offen">Nachweis noch festlegen.</p>';
+      if (druck) {
+        return '<div class="d-box"><h3>' + p.nr + '. ' + esc(e.massnahme || e.text) + '</h3><p>' + esc(bereich(e.bereich).name) + ' · Frist ' + de(p.frist) + ' · verantwortlich: ' + esc(e.verantwortlich || '–') + '</p>' +
+          (ns.length ? ns.map(function (id) { var n = nachweis(id); return '<p><b>' + esc(n.name) + '</b></p><ul>' + n.check.map(function (c) { return '<li>' + esc(c) + '</li>'; }).join('') + '</ul>'; }).join('') : '<p class="d-offen">Nachweis noch festlegen.</p>') +
+          '<p style="margin-top:2mm">Abgelegt unter: ____________________ &nbsp; Erledigt am: __________ &nbsp; Kürzel: ______</p></div>';
+      }
+      return '<div><h4>' + p.nr + '. ' + esc(e.massnahme || e.text) + '</h4>' + inhalt + '</div>';
+    }).join('');
+  }
+
+  function gliederungPunkte(r) {
+    var b = zustand.begehung;
+    return [
+      { t: '1. Bezug', z: ['Ihr Schreiben vom … , Aktenzeichen ' + (b.zeichen || '…'), 'Begehung am ' + (b.datum ? de(parse(b.datum)) : '…') + (b.stelle ? ' durch ' + b.stelle : ''), 'Praxis, Anschrift, verantwortliche Person'] },
+      { t: '2. Übersicht der Feststellungen und Stand', z: ['Tabelle: Nr. · Feststellung · Maßnahme · Stand (erledigt / laufend) · erledigt am · Anlage Nr.', 'Reihenfolge wie im Schreiben der Behörde'] },
+      { t: '3. Laufende Maßnahmen', z: [r.nachRueckmeldung ? r.nachRueckmeldung + ' Maßnahme(n) mit Frist nach der Rückmeldung: geplanter Abschluss und nächster Schritt' : 'Maßnahmen, die zum Zeitpunkt der Rückmeldung noch laufen: geplanter Abschluss und nächster Schritt'] },
+      { t: '4. Anlagenverzeichnis', z: ['Nachweise je Feststellung (Dokumente, Unterweisungsnachweise, Prüfprotokolle, Fotos, Belege)'] },
+      { t: '5. Ansprechperson in der Praxis', z: ['Name, Funktion, Telefon, E-Mail'] }
+    ];
+  }
+
+  function gliederungHtml(r) {
+    return '<p class="zd-hinweis zd-hinweis--info">Nur Struktur, keine Rechtsformulierungen. Form und Inhalt richten sich nach dem Schreiben Ihrer Behörde – praxisindividuell anpassen.</p>' +
+      gliederungPunkte(r).map(function (g) { return '<div><h4>' + esc(g.t) + '</h4><ul>' + g.z.map(function (z) { return '<li>' + esc(z) + '</li>'; }).join('') + '</ul></div>'; }).join('');
+  }
+
+  function druckHtml(r) {
+    var b = zustand.begehung;
+    var kopf = '<div class="d-kopf"><div><h1>Maßnahmenplan nach der Begehung</h1><div>' + esc(praxisName || 'Praxis: ____________________') + '</div></div><div class="d-wortmarke"><b>zen</b><span>day</span></div></div>' +
+      '<div class="d-meta"><div><b>Begehung</b>' + (b.datum ? de(parse(b.datum)) : '–') + (b.stelle ? ' · ' + esc(b.stelle) : '') + '</div><div><b>Aktenzeichen</b>' + esc(b.zeichen || '–') + '</div><div><b>Rückmeldung bis</b>' + (r.rueckmeldung ? de(r.rueckmeldung) : '–') + '</div>' +
+      '<div><b>Maßnahmen</b>' + r.punkte.length + '</div><div><b>Zuständigkeit offen</b>' + r.offen + '</div><div><b>Stand</b>' + de(heute()) + '</div></div>';
+    var tabelle = '<table><thead><tr><th>Nr.</th><th>Bereich</th><th>Feststellung / Maßnahme</th><th>Beginnen bis</th><th>Umsetzung bis</th><th>Nachweis bis</th><th>Frist</th><th>Verantwortlich</th><th>Vertretung</th><th>Nachweis</th><th>Erledigt am</th></tr></thead><tbody>' +
+      r.punkte.map(function (p) {
+        var e = p.e, t = p.termine;
+        return '<tr><td>' + p.nr + '</td><td>' + esc(bereich(e.bereich).name) + '</td><td>' + esc(e.text) + (e.massnahme ? '<br><i>' + esc(e.massnahme) + '</i>' : '') + '</td>' +
+          '<td>' + (t ? de(t[0].d) : '–') + '</td><td>' + (t ? de(t[1].d) : '–') + '</td><td>' + (t ? de(t[2].d) : '–') + '</td><td><b>' + de(p.frist) + '</b></td>' +
+          '<td>' + (e.verantwortlich ? esc(e.verantwortlich) : '<span class="d-offen">offen</span>') + '</td><td>' + (e.vertretung ? esc(e.vertretung) : '<span class="d-offen">offen</span>') + '</td>' +
+          '<td>' + (e.nachweise.length ? e.nachweise.map(function (id) { return nachweis(id).kurz; }).join(', ') : '<span class="d-offen">offen</span>') + '</td><td></td></tr>';
+      }).join('') + '</tbody></table>';
+    var gl = gliederungPunkte(r).map(function (g) { return '<h3>' + esc(g.t) + '</h3><ul>' + g.z.map(function (z) { return '<li>' + esc(z) + '</li>'; }).join('') + '</ul>'; }).join('');
+    var fuss = '<p class="d-fuss">Organisationshilfe, keine Rechtsberatung. Maßgeblich sind Feststellungen und Fristen im Schreiben der Behörde. Erstellt mit der Mini-App „Maßnahmenplan nach der Begehung“ · zen-day.ai</p>';
+    return kopf + '<h2>Maßnahmen nach Frist</h2>' + tabelle + '<p class="d-fuss">Zwischentermine mit ' + (+zustand.puffer || 7) + ' Tagen Puffer rückwärts von der Frist gerechnet. Liegt ein Zwischentermin in der Vergangenheit, ist heute angegeben.</p>' +
+      '<div class="d-seite"><h2>Nachweis-Checkliste je Maßnahme</h2>' + checklistenHtml(r, true) + '</div>' +
+      '<div class="d-seite"><h2>Gliederungsvorlage: Rückmeldung an die Behörde</h2><p>Nur Struktur, keine Rechtsformulierungen. Form und Inhalt richten sich nach dem Schreiben Ihrer Behörde – praxisindividuell anpassen.</p>' + gl + fuss + '</div>';
+  }
+
+  function unterlagen(r) {
+    $('checklisten').innerHTML = checklistenHtml(r, false);
+    $('gliederung').innerHTML = gliederungHtml(r);
+    $('druck').innerHTML = druckHtml(r);
+  }
+
+  function textFassung(r) {
+    var b = zustand.begehung;
+    var t = 'Maßnahmenplan nach der Begehung' + (praxisName ? ' – ' + praxisName : '') + '\n';
+    t += 'Begehung: ' + (b.datum ? de(parse(b.datum)) : '–') + (b.stelle ? ' (' + b.stelle + ')' : '') + (b.zeichen ? ' · Az. ' + b.zeichen : '') + '\n';
+    if (r.rueckmeldung) t += 'Rückmeldung an die Behörde bis: ' + de(r.rueckmeldung) + '\n';
+    t += '\n';
+    r.punkte.forEach(function (p) {
+      var e = p.e;
+      t += p.nr + '. ' + (e.massnahme || e.text) + ' [' + bereich(e.bereich).name + ']\n';
+      if (e.massnahme) t += '   Feststellung: ' + e.text + '\n';
+      t += '   Frist: ' + de(p.frist) + (p.termine ? ' · Beginnen bis ' + de(p.termine[0].d) + ' · Umsetzung bis ' + de(p.termine[1].d) + ' · Nachweis bis ' + de(p.termine[2].d) : '') + '\n';
+      t += '   Verantwortlich: ' + (e.verantwortlich || 'OFFEN') + ' · Vertretung: ' + (e.vertretung || 'OFFEN') + '\n';
+      t += '   Nachweis: ' + (e.nachweise.length ? e.nachweise.map(function (id) { return nachweis(id).name; }).join(', ') : 'OFFEN') + '\n';
+    });
+    return t;
+  }
+
+  function csv(r) {
+    var zelle = function (v) { v = String(v == null ? '' : v); return /[;"\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
+    var zeilen = [['Nr', 'Bereich', 'Feststellung', 'Maßnahme', 'Frist', 'Beginnen bis', 'Umsetzung bis', 'Nachweis bis', 'Verantwortlich', 'Vertretung', 'Nachweis', 'Stand', 'Erledigt am']];
+    r.punkte.forEach(function (p) {
+      var e = p.e, t = p.termine;
+      zeilen.push([p.nr, bereich(e.bereich).name, e.text, e.massnahme, de(p.frist), t ? de(t[0].d) : '', t ? de(t[1].d) : '', t ? de(t[2].d) : '', e.verantwortlich, e.vertretung, e.nachweise.map(function (id) { return nachweis(id).name; }).join(', '), 'offen', '']);
+    });
+    return '﻿' + zeilen.map(function (z) { return z.map(zelle).join(';'); }).join('\r\n');
+  }
+
+  /* ===================== FORMULAR (Logik wie Ausfall-Risiko-Check) ===================== */
+  var form = $('lead-form');
+  var params = new URLSearchParams(location.search);
+  ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'].forEach(function (k) {
+    var el = form.querySelector('[name="' + k + '"]');
+    if (el) el.value = params.get(k) || '';
+  });
+  if (params.get('utm_medium') === 'paid') form.querySelector('[name="quelle"]').value = 'meta-paid';
+  else if (params.get('utm_source')) form.querySelector('[name="quelle"]').value = params.get('utm_source');
+
+  form.addEventListener('input', function (ev) {
+    if (ev.target.getAttribute('aria-invalid') === 'true' && ev.target.checkValidity()) ev.target.setAttribute('aria-invalid', 'false');
+  });
+
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var err = $('form-error');
+    err.hidden = true;
+    form.querySelectorAll('[required]').forEach(function (f) { f.setAttribute('aria-invalid', f.checkValidity() ? 'false' : 'true'); });
+    if (!form.reportValidity()) return;
+
+    var data = new URLSearchParams(new FormData(form));
+    praxisName = (data.get('praxis') || '').trim();
+    var fertig = function (hinweis) {
+      gesendet = true; merkeFrei();
+      $('danke-hinweis').textContent = hinweis || ('Danke, ' + (data.get('vorname') || '') + '. Ihr Plan ist freigeschaltet: Drucken, Tabelle oder Text – und darunter Checklisten und Gliederung.');
+      ergebnisZeigen();
+      $('danke').scrollIntoView({ block: 'start' });
+    };
+    if (data.get('website')) { fertig(); return; } // Honeypot: still verwerfen
+    data.delete('website');
+
+    var r = auswerten();
+    data.set('consent', form.querySelector('[name=consent]').checked ? 'ja' : 'nein');
+    data.set('zeitstempel', new Date().toISOString());
+    data.set('seite', location.href.split('?')[0]);
+    // Nur Kennzahlen, keine Feststellungstexte (siehe FAQ)
+    data.set('anzahl_massnahmen', String(r.punkte.length));
+    data.set('zustaendigkeit_offen', String(r.offen));
+    data.set('fristen_14_tage', String(r.bald));
+    data.set('fristen_ueberschritten', String(r.ueber));
+    data.set('naechste_frist', r.naechste ? iso(r.naechste.frist) : '');
+    data.set('bereiche', Object.keys(r.bereiche).map(function (k) { return k + ' ' + r.bereiche[k]; }).join(' · '));
+    data.set('beispieldaten', beispiel ? 'ja' : 'nein');
+
+    if (!LIVE) { fertig('Vorschau: Das Formular wurde nicht gesendet. Auf zen-day.ai geht der Lead an den Zapier-Workflow. Ihr Plan ist freigeschaltet.'); return; }
+
+    var btn = $('btn-senden');
+    btn.disabled = true; btn.textContent = 'Wird gesendet …';
+    fetch(FORM_ENDPOINT, { method: 'POST', body: data })
+      .then(function (res) {
+        if (!res.ok) throw new Error('Status ' + res.status);
+        if (typeof window.fbq === 'function') window.fbq('track', 'Lead', { content_name: SLUG }, window.zdLeadId ? { eventID: window.zdLeadId() } : {});
+        fertig();
+      })
+      .catch(function () {
+        err.hidden = false;
+        btn.disabled = false; btn.textContent = 'Plan freischalten';
+      });
+  });
+
+  /* ===================== BEISPIEL ===================== */
+  function beispielLaden() {
+    var h = heute();
+    beispiel = true;
+    zustand = leer();
+    zustand.begehung = { datum: iso(plus(h, -16)), stelle: 'Gesundheitsamt', zeichen: '53.2-0471/26' };
+    zustand.team = 'Dr. Weber (Inhaber), Frau Koch (PM), Frau Arslan (Hygiene), Herr Lenz (Assistenz)';
+    zustand.rueckmeldung = iso(plus(h, 30));
+    zustand.puffer = 7;
+    var E = [
+      ['rnt', 'Jährliche Strahlenschutzunterweisung nicht dokumentiert', 'Unterweisung nachholen und Teilnehmerliste ablegen', 9, '', 'Frau Koch (PM)', ['unt']],
+      ['hyg', 'Hygieneplan nicht aktuell oder dem Team nicht nachweislich bekannt', 'Hygieneplan überarbeiten und Team unterweisen', 21, 'Frau Koch (PM)', 'Frau Arslan (Hygiene)', ['dok', 'unt']],
+      ['hyg', 'Validierung der Aufbereitungsgeräte nicht nachgewiesen', 'Validierung des Thermodesinfektors beauftragen', 28, 'Frau Arslan (Hygiene)', 'Herr Lenz (Assistenz)', ['pru', 'rec']],
+      ['gef', 'Gefahrstoffverzeichnis unvollständig', 'Verzeichnis ergänzen, Sicherheitsdatenblätter prüfen', 35, 'Frau Arslan (Hygiene)', '', ['dok']],
+      ['mp', 'Einweisungen in Medizinprodukte nicht dokumentiert', 'Einweisungen nachholen und dokumentieren', 42, 'Herr Lenz (Assistenz)', 'Frau Koch (PM)', ['unt']],
+      ['not', 'Notfallausstattung unvollständig oder abgelaufen', 'Notfallkoffer prüfen und abgelaufene Teile ersetzen', 42, 'Frau Koch (PM)', 'Dr. Weber (Inhaber)', ['fot', 'rec']]
+    ];
+    zustand.eintraege = E.map(function (x, i) { return { id: 'e' + (i + 1), bereich: x[0], text: x[1], massnahme: x[2], frist: iso(plus(h, x[3])), verantwortlich: x[4], vertretung: x[5], nachweise: x[6] }; });
+    zustand.laufNr = E.length;
+    ergebnisZeigen();
+  }
+
+  /* ===================== EREIGNISSE ===================== */
+  function eingabenInFelder() {
+    $('b-datum').value = zustand.begehung.datum; $('b-stelle').value = zustand.begehung.stelle; $('b-zeichen').value = zustand.begehung.zeichen;
+    $('t-namen').value = zustand.team; $('t-rueckmeldung').value = zustand.rueckmeldung; $('t-puffer').value = String(zustand.puffer || 7);
+  }
+  function eigenStarten() {
+    if (beispiel) { beispiel = false; zustand = leer(); laden(); }
+    eingabenInFelder(); bereichWahl(); liste1();
+    zeige(zustand.ansicht && zustand.ansicht < 4 ? zustand.ansicht : 1);
+  }
+  document.querySelectorAll('.js-start').forEach(function (b) { b.addEventListener('click', function () { if (beispiel) { beispiel = false; zustand = leer(); laden(); } eingabenInFelder(); bereichWahl(); liste1(); zeige(1); }); });
+  document.querySelectorAll('.js-beispiel').forEach(function (b) { b.addEventListener('click', beispielLaden); });
+  document.querySelectorAll('.js-eigener').forEach(function (b) { b.addEventListener('click', function () { beispiel = false; zustand = leer(); laden(); eingabenInFelder(); bereichWahl(); liste1(); zeige(1); }); });
+  $('btn-fortsetzen').addEventListener('click', eigenStarten);
+  document.querySelectorAll('.js-demo').forEach(function (a) {
+    a.addEventListener('click', function () { if (typeof window.fbq === 'function') window.fbq('track', 'Schedule', { content_name: SLUG }); });
+  });
+
+  ['b-datum', 'b-stelle', 'b-zeichen'].forEach(function (id) {
+    $(id).addEventListener('input', function () { zustand.begehung = { datum: $('b-datum').value, stelle: $('b-stelle').value.trim(), zeichen: $('b-zeichen').value.trim() }; speichern(); });
+  });
+  $('bereich-wahl').addEventListener('click', function (ev) { var b = ev.target.closest('[data-bereich]'); if (!b) return; bereichAktiv = b.getAttribute('data-bereich'); bereichWahl(); });
+  $('vorschlaege').addEventListener('click', function (ev) { var b = ev.target.closest('.mp-vorschlag'); if (!b) return; $('n-text').value = b.textContent; $('n-fehler').hidden = true; $('n-text').focus(); });
+  $('btn-hinzu').addEventListener('click', hinzufuegen);
+  $('n-text').addEventListener('keydown', function (ev) { if (ev.key === 'Enter' && !ev.shiftKey) { ev.preventDefault(); hinzufuegen(); } });
+  $('n-massnahme').addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); hinzufuegen(); } });
+  $('liste-1').addEventListener('click', function (ev) {
+    var b = ev.target.closest('[data-entfernen]'); if (!b) return;
+    var id = b.getAttribute('data-entfernen');
+    zustand.eintraege = zustand.eintraege.filter(function (e) { return e.id !== id; });
+    speichern(); liste1();
+  });
+  $('s1-zurueck').addEventListener('click', function () { startStatus(); zeige('start'); });
+  $('s1-weiter').addEventListener('click', function () {
+    if ($('n-text').value.trim()) hinzufuegen();
+    if (!zustand.eintraege.length) { $('s1-fehler').hidden = false; return; }
+    liste2(); zeige(2);
+  });
+
+  $('t-namen').addEventListener('change', function () { zustand.team = $('t-namen').value; speichern(); liste2(); });
+  $('t-rueckmeldung').addEventListener('input', function () { zustand.rueckmeldung = $('t-rueckmeldung').value; speichern(); });
+  $('t-puffer').addEventListener('change', function () { zustand.puffer = +$('t-puffer').value; speichern(); });
+  $('liste-2').addEventListener('change', function (ev) {
+    var li = ev.target.closest('[data-id]'); var feld = ev.target.getAttribute('data-feld'); if (!li || !feld) return;
+    zustand.eintraege.forEach(function (e) { if (e.id === li.getAttribute('data-id')) e[feld] = ev.target.value; });
+    speichern();
+  });
+  $('s2-zurueck').addEventListener('click', function () { liste1(); zeige(1); });
+  $('s2-weiter').addEventListener('click', function () { zustand.team = $('t-namen').value; speichern(); liste3(); zeige(3); });
+
+  $('liste-3').addEventListener('change', function (ev) {
+    var li = ev.target.closest('[data-id]'); var n = ev.target.getAttribute('data-nachweis'); if (!li || !n) return;
+    zustand.eintraege.forEach(function (e) {
+      if (e.id !== li.getAttribute('data-id')) return;
+      e.nachweise = e.nachweise.filter(function (x) { return x !== n; });
+      if (ev.target.checked) e.nachweise.push(n);
+    });
+    speichern();
+  });
+  $('s3-zurueck').addEventListener('click', function () { liste2(); zeige(2); });
+  $('s3-weiter').addEventListener('click', ergebnisZeigen);
+
+  $('btn-aendern').addEventListener('click', function () {
+    if (beispiel) { beispiel = false; zustand = leer(); laden(); }
+    eingabenInFelder(); bereichWahl(); liste1(); zeige(1);
+  });
+  $('btn-neu').addEventListener('click', function () {
+    beispiel = false; zustand = leer(); speichern();
+    eingabenInFelder(); bereichWahl(); liste1(); zeige(1);
+  });
+
+  function status(t) { $('aktion-status').textContent = t; }
+  $('btn-drucken').addEventListener('click', function () { unterlagen(auswerten()); window.print(); });
+  $('btn-csv').addEventListener('click', function () {
+    try {
+      var blob = new Blob([csv(auswerten())], { type: 'text/csv;charset=utf-8' });
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob); a.download = 'massnahmenplan-begehung.csv';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+      status('Tabelle heruntergeladen. In Excel öffnen: Trennzeichen Semikolon.');
+    } catch (e) { status('Download nicht möglich. Bitte nutzen Sie „Als Text kopieren“.'); }
+  });
+  $('btn-kopieren').addEventListener('click', function () {
+    var t = textFassung(auswerten());
+    var fallback = function () {
+      var ta = document.createElement('textarea'); ta.value = t; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); status('Plan als Text kopiert.'); } catch (e) { status('Kopieren nicht möglich.'); }
+      ta.remove();
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(function () { status('Plan als Text kopiert – z. B. für eine E-Mail ans Team.'); }, fallback);
+    else fallback();
+  });
+
+  /* ===================== START ===================== */
+  laden();
+  bereichWahl();
+  startStatus();
+  zeige('start');
+  // #beispiel: Beispielplan direkt anzeigen (zum Testen und für Screenshots)
+  if (/^#beispiel/.test(location.hash)) beispielLaden();
+})();
+</script>
+</body>
+</html>
