@@ -40,6 +40,11 @@
   .tab-video { width: 100%; max-width: 560px; margin-inline: auto; border-radius: var(--zd-radius-l); overflow: hidden; border: 1px solid var(--zd-linie); box-shadow: var(--zd-schatten-l); background: var(--zd-linie); aspect-ratio: 1 / 1; }
   .tab-video video { display: block; width: 100%; height: 100%; object-fit: cover; }
 
+  /* zenday-2.0-Video (4:5) im Wartelisten-Bereich */
+  .wl-video { width: 100%; max-width: 460px; border-radius: var(--zd-radius-l); overflow: hidden; border: 1px solid var(--zd-linie); box-shadow: var(--zd-schatten-l); background: var(--zd-linie); aspect-ratio: 4 / 5; }
+  .wl-video video { display: block; width: 100%; height: 100%; object-fit: cover; }
+  @media (max-width: 959px) { .wl-video { margin-inline: auto; } }
+
   /* Smart-Fields-Erklärvideo (1:1) neben den drei Schritten */
   .sf-video-reihe { display: grid; gap: var(--zd-s-5); align-items: center; }
   .sf-video { width: 100%; max-width: 560px; margin-inline: auto; border-radius: var(--zd-radius-l); overflow: hidden; border: 1px solid var(--zd-linie); box-shadow: var(--zd-schatten-l); background: var(--zd-linie); aspect-ratio: 1 / 1; }
@@ -610,6 +615,13 @@
           <span class="zd-badge zd-badge--violett zd-badge--punkt">Neu: zenday KI Teamassistenz</span>
           <h2>zenday bekommt KI. Sichern Sie sich Ihren Platz.</h2>
           <p class="zd-lead">Über 200 Praxisstandorte arbeiten bereits mit zenday. Jetzt bauen wir es aus: Die KI Teamassistenz beantwortet die Fragen Ihres Teams zu QM, Hygiene, Geräten und Gefahrstoffen.</p>
+          <div class="wl-video">
+            <video id="zenday-2-0-video" class="js-erklaervideo" data-name="zenday-2-0" muted playsinline loop controls preload="none"
+                   poster="/assets/videos/zenday-2-0-poster.jpg" width="864" height="1080"
+                   aria-label="Erklärvideo: Das kann zenday 2.0 (88 Sekunden, ohne Ton verständlich, Darstellung beispielhaft)">
+              <source src="/assets/videos/zenday-2-0.mp4" type="video/mp4">
+            </video>
+          </div>
           <ul class="zd-checkliste">
             <li>Antworten aus den Dokumenten Ihrer eigenen Praxis, mit Quelle zum Nachlesen</li>
             <li>Gefahrstoff-Assistent: vom Produktnamen bis zur fertigen Betriebsanweisung</li>
