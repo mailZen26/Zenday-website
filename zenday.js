@@ -214,10 +214,35 @@
       var daten = l.name ? { content_name: l.name } : {};
       if (l.id) window.fbq('track', 'Lead', daten, { eventID: l.id });
       else window.fbq('track', 'Lead', daten);
+      /* Google Ads: E-Book-Lead (zen-day.ai) */
+      if (typeof window.gtag === 'function') {
+        window.gtag('event', 'conversion', { send_to: GOOGLE_ADS_ID + '/' + GOOGLE_LABEL_LEAD, transaction_id: l.id || undefined });
+      }
     } catch (e) {}
   };
 
+  /* Google Ads Conversion-Tracking: lädt wie der Pixel erst nach „Akzeptieren“. */
+  var GOOGLE_ADS_ID = 'AW-474137898';
+  var GOOGLE_LABEL_LEAD = '9x_aCKXY98odEKqKi-IB';   // Conversion „E-Book-Lead (zen-day.ai)“
+  var GOOGLE_LABEL_DEMO = 'EaMpCIL-87AZEKqKi-IB';   // Conversion „Demo booked“
+  window.zdDemoGebucht = function () {
+    if (typeof window.gtag === 'function') window.gtag('event', 'conversion', { send_to: GOOGLE_ADS_ID + '/' + GOOGLE_LABEL_DEMO });
+    if (typeof window.fbq === 'function') window.fbq('trackCustom', 'DemoGebucht');
+  };
+  var googleLaden = function () {
+    if (window.gtag) return;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag('js', new Date());
+    window.gtag('config', GOOGLE_ADS_ID);
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GOOGLE_ADS_ID;
+    document.head.appendChild(s);
+  };
+
   var pixelLaden = function () {
+    googleLaden();
     if (window.fbq) { offenenLeadSenden(); return; }
     /* Offizielles Meta-Pixel-Basisskript */
     !function (f, b, e, v, n, t, s) {
@@ -253,8 +278,8 @@
     banner.setAttribute('aria-labelledby', 'zd-cookie-titel');
     banner.innerHTML =
       '<h2 id="zd-cookie-titel">Ihre Einwilligung</h2>' +
-      '<p>Mit Ihrer Einwilligung nutzen wir den Meta Pixel, um zu messen, wie gut unsere Anzeigen und Inhalte funktionieren. ' +
-      'Dabei werden Daten an Meta übermittelt, auch in die USA. Sie können Ihre Entscheidung jederzeit über „Cookie-Einstellungen“ im Seitenfuß ändern. ' +
+      '<p>Mit Ihrer Einwilligung nutzen wir den Meta Pixel und das Conversion-Tracking von Google Ads, um zu messen, wie gut unsere Anzeigen und Inhalte funktionieren. ' +
+      'Dabei werden Daten an Meta und Google übermittelt, auch in die USA. Sie können Ihre Entscheidung jederzeit über „Cookie-Einstellungen“ im Seitenfuß ändern. ' +
       'Mehr in der <a href="/datenschutz">Datenschutzerklärung</a>.</p>' +
       '<div class="zd-cookie__knoepfe">' +
       '<button type="button" class="zd-btn zd-btn--sekundaer zd-btn--klein" data-wahl="nein">Ablehnen</button>' +
@@ -294,4 +319,56 @@
     else if (w === null && !/\/(datenschutz|impressum)\/?$/.test(location.pathname)) zeigen();
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
+
+/* ------------------------------------------------------------------
+   Demo-Buchung im Calendly-Popup statt auf calendly.com
+   - Jeder Link auf calendly.com/digitalesqm/… öffnet den Kalender als
+     Popup auf der Seite. Der Besucher bleibt auf zen-day.ai.
+   - Nach der Buchung meldet Calendly „calendly.event_scheduled“;
+     dann zählt window.zdDemoGebucht() die Conversion „Demo booked“
+     in Google Ads (nur mit Einwilligung, siehe oben).
+   - Lädt das Calendly-Skript nicht innerhalb von 4 Sekunden, geht der
+     Link ganz normal auf calendly.com.
+   ------------------------------------------------------------------ */
+(function () {
+  var geladen = null;
+  var laden = function () {
+    if (geladen) return geladen;
+    geladen = new Promise(function (ok, fehler) {
+      var css = document.createElement('link');
+      css.rel = 'stylesheet';
+      css.href = 'https://assets.calendly.com/assets/external/widget.css';
+      document.head.appendChild(css);
+      var s = document.createElement('script');
+      s.src = 'https://assets.calendly.com/assets/external/widget.js';
+      s.async = true;
+      s.onload = function () { window.Calendly ? ok() : fehler(); };
+      s.onerror = fehler;
+      document.head.appendChild(s);
+      setTimeout(fehler, 4000);
+    });
+    return geladen;
+  };
+
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href*="calendly.com/digitalesqm"]');
+    if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.button === 1) return;
+    e.preventDefault();
+    var url = a.href;
+    laden().then(function () {
+      window.Calendly.initPopupWidget({ url: url });
+    }, function () {
+      geladen = null;
+      location.href = url;
+    });
+  });
+
+  var gezaehlt = false;
+  window.addEventListener('message', function (e) {
+    if (e.origin !== 'https://calendly.com' || !e.data || e.data.event !== 'calendly.event_scheduled') return;
+    if (gezaehlt) return;
+    gezaehlt = true;
+    if (typeof window.zdDemoGebucht === 'function') window.zdDemoGebucht();
+  });
 })();
