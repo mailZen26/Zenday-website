@@ -225,6 +225,9 @@
   var GOOGLE_ADS_ID = 'AW-474137898';
   var GOOGLE_LABEL_LEAD = '9x_aCKXY98odEKqKi-IB';   // Conversion „E-Book-Lead (zen-day.ai)“
   var GOOGLE_LABEL_DEMO = 'EaMpCIL-87AZEKqKi-IB';   // Conversion „Demo booked“
+  /* Google Analytics 4: lädt im selben Schritt wie Google Ads, also erst nach „Akzeptieren“.
+     Leer = GA4 aus. Mess-ID aus GA4 > Verwaltung > Datenstreams > zen-day.ai. */
+  var GA4_ID = 'G-CKPCECBYWM';
   window.zdDemoGebucht = function () {
     if (typeof window.gtag === 'function') window.gtag('event', 'conversion', { send_to: GOOGLE_ADS_ID + '/' + GOOGLE_LABEL_DEMO });
     if (typeof window.fbq === 'function') window.fbq('trackCustom', 'DemoGebucht');
@@ -235,6 +238,7 @@
     window.gtag = function () { window.dataLayer.push(arguments); };
     window.gtag('js', new Date());
     window.gtag('config', GOOGLE_ADS_ID);
+    if (GA4_ID) window.gtag('config', GA4_ID);
     var s = document.createElement('script');
     s.async = true;
     s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GOOGLE_ADS_ID;
@@ -278,7 +282,7 @@
     banner.setAttribute('aria-labelledby', 'zd-cookie-titel');
     banner.innerHTML =
       '<h2 id="zd-cookie-titel">Ihre Einwilligung</h2>' +
-      '<p>Mit Ihrer Einwilligung nutzen wir den Meta Pixel und das Conversion-Tracking von Google Ads, um zu messen, wie gut unsere Anzeigen und Inhalte funktionieren. ' +
+      '<p>Mit Ihrer Einwilligung nutzen wir den Meta Pixel, das Conversion-Tracking von Google Ads' + (GA4_ID ? ' und Google Analytics' : '') + ', um zu messen, wie gut unsere Anzeigen und Inhalte funktionieren. ' +
       'Dabei werden Daten an Meta und Google übermittelt, auch in die USA. Sie können Ihre Entscheidung jederzeit über „Cookie-Einstellungen“ im Seitenfuß ändern. ' +
       'Mehr in der <a href="/datenschutz">Datenschutzerklärung</a>.</p>' +
       '<div class="zd-cookie__knoepfe">' +
