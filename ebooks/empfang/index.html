@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/zenday.css?v=0.6.2">
+  <link rel="stylesheet" href="/zenday.css?v=0.7.0">
   <style>
     /* Seitenspezifisch: nur var(--zd-…) */
     .zd-hinweis[hidden] { display: none; }
@@ -140,18 +140,18 @@
             <h2>Checklisten kostenlos erhalten</h2>
             <p class="zd-leise">Tragen Sie sich ein – der Download startet auf der nächsten Seite.</p>
 
-            <form class="zd-formular" id="lead-form" novalidate>
+            <form data-tipp-animation class="zd-formular" id="lead-form" novalidate>
               <div class="zd-feld">
                 <label for="vorname">Vorname<span class="zd-pflicht" aria-hidden="true">*</span></label>
-                <input class="zd-input" id="vorname" name="vorname" type="text" autocomplete="given-name" required>
+                <input data-tipp-beispiel="z. B. Anna" class="zd-input" id="vorname" name="vorname" type="text" autocomplete="given-name" required>
               </div>
               <div class="zd-feld">
                 <label for="email">E-Mail<span class="zd-pflicht" aria-hidden="true">*</span></label>
-                <input class="zd-input" id="email" name="email" type="email" autocomplete="email" inputmode="email" required>
+                <input data-tipp-beispiel="z. B. anna@praxis-am-park.de" class="zd-input" id="email" name="email" type="email" autocomplete="email" inputmode="email" required>
               </div>
               <div class="zd-feld">
                 <label for="telefon">Telefon<span class="zd-pflicht" aria-hidden="true">*</span></label>
-                <input class="zd-input" id="telefon" name="telefon" type="tel" autocomplete="tel" inputmode="tel" required>
+                <input data-tipp-beispiel="z. B. 0211 123 45 67" class="zd-input" id="telefon" name="telefon" type="tel" autocomplete="tel" inputmode="tel" required>
               </div>
               <div class="zd-feld">
                 <label for="rolle">Ihre Rolle in der Praxis<span class="zd-pflicht" aria-hidden="true">*</span></label>
@@ -349,7 +349,7 @@
     <a class="zd-btn zd-btn--primaer" href="#formular">Checklisten kostenlos erhalten</a>
   </div>
 
-  <script src="/zenday.js?v=0.8.2" defer></script>
+  <script src="/zenday.js?v=0.9.0" defer></script>
   <script>
   // Zapier-Workflow „zenday-landingpage-leads“ → Google Sheet „FB Leads“
   const FORM_ENDPOINT = 'https://hooks.zapier.com/hooks/catch/5504389/C5lwaBt49fBLCqbw/';

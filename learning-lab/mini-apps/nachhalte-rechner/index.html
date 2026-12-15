@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/zenday.css?v=0.6.2">
+<link rel="stylesheet" href="/zenday.css?v=0.7.0">
 <style>
   /* Nachhalte-Rechner: Landing und App auf derselben Seite (wie Ausfall-Risiko-Check und Maßnahmenplan) */
   :root { color-scheme: light; }
@@ -506,9 +506,9 @@
       <div class="zd-formular-box" id="report-box">
         <h3>Ihren Abgabeplan freischalten</h3>
         <p>Sie erhalten zu jedem der 5 Themen den <b>ersten Schritt zum Abgeben</b>, Ihre Ergebnisse als <b>Druckfassung</b> und die <b>Zuständigkeitsmatrix mit Vertretung</b> als Vorlage für die Teambesprechung.</p>
-        <form class="zd-formular" id="lead-form" novalidate>
+        <form data-tipp-animation class="zd-formular" id="lead-form" novalidate>
           <div class="zd-grid zd-grid--2">
-            <div class="zd-feld"><label for="f-vorname">Vorname<span class="zd-pflicht">*</span></label><input class="zd-input" id="f-vorname" name="vorname" autocomplete="given-name" required></div>
+            <div class="zd-feld"><label for="f-vorname">Vorname<span class="zd-pflicht">*</span></label><input data-tipp-beispiel="z. B. Anna" class="zd-input" id="f-vorname" name="vorname" autocomplete="given-name" required></div>
             <div class="zd-feld">
               <label for="f-rolle">Ihre Rolle<span class="zd-pflicht">*</span></label>
               <select class="zd-select" id="f-rolle" name="rolle" required>
@@ -521,15 +521,15 @@
               </select>
             </div>
           </div>
-          <div class="zd-feld"><label for="f-praxis">Name der Praxis</label><input class="zd-input" id="f-praxis" name="praxis" autocomplete="organization"><span class="zd-feld__hilfe">Erscheint im Kopf Ihres Abgabeplans.</span></div>
+          <div class="zd-feld"><label for="f-praxis">Name der Praxis</label><input data-tipp-beispiel="z. B. Zahnarztpraxis am Park" class="zd-input" id="f-praxis" name="praxis" autocomplete="organization"><span class="zd-feld__hilfe">Erscheint im Kopf Ihres Abgabeplans.</span></div>
           <div class="zd-grid zd-grid--2">
             <div class="zd-feld">
               <label for="f-email">E-Mail<span class="zd-pflicht">*</span></label>
-              <input class="zd-input" id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required>
+              <input data-tipp-beispiel="z. B. anna@praxis-am-park.de" class="zd-input" id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required>
             </div>
             <div class="zd-feld">
               <label for="f-telefon">Telefon<span class="zd-pflicht">*</span></label>
-              <input class="zd-input" id="f-telefon" name="telefon" type="tel" autocomplete="tel" inputmode="tel" pattern="[0-9+\(\)\/ \-]{6,}" required>
+              <input data-tipp-beispiel="z. B. 0211 123 45 67" class="zd-input" id="f-telefon" name="telefon" type="tel" autocomplete="tel" inputmode="tel" pattern="[0-9+\(\)\/ \-]{6,}" required>
               <span class="zd-feld__hilfe">Für eine kurze Rückfrage zu Ihrem Ergebnis.</span>
             </div>
           </div>
@@ -608,7 +608,7 @@
 
 <div class="zd-cta-leiste" id="cta-leiste"><button type="button" class="zd-btn zd-btn--primaer js-start">Nachhaltezeit berechnen</button></div>
 
-<script src="/zenday.js?v=0.8.2" defer></script>
+<script src="/zenday.js?v=0.9.0" defer></script>
 <script>
 (function () {
   /* ===================== KONFIGURATION ===================== */

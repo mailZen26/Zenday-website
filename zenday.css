@@ -1,6 +1,6 @@
 /* ==========================================================================
    zenday.css — Basis-Stylesheet für zenday-Webseiten und Landingpages
-   Version: 0.6.2 (Prototyp) · Stand: 2026-12-15
+   Version: 0.7.0 (Prototyp) · Stand: 2026-12-15
    Breakpoints (mobile first):
      Handy   < 640 px   eine Spalte, Menü als Klappmenü
      Tablet  ≥ 640 px   zwei Spalten, Menü weiter als Klappmenü
@@ -8,6 +8,8 @@
    Geräte: Die Seite passt sich allein an die Bildschirmgröße an (keine
      Geräteerkennung). Getestet von 320 px (kleinste Handys) bis 2560 px,
      hoch und quer, mit Touch und Maus.
+   Änderungen 0.7.0: Ausprobieren-Bereich, Schieberegler, Bühne für Beispielansichten,
+     Schritte als Weg, Scroll-Geschichte (20.16–20.20)
    Änderungen 0.6.2: aktueller Menüpunkt deutlicher (Bereich, Aufklappmenü, Abschnitt)
    Änderungen 0.6.1: FAQ-Plus deutlicher (Rand, Verlauf beim Hover)
    Änderungen 0.6.0: Feinschliff (Abschnitt 20): CTA mit Glanz, Verlaufskante,
@@ -1237,4 +1239,125 @@ a.zd-bento__kachel:focus-visible { outline-offset: 4px; border-radius: var(--zd-
   .zd-btn--glanz::after { display: none; }
   .zd-laufband { overflow-x: auto; }
   .zd-laufband--laeuft .zd-laufband__spur { animation: none; }
+}
+
+/* 20.16 Ausprobieren-Bereich: zeigt, dass man hier selbst etwas eintragen kann
+   <div class="zd-formular-box zd-ausprobieren">
+     <span class="zd-ausprobieren__etikett">Ausprobieren · Ihre Zahlen eintragen</span> … </div>
+   Das erste Feld pulsiert, bis jemand hineinklickt (zenday.js). */
+.zd-ausprobieren {
+  position: relative;
+  box-shadow: 0 0 0 2px var(--zd-violett), var(--zd-schatten-l) !important;
+  border-color: transparent !important;
+  margin-top: var(--zd-s-4);
+}
+.zd-app.zd-ausprobieren { overflow: visible; }
+.zd-app.zd-ausprobieren > :first-child { border-radius: var(--zd-radius-l) var(--zd-radius-l) 0 0; }
+.zd-app.zd-ausprobieren > .zd-app__kopf { padding-top: calc(var(--zd-s-3) + 12px); }
+.zd-ausprobieren__etikett {
+  position: absolute; z-index: 2; top: 0; left: var(--zd-s-5); transform: translateY(-50%);
+  display: inline-flex; align-items: center; gap: var(--zd-s-2);
+  padding: 0.35em 0.9em 0.35em 0.7em; border-radius: var(--zd-radius-pill);
+  background: var(--zd-violett); color: var(--zd-weiss);
+  font-size: var(--zd-fs-xs); font-weight: 700; letter-spacing: 0.02em; line-height: 1.3; white-space: nowrap;
+  box-shadow: 0 6px 16px rgba(155, 92, 246, 0.30);
+}
+.zd-ausprobieren__etikett svg { width: 15px; height: 15px; stroke: currentColor; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+@media (max-width: 379px) { .zd-ausprobieren__etikett { white-space: normal; right: var(--zd-s-4); } }
+/* Stift im Textfeld */
+.zd-ausprobieren .zd-input:not([type="number"]) {
+  padding-right: 2.75rem;
+  background: var(--zd-weiss) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239B5CF6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20h4L19 9l-4-4L4 16z'/%3E%3Cpath d='M13.5 6.5l4 4'/%3E%3C/svg%3E") right 1rem center / 17px no-repeat;
+}
+.zd-ausprobieren :is(.zd-input, .zd-select) { border-color: rgba(155, 92, 246, 0.35); }
+/* Puls am ersten Feld */
+@media (prefers-reduced-motion: no-preference) {
+  .zd-puls { animation: zd-puls 1.8s var(--zd-kurve) 3; }
+}
+@keyframes zd-puls { 0% { box-shadow: 0 0 0 0 rgba(155, 92, 246, 0.45); } 70% { box-shadow: 0 0 0 10px rgba(155, 92, 246, 0); } 100% { box-shadow: 0 0 0 0 rgba(155, 92, 246, 0); } }
+/* Live-Hinweis an Ergebnissen */
+.zd-live { display: inline-flex; align-items: center; gap: 0.4em; font-size: var(--zd-fs-xs); font-weight: 600; color: #0F6E68; }
+.zd-live::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--zd-tuerkis); box-shadow: 0 0 0 0 rgba(79, 216, 208, 0.6); }
+@media (prefers-reduced-motion: no-preference) { .zd-live::before { animation: zd-live 2s infinite; } }
+@keyframes zd-live { 0% { box-shadow: 0 0 0 0 rgba(79, 216, 208, 0.6); } 70%, 100% { box-shadow: 0 0 0 7px rgba(79, 216, 208, 0); } }
+
+/* 20.17 Schieberegler zu Zahlenfeldern: <input type="number" data-regler min max step>
+   zenday.js setzt darunter <input type="range" class="zd-regler"> und hält beide gleich. */
+.zd-regler {
+  --_f: 50%;
+  -webkit-appearance: none; appearance: none;
+  width: 100%; height: 32px; margin: 0; background: transparent; cursor: pointer;
+}
+.zd-regler::-webkit-slider-runnable-track { height: 6px; border-radius: 99px; background: var(--zd-verlauf-button) 0 0 / var(--_f) 100% no-repeat, var(--zd-linie); }
+.zd-regler::-moz-range-track { height: 6px; border-radius: 99px; background: var(--zd-linie); }
+.zd-regler::-moz-range-progress { height: 6px; border-radius: 99px; background: var(--zd-verlauf-button); }
+.zd-regler::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none; margin-top: -10px;
+  width: 26px; height: 26px; border-radius: 50%;
+  background: var(--zd-weiss); border: 2px solid var(--zd-violett); box-shadow: var(--zd-schatten);
+  transition: transform var(--zd-dauer) var(--zd-kurve);
+}
+.zd-regler::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; background: var(--zd-weiss); border: 2px solid var(--zd-violett); box-shadow: var(--zd-schatten); }
+.zd-regler:hover::-webkit-slider-thumb, .zd-regler:active::-webkit-slider-thumb { transform: scale(1.12); }
+.zd-regler:focus-visible { outline: none; }
+.zd-regler:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 4px rgba(155, 92, 246, 0.3); }
+.zd-regler:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 4px rgba(155, 92, 246, 0.3); }
+.zd-regler__skala { display: flex; justify-content: space-between; font-size: var(--zd-fs-xs); color: var(--zd-text-leise); margin-top: -2px; }
+
+/* 20.18 Bühne für Beispielansichten: <div class="zd-buehne zd-buehne--gelb"><div class="zd-app">…</div></div>
+   Getönte Fläche mit Punktraster, leicht geneigtes Mockup, Etikett „Beispielansicht“.
+   Nichts darin wirkt anklickbar. */
+.zd-buehne {
+  --_ton: var(--zd-violett-hell);
+  --_neigung: -1.2deg;
+  position: relative;
+  padding: clamp(1.25rem, 0.75rem + 2.5vw, 2.75rem) clamp(1rem, 0.5rem + 2.5vw, 2.75rem) calc(clamp(1.25rem, 0.75rem + 2.5vw, 2.75rem) + 1.5rem);
+  border-radius: var(--zd-radius-l);
+  background: radial-gradient(rgba(43, 47, 56, 0.09) 1px, transparent 1.3px) 0 0 / 18px 18px, var(--_ton);
+}
+.zd-buehne--gelb { --_ton: var(--zd-gelb-hell); }
+.zd-buehne--tuerkis { --_ton: var(--zd-tuerkis-hell); }
+.zd-buehne--blau { --_ton: var(--zd-blau-hell); }
+.zd-buehne--koralle { --_ton: var(--zd-koralle-hell); }
+.zd-buehne--rechts { --_neigung: 1.2deg; }
+.zd-buehne > .zd-app { transform: rotate(var(--_neigung)); transition: transform 500ms var(--zd-kurve); box-shadow: var(--zd-schatten-l); }
+@media (hover: hover) { .zd-buehne:hover > .zd-app { transform: rotate(0deg) translateY(-3px); } }
+.zd-buehne::after {
+  content: "Beispielansicht"; position: absolute; left: 50%; bottom: 0.7rem; transform: translateX(-50%);
+  font-size: var(--zd-fs-xs); font-weight: 600; letter-spacing: 0.04em; color: var(--zd-text-leise); white-space: nowrap;
+}
+.zd-buehne .zd-app, .zd-buehne .zd-app * { pointer-events: none; user-select: none; -webkit-user-select: none; }
+.zd-buehne .zd-haken { border-radius: 50%; border-style: dashed; }
+@media (max-width: 639px) { .zd-buehne { --_neigung: 0deg; } }
+
+/* 20.19 Schritte als Weg: eine Linie verbindet die Ziffern und füllt sich mit dem Verlauf.
+   zenday.js setzt zd-schritt--quer (nächster Schritt rechts) oder zd-schritt--runter (darunter). */
+.zd-schritt { position: relative; }
+.zd-schritt::before { position: relative; z-index: 2; }
+.zd-schritt--quer::after, .zd-schritt--runter::after {
+  content: ""; position: absolute; z-index: 1; pointer-events: none; border-radius: 2px;
+  background: var(--zd-verlauf) 0 0 / 100% 100% no-repeat, var(--zd-linie-stark);
+}
+.zd-schritt--quer::after { height: 2px; top: calc(var(--zd-s-6) + 19px); left: calc(var(--zd-s-5) + 46px); width: calc(100% - var(--zd-s-5) - 52px + var(--_luecke, 1rem) + var(--zd-s-5)); }
+.zd-schritt--runter::after { width: 2px; left: calc(var(--zd-s-5) + 19px); top: calc(var(--zd-s-5) + 46px); height: calc(100% - var(--zd-s-5) - 52px + var(--_luecke, 1.5rem) + var(--zd-s-5)); }
+@media (min-width: 720px) { .zd-schritt--runter::after { top: calc(var(--zd-s-6) + 46px); height: calc(100% - var(--zd-s-6) - 52px + var(--_luecke, 1rem) + var(--zd-s-6)); } }
+@media (prefers-reduced-motion: no-preference) {
+  .zd-js .zd-schritt--quer::after { background-size: 0% 100%, auto; transition: background-size 900ms var(--zd-kurve) calc(var(--zd-verzoegerung, 0ms) + 450ms); }
+  .zd-js .zd-schritt--runter::after { background-size: 100% 0%, auto; transition: background-size 900ms var(--zd-kurve) calc(var(--zd-verzoegerung, 0ms) + 450ms); }
+  .zd-js .zd-schritt.ist-sichtbar::after { background-size: 100% 100%, auto; }
+}
+.zd-schritte-ziel { display: flex; flex-wrap: wrap; align-items: center; gap: var(--zd-s-3) var(--zd-s-5); margin-top: var(--zd-s-6); }
+
+/* 20.20 Scroll-Geschichte: <div class="zd-story"><div class="zd-story__schritt">Text | Bild</div>…</div>
+   Ab 960 px bleibt das Bild stehen, während der Text daneben vorbeiläuft;
+   der Abschnitt im Bild ist voll sichtbar, die übrigen treten zurück. */
+@media (min-width: 960px) {
+  .zd-story > .zd-story__schritt:nth-child(n) { display: grid; grid-template-columns: 1fr 1.1fr; gap: var(--zd-s-8); align-items: start; min-height: 72vh; }
+  .zd-story > .zd-story__schritt:nth-child(n) + .zd-story__schritt { margin-top: 0; }
+  .zd-story > .zd-story__schritt:nth-child(n) > :nth-child(n) { order: 0; }
+  .zd-story > .zd-story__schritt > :first-child { align-self: center; }
+  .zd-story > .zd-story__schritt > :last-child { position: sticky; top: calc(var(--zd-header-hoehe) + 12vh); }
+  .zd-js .zd-story > .zd-story__schritt > * { transition: opacity 500ms var(--zd-kurve), transform 500ms var(--zd-kurve); }
+  .zd-js .zd-story > .zd-story__schritt:not(.ist-aktiv) > :first-child { opacity: 0.35; }
+  .zd-js .zd-story > .zd-story__schritt:not(.ist-aktiv) > :last-child { opacity: 0.5; transform: scale(0.97); }
 }

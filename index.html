@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/zenday.css?v=0.6.2">
+<link rel="stylesheet" href="/zenday.css?v=0.7.0">
 <style>
   /* Seitenspezifisch: nur was zenday.css noch nicht abdeckt.
      Bewusst nur heller Modus, so wie es die Marke vorsieht. */
@@ -67,6 +67,20 @@
   .sf-weitere { display: flex; flex-wrap: wrap; align-items: center; gap: var(--zd-s-2); margin-top: var(--zd-s-4); }
   .sf-weitere .zd-badge { transition: background var(--zd-dauer), border-color var(--zd-dauer); }
   .sf-weitere--aktiv .zd-badge { background: var(--zd-gelb-hell); border-color: var(--zd-gelb); }
+  .sf-weitere .zd-badge::before { content: "✓"; display: inline-block; width: 0; overflow: hidden; color: #0F6E68; transition: width var(--zd-dauer); }
+  .sf-weitere--aktiv .zd-badge::before { width: 1em; }
+  .sf-weitere .zd-badge:nth-of-type(2) { transition-delay: 90ms; } .sf-weitere .zd-badge:nth-of-type(3) { transition-delay: 180ms; } .sf-weitere .zd-badge:nth-of-type(4) { transition-delay: 270ms; }
+  .sf-bilanz { margin-top: var(--zd-s-3); color: var(--zd-text-leise); }
+  .sf-umschalter { display: inline-flex; gap: 2px; padding: 3px; margin-bottom: var(--zd-s-3); border-radius: var(--zd-radius-pill); background: var(--zd-weiss); border: 1px solid var(--zd-linie); }
+  .sf-umschalter button { min-height: 40px; padding: 0 var(--zd-s-4); border: 0; border-radius: var(--zd-radius-pill); background: none; font-size: var(--zd-fs-s); font-weight: 600; color: var(--zd-text-leise); }
+  .sf-umschalter button[aria-pressed="true"] { background: var(--zd-anthrazit); color: var(--zd-weiss); }
+  .sf-fokus { outline: 2px solid var(--zd-violett); outline-offset: 2px; }
+  .sf-ohne .zd-feldwert { background: var(--zd-koralle-hell); box-shadow: inset 0 -2px 0 var(--zd-koralle); color: #A33A1E; letter-spacing: 0.02em; }
+  .sf-ohne .zd-live { visibility: hidden; }
+  .sf-abschluss { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--zd-s-4); }
+  .sf-abschluss .zd-hinweis { margin: 0; flex: 1 1 320px; }
+  .sf-toast { position: fixed; z-index: 60; left: 50%; bottom: calc(92px + env(safe-area-inset-bottom)); transform: translateX(-50%); padding: var(--zd-s-3) var(--zd-s-5); border-radius: var(--zd-radius-pill); background: var(--zd-anthrazit); color: var(--zd-weiss); font-size: var(--zd-fs-s); font-weight: 600; text-decoration: none; box-shadow: var(--zd-schatten-l); white-space: nowrap; animation: zd-einblenden var(--zd-dauer) var(--zd-kurve); }
+  .sf-toast:hover { text-decoration: none; }
 
   .sf-kopf { margin-bottom: var(--zd-s-5); }
   .sf-suche { display: flex; align-items: center; min-height: 44px; color: var(--zd-text-leise); font-size: var(--zd-fs-s); }
@@ -424,10 +438,11 @@
       </div>
 
       <div class="sf-demo">
-        <div class="zd-app">
+        <div class="zd-app zd-ausprobieren">
+          <span class="zd-ausprobieren__etikett"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11"/><path d="M12 10.5V4.5a1.5 1.5 0 0 1 3 0v6"/><path d="M15 10.5V6.5a1.5 1.5 0 0 1 3 0V14a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-2.7L3.6 13.6a1.5 1.5 0 0 1 2.4-1.8L9 15"/></svg>Ausprobieren · Tragen Sie Ihre Praxis ein</span>
           <div class="zd-app__kopf"><span class="zd-app__punkte"><i></i><i></i><i></i></span><strong>Smart Fields · Hygiene</strong><span class="zd-badge zd-badge--violett">Beispiel</span></div>
           <form class="zd-app__inhalt zd-formular" id="sf-form" onsubmit="return false">
-            <div class="zd-feld"><label for="sf-praxis">Praxisname</label><input class="zd-input" id="sf-praxis" data-feld="praxis" value="Zahnarztpraxis am Park" autocomplete="off"></div>
+            <div class="zd-feld"><label for="sf-praxis">Praxisname</label><input class="zd-input" id="sf-praxis" data-feld="praxis" value="" placeholder="Ihr Praxisname" data-beispiel="Zahnarztpraxis am Park" autocomplete="off"></div>
             <div class="zd-feld"><label for="sf-hyg">Hygienebeauftragte:r</label><input class="zd-input" id="sf-hyg" data-feld="hyg" value="Lea Wagner" autocomplete="off"></div>
             <div class="zd-feld"><label for="sf-inhaber">Praxisinhaber:in</label><input class="zd-input" id="sf-inhaber" data-feld="inhaber" value="Dr. Jana Weber" autocomplete="off"></div>
             <div class="zd-feld"><label for="sf-steri">Dampfsterilisator</label>
@@ -437,29 +452,38 @@
           </form>
         </div>
 
-        <div class="sf-dokument">
+        <div class="sf-dokument" id="sf-dokument">
+          <div class="sf-umschalter" role="group" aria-label="Ansicht wählen">
+            <button type="button" aria-pressed="true" data-ansicht="mit">Mit Smart Fields</button>
+            <button type="button" aria-pressed="false" data-ansicht="ohne">Ohne Smart Fields</button>
+          </div>
           <div class="zd-app">
-            <div class="zd-app__kopf"><strong>Arbeitsanweisung · Aufbereitung semikritischer Medizinprodukte</strong><span class="zd-badge">Rev. 02</span></div>
+            <div class="zd-app__kopf"><strong>Arbeitsanweisung · Aufbereitung semikritischer Medizinprodukte</strong><span class="zd-live">Live</span></div>
             <div class="zd-app__inhalt sf-text" aria-live="polite">
               <p class="zd-app__titel">Geltungsbereich</p>
-              <p>Diese Arbeitsanweisung gilt für die <span class="zd-feldwert" data-wert="praxis">Zahnarztpraxis am Park</span>.</p>
+              <p>Diese Arbeitsanweisung gilt für die <span class="zd-feldwert" data-wert="praxis" data-platzhalter="[PRAXISNAME]">Zahnarztpraxis am Park</span>.</p>
               <p class="zd-app__titel">Verantwortlich</p>
-              <p><span class="zd-feldwert" data-wert="hyg">Lea Wagner</span> (Hygienebeauftragte:r). Freigabe durch <span class="zd-feldwert" data-wert="inhaber">Dr. Jana Weber</span>.</p>
+              <p><span class="zd-feldwert" data-wert="hyg" data-platzhalter="[HYGIENEBEAUFTRAGTE]">Lea Wagner</span> (Hygienebeauftragte:r). Freigabe durch <span class="zd-feldwert" data-wert="inhaber" data-platzhalter="[PRAXISINHABER]">Dr. Jana Weber</span>.</p>
               <p class="zd-app__titel">Ablauf</p>
-              <p>Reinigung und Desinfektion maschinell im <span class="zd-feldwert" data-wert="rdg">MELAG MELAtherm 10</span>. Sterilisation im <span class="zd-feldwert" data-wert="steri">MELAG Vacuklav 41 B+</span>. Die Chargenfreigabe dokumentiert <span class="zd-feldwert" data-wert="hyg">Lea Wagner</span>.</p>
+              <p>Reinigung und Desinfektion maschinell im <span class="zd-feldwert" data-wert="rdg" data-platzhalter="[THERMODESINFEKTOR]">MELAG MELAtherm 10</span>. Sterilisation im <span class="zd-feldwert" data-wert="steri" data-platzhalter="[STERILISATOR]">MELAG Vacuklav 41 B+</span>. Die Chargenfreigabe dokumentiert <span class="zd-feldwert" data-wert="hyg" data-platzhalter="[HYGIENEBEAUFTRAGTE]">Lea Wagner</span>.</p>
             </div>
           </div>
           <div class="sf-weitere">
-            <span class="zd-klein zd-leise">Ebenfalls aktualisiert:</span>
+            <span class="zd-klein zd-leise sf-weitere__text">Ebenfalls aktualisiert:</span>
             <span class="zd-badge">Hygieneplan</span>
             <span class="zd-badge">AA Sterilisation</span>
             <span class="zd-badge">Prüfliste Sterilisator</span>
             <span class="zd-badge">Unterweisung Hygiene</span>
           </div>
+          <p class="sf-bilanz zd-klein" aria-live="polite"><strong>5 Dokumente</strong> mit einer Eingabe auf dem neuesten Stand.</p>
         </div>
       </div>
 
-      <p class="zd-hinweis zd-hinweis--erfolg zd-mt-6">Seit Einführung der Smart Fields sind neue Praxen nach rund drei Wochen begehungsbereit.</p>
+      <div class="sf-abschluss zd-mt-6">
+        <p class="zd-hinweis zd-hinweis--erfolg">Seit Einführung der Smart Fields sind neue Praxen nach rund drei Wochen begehungsbereit.</p>
+        <a class="zd-btn zd-btn--sekundaer zd-btn--ring" id="sf-cta" href="https://calendly.com/digitalesqm/demo-praesentation"><span>Demo für <span id="sf-cta-name">Ihre Praxis</span> buchen</span> <svg class="zd-btn__pfeil" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <a class="sf-toast" href="#sf-dokument" hidden>Dokument aktualisiert · Ansehen</a>
 
       <div class="zd-einblenden zd-sektion-kopf zd-mt-8 sf-kopf">
         <h3>Warum Smart Fields mehr sind als Platzhalter</h3>
@@ -563,7 +587,7 @@
             </ul>
             <a class="zd-btn zd-btn--link" href="#smart-fields">Selbst ausprobieren</a>
           </div>
-          <div class="zd-app" aria-hidden="true">
+          <div class="zd-buehne"><div class="zd-app" aria-hidden="true">
             <div class="zd-app__kopf"><span class="zd-app__punkte"><i></i><i></i><i></i></span><strong>Smart Fields · Bereiche</strong><span class="zd-badge zd-badge--gelb">3 von 4 fertig</span></div>
             <div class="zd-app__inhalt">
               <div class="zd-app-zeile"><span class="zd-avatar">LW</span><span>Hygiene<small>delegiert an Lea Wagner · 18 von 18 Feldern</small></span><span class="zd-badge zd-badge--tuerkis">Fertig</span></div>
@@ -571,7 +595,7 @@
               <div class="zd-app-zeile"><span class="zd-avatar zd-avatar--gelb">TS</span><span>Notfall und Erste Hilfe<small>delegiert an Tim Schulz · 6 von 6 Feldern</small></span><span class="zd-badge zd-badge--tuerkis">Fertig</span></div>
               <div class="zd-app-zeile"><span class="zd-avatar zd-avatar--tuerkis">MK</span><span>Arbeitsschutz<small>delegiert an Mara Klein · 7 von 11 Feldern</small></span><span class="zd-badge zd-badge--gelb">In Arbeit</span></div>
             </div>
-          </div>
+          </div></div>
         </div>
 
         <div class="zd-tabs__panel" role="tabpanel" id="p-ak" aria-labelledby="t-ak">
@@ -603,14 +627,14 @@
               <li>Antworten aus den Unterlagen, die Ihre Praxis freigegeben hat</li>
             </ul>
           </div>
-          <div class="zd-app" aria-hidden="true">
+          <div class="zd-buehne zd-buehne--blau"><div class="zd-app" aria-hidden="true">
             <div class="zd-app__kopf"><span class="zd-app__punkte"><i></i><i></i><i></i></span><strong>MELAG Vacuklav 41 B+</strong><span class="zd-badge zd-badge--violett">KI aktiv</span></div>
             <div class="zd-app__inhalt">
               <div class="zd-blase zd-blase--frage">Der Sterilisator zeigt eine Fehlermeldung beim Vakuumtest. Was tun?</div>
               <div class="zd-blase zd-blase--ki">Prüfen Sie zuerst, ob die Türdichtung sauber und unbeschädigt ist. Starten Sie den Test danach erneut. Bleibt der Fehler, informieren Sie Lea Wagner.<small>Quelle: Bedienungsanleitung, Kapitel Wartung</small></div>
               <div class="zd-app-zeile"><span class="zd-haken"></span><span>Prüfaufgaben aus der Anleitung<small>4 Aufgaben angelegt</small></span><span class="zd-badge zd-badge--tuerkis">Smart Fill</span></div>
             </div>
-          </div>
+          </div></div>
         </div>
 
         <div class="zd-tabs__panel" role="tabpanel" id="p-tf" aria-labelledby="t-tf">
@@ -644,7 +668,7 @@
               <li>Der Nachweis für die Begehung liegt sofort bereit</li>
             </ul>
           </div>
-          <div class="zd-app" aria-hidden="true">
+          <div class="zd-buehne zd-buehne--koralle"><div class="zd-app" aria-hidden="true">
             <div class="zd-app__kopf"><span class="zd-app__punkte"><i></i><i></i><i></i></span><strong>Unterweisung Hygieneplan 2026</strong><span class="zd-badge zd-badge--koralle">3 offen</span></div>
             <div class="zd-app__inhalt">
               <div class="fortschritt__zeile"><span>Unterschrieben</span><span>9 von 12</span></div>
@@ -653,7 +677,7 @@
               <div class="zd-app-zeile"><span class="zd-avatar zd-avatar--violett">MK</span><span>Mara Klein<small>unterschrieben am 04.11.</small></span><span class="zd-badge zd-badge--tuerkis">Erledigt</span></div>
               <div class="zd-app-zeile"><span class="zd-avatar zd-avatar--gelb">TS</span><span>Tim Schulz<small>erinnert heute 7:30</small></span><span class="zd-badge zd-badge--koralle">Offen</span></div>
             </div>
-          </div>
+          </div></div>
         </div>
 
         <div class="zd-tabs__panel" role="tabpanel" id="p-hb" aria-labelledby="t-hb">
@@ -667,7 +691,7 @@
             </ul>
             <p class="zd-klein zd-leise">Die Vorlagen-Bibliothek bauen wir laufend zu einer umfangreichen Sammlung aus.</p>
           </div>
-          <div class="zd-app" aria-hidden="true">
+          <div class="zd-buehne zd-buehne--gelb"><div class="zd-app" aria-hidden="true">
             <div class="zd-app__kopf"><span class="zd-app__punkte"><i></i><i></i><i></i></span><strong>Praxishandbuch</strong><span class="zd-badge zd-badge--violett">Vorlagen</span></div>
             <div class="zd-app__inhalt">
               <div class="zd-input sf-suche">Suchen: Notfallkoffer</div>
@@ -676,7 +700,7 @@
               <div class="zd-app-zeile"><span class="zd-avatar zd-avatar--violett">BP</span><span>Behandlungsvorbereitung mit Tray-Fotos<small>aus einer führenden Praxis</small></span><span class="zd-badge zd-badge--violett">Übernehmen</span></div>
               <div class="zd-app-zeile"><span class="zd-avatar zd-avatar--tuerkis">BP</span><span>Einarbeitungsplan Empfang<small>von einer QM-Beraterin</small></span><span class="zd-badge zd-badge--violett">Übernehmen</span></div>
             </div>
-          </div>
+          </div></div>
         </div>
 
         <div class="zd-tabs__panel" role="tabpanel" id="p-ad" aria-labelledby="t-ad">
@@ -689,14 +713,14 @@
               <li>Das Team wird zur neuen Version unterwiesen</li>
             </ul>
           </div>
-          <div class="zd-app" aria-hidden="true">
+          <div class="zd-buehne zd-buehne--tuerkis"><div class="zd-app" aria-hidden="true">
             <div class="zd-app__kopf"><span class="zd-app__punkte"><i></i><i></i><i></i></span><strong>Dokumente</strong><span class="zd-badge zd-badge--gelb">2 zur Freigabe</span></div>
             <div class="zd-app__inhalt">
               <div class="zd-app-zeile"><span class="zd-avatar zd-avatar--gelb">!</span><span>Hygieneplan<small>Rev. 03 · neue Rechtslage eingearbeitet</small></span><span class="zd-badge zd-badge--gelb">Freigeben</span></div>
               <div class="zd-app-zeile"><span class="zd-avatar zd-avatar--gelb">!</span><span>Gefährdungsbeurteilung Aufbereitung<small>Rev. 02 · Anpassung Arbeitsschutz</small></span><span class="zd-badge zd-badge--gelb">Freigeben</span></div>
               <div class="zd-app-zeile"><span class="zd-avatar zd-avatar--tuerkis">✓</span><span>Notfallplan<small>Rev. 04 · aktuell</small></span><span class="zd-badge zd-badge--tuerkis">Gültig</span></div>
             </div>
-          </div>
+          </div></div>
         </div>
       </div>
     </div>
@@ -754,7 +778,7 @@
   </section>
 
   <!-- FÜR IHRE PRAXIS: SEGMENTE -->
-  <section class="zd-sektion zd-sektion--weiss" id="praxis">
+  <section class="zd-sektion" id="praxis">
     <div class="zd-container">
       <div class="zd-einblenden zd-sektion-kopf">
         <span class="zd-eyebrow">Für Ihre Praxis</span>
@@ -912,24 +936,83 @@
 <div class="zd-cta-leiste"><a class="zd-btn zd-btn--primaer" href="https://calendly.com/digitalesqm/demo-praesentation">Demo in 15 Minuten buchen</a></div>
 <script>document.body.classList.add('zd-mit-cta-leiste');</script>
 <script>
-/* Smart-Fields-Demo: Eingaben live in die Dokumentvorschau übernehmen */
+/* Smart-Fields-Demo: Eingaben live in die Dokumentvorschau übernehmen,
+   Praxisname tippt sich selbst ein, Fokus zeigt die Stellen im Dokument,
+   Umschalter „Ohne Smart Fields“ zeigt die Lücken, Button nimmt den Praxisnamen auf. */
 (function () {
   var form = document.getElementById('sf-form');
   if (!form) return;
-  var weitere = document.querySelector('.sf-weitere'), timer;
-  var setze = function (feld) {
-    var wert = feld.value.trim() || '…';
-    document.querySelectorAll('[data-wert="' + feld.dataset.feld + '"]').forEach(function (el) {
-      el.textContent = wert;
-      el.classList.remove('zd-feldwert--neu'); void el.offsetWidth; el.classList.add('zd-feldwert--neu');
+  var doc = document.getElementById('sf-dokument');
+  var weitere = document.querySelector('.sf-weitere'), timer, toastTimer;
+  var toast = document.querySelector('.sf-toast');
+  var ctaName = document.getElementById('sf-cta-name');
+  var praxis = document.getElementById('sf-praxis');
+  var ruhig = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var eigeneEingabe = false;
+  var stellen = function (feld) { return document.querySelectorAll('[data-wert="' + feld.dataset.feld + '"]'); };
+  var setze = function (feld, still, ohneToast) {
+    var wert = feld.value.trim() || (feld === praxis ? praxis.dataset.beispiel : '…');
+    stellen(feld).forEach(function (el) {
+      el.dataset.wertText = wert;
+      if (!doc.classList.contains('sf-ohne')) el.textContent = wert;
+      if (!still) { el.classList.remove('zd-feldwert--neu'); void el.offsetWidth; el.classList.add('zd-feldwert--neu'); }
     });
+    if (still) return;
     weitere.classList.add('sf-weitere--aktiv');
-    clearTimeout(timer); timer = setTimeout(function () { weitere.classList.remove('sf-weitere--aktiv'); }, 900);
+    clearTimeout(timer); timer = setTimeout(function () { weitere.classList.remove('sf-weitere--aktiv'); }, 1400);
+    // Handy/Tablet: Hinweis, wenn das Dokument nicht im Bild ist
+    var r = doc.getBoundingClientRect();
+    if (toast && !ohneToast && (r.top > window.innerHeight - 80 || r.bottom < 80)) {
+      toast.hidden = false; clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { toast.hidden = true; }, 2600);
+    }
+  };
+  var ctaSetzen = function () {
+    var n = praxis.value.trim();
+    ctaName.textContent = eigeneEingabe && n ? n : 'Ihre Praxis';
   };
   form.querySelectorAll('[data-feld]').forEach(function (f) {
-    f.addEventListener('input', function () { setze(f); });
+    f.addEventListener('input', function () { if (f === praxis) { eigeneEingabe = true; ctaSetzen(); } setze(f); });
     f.addEventListener('change', function () { setze(f); });
+    f.addEventListener('focus', function () { stellen(f).forEach(function (el) { el.classList.add('sf-fokus'); }); });
+    f.addEventListener('blur', function () { stellen(f).forEach(function (el) { el.classList.remove('sf-fokus'); }); });
+    setze(f, true);
   });
+  if (toast) toast.addEventListener('click', function () { toast.hidden = true; });
+
+  // Umschalter mit / ohne Smart Fields
+  doc.querySelectorAll('.sf-umschalter button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var ohne = b.dataset.ansicht === 'ohne';
+      doc.classList.toggle('sf-ohne', ohne);
+      doc.querySelectorAll('.sf-umschalter button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      doc.querySelectorAll('[data-wert]').forEach(function (el) { el.textContent = ohne ? el.dataset.platzhalter : el.dataset.wertText; });
+      doc.querySelector('.sf-weitere__text').textContent = ohne ? 'Von Hand anpassen in:' : 'Ebenfalls aktualisiert:';
+      doc.querySelector('.sf-bilanz').innerHTML = ohne ? '<strong>5 Dokumente</strong> einzeln öffnen, suchen und ersetzen.' : '<strong>5 Dokumente</strong> mit einer Eingabe auf dem neuesten Stand.';
+    });
+  });
+
+  // Praxisname tippt sich selbst ein, sobald die Demo im Bild ist (bricht ab, wenn jemand selbst tippt)
+  var tippen = function () {
+    var text = praxis.dataset.beispiel, i = 0;
+    if (ruhig) { praxis.value = text; setze(praxis, false, true); return; }
+    var schritt = function () {
+      if (eigeneEingabe || document.activeElement === praxis) return;
+      praxis.value = text.slice(0, ++i); setze(praxis, false, true);
+      if (i < text.length) setTimeout(schritt, 55 + Math.random() * 60);
+    };
+    schritt();
+  };
+  praxis.addEventListener('focus', function () {
+    if (!eigeneEingabe && praxis.value === praxis.dataset.beispiel) { praxis.select(); }
+  });
+  if ('IntersectionObserver' in window) {
+    var b = new IntersectionObserver(function (e) {
+      if (!e[0].isIntersecting) return;
+      b.disconnect(); setTimeout(tippen, 700);
+    }, { threshold: 0.6 });
+    b.observe(form);
+  } else { praxis.value = praxis.dataset.beispiel; setze(praxis, true); }
 })();
 
 /* Erklärvideos: starten stumm, sobald sie sichtbar sind (auch nach Tab-Wechsel); melden Start, 50 % und 100 % an den Meta Pixel (falls geladen) */
@@ -961,7 +1044,7 @@
   });
 })();
 </script>
-<script src="/zenday.js?v=0.8.2" defer></script>
+<script src="/zenday.js?v=0.9.0" defer></script>
 <script src="/warteliste.js?v=1.0" defer></script>
 </body>
 </html>
