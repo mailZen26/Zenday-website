@@ -1,6 +1,6 @@
 /* ==========================================================================
    zenday.css — Basis-Stylesheet für zenday-Webseiten und Landingpages
-   Version: 0.6.0 (Prototyp) · Stand: 2026-12-15
+   Version: 0.6.1 (Prototyp) · Stand: 2026-12-15
    Breakpoints (mobile first):
      Handy   < 640 px   eine Spalte, Menü als Klappmenü
      Tablet  ≥ 640 px   zwei Spalten, Menü weiter als Klappmenü
@@ -8,6 +8,7 @@
    Geräte: Die Seite passt sich allein an die Bildschirmgröße an (keine
      Geräteerkennung). Getestet von 320 px (kleinste Handys) bis 2560 px,
      hoch und quer, mit Touch und Maus.
+   Änderungen 0.6.1: FAQ-Plus deutlicher (Rand, Verlauf beim Hover)
    Änderungen 0.6.0: Feinschliff (Abschnitt 20): CTA mit Glanz, Verlaufskante,
      Neu-Pill, Punktraster, Spotlight-Karten, Bento-Raster, Lichtstrahl,
      Kennzahlen-Band mit Zähler, Einblenden beim Scrollen, Header-Schatten,
@@ -1177,7 +1178,19 @@ a.zd-bento__kachel:focus-visible { outline-offset: 4px; border-radius: var(--zd-
   }
   .zd-faq details[open]::details-content { block-size: auto; }
 }
-@media (hover: hover) { .zd-faq summary:hover::after { background-color: var(--zd-violett-hell); } }
+/* FAQ zeigt deutlicher, dass sie aufklappt: Plus-Knopf mit Rand, Hover auf der ganzen Zeile */
+.zd-faq summary::after {
+  width: 34px; height: 34px;
+  background-color: var(--zd-weiss); background-size: 15px;
+  box-shadow: inset 0 0 0 1.5px var(--zd-linie-stark);
+  transition: transform var(--zd-dauer) var(--zd-kurve), background-color var(--zd-dauer), box-shadow var(--zd-dauer);
+}
+.zd-faq details { transition: box-shadow var(--zd-dauer), border-color var(--zd-dauer); }
+.zd-faq details[open] summary::after { background-color: var(--zd-violett-hell); box-shadow: none; }
+@media (hover: hover) {
+  .zd-faq details:hover { border-color: var(--zd-linie-stark); box-shadow: var(--zd-schatten-s); }
+  .zd-faq details:not([open]):hover summary::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232B2F38' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M12 6v12M6 12h12'/%3E%3C/svg%3E"), var(--zd-verlauf-button); background-size: 15px, 100% 100%; background-position: center, center; background-repeat: no-repeat; box-shadow: none; transform: rotate(90deg); }
+}
 
 /* 20.13 Laufband für Vertrauenselemente (Praxisarten, Module, Partner)
    <div class="zd-laufband"><ul class="zd-laufband__spur"><li>…</li></ul></div>
