@@ -1,0 +1,1193 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Einarbeitungsplan Vorlage für Zahnarztpraxen – kostenlos erstellen | zenday</title>
+<meta name="claude:search" content="Kostenlose Einarbeitungsplan-Vorlage für Zahnarztpraxen: Rolle, Startdatum und Arbeitstage einer neuen Kraft eintragen und einen Einarbeitungsplan mit Zeitleiste, Wochenzielen, Gesprächsterminen und Kompetenzmatrix erhalten. Mini-App im zenday-Design mit Lead-Formular vor der Druckfassung. Auch Onboarding-Plan, Einarbeitungsplaner, Checkliste Einarbeitung neuer Mitarbeiter.">
+<meta name="description" content="Einarbeitungsplan für neue Mitarbeiter in der Zahnarztpraxis kostenlos erstellen: Wochenziele für ZFA am Empfang, Stuhlassistenz oder Prophylaxe, Pflichtunterweisungen, Gesprächstermine und Kompetenzmatrix als PDF.">
+<link rel="canonical" href="https://www.zen-day.ai/learning-lab/mini-apps/einarbeitungsplan-zahnarztpraxis/">
+<meta property="og:title" content="Neue Kollegin fängt an? Ihr Einarbeitungsplan steht in 5 Minuten.">
+<meta property="og:description" content="Kostenloser Generator für Zahnarztpraxen: Zeitleiste mit Wochenzielen, Gesprächsterminen, Kompetenzmatrix und Unterschriftenliste für die Pflichtunterweisungen.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.zen-day.ai/learning-lab/mini-apps/einarbeitungsplan-zahnarztpraxis/">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="zenday">
+<meta property="og:image" content="https://www.zen-day.ai/learning-lab/mini-apps/einarbeitungsplan-zahnarztpraxis/assets/og-bild.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/zenday.css?v=0.5.1">
+<style>
+  /* VOICE work · IDEA der Wochenplan an der Personalraum-Pinnwand · PICTURE Zeitleiste der Einarbeitungswochen mit Gesprächsterminen
+     COLOUR zenday (Anthrazit, Verlauf Blau→Türkis, Gelb für Gespräche) · TYPE DM Sans · LAYOUT Landing wie Nachhalte-Rechner, App schmal, Ergebnis mit Zeitleiste zuerst */
+  :root { color-scheme: light; }
+  .zd-header { top: env(safe-area-inset-top, 0px); }
+  [hidden] { display: none !important; }
+
+  /* ---------- Landing ---------- */
+  .lp-hero h1 { max-width: 16ch; }
+  .lp-vorschau { background: var(--zd-weiss); border: 1px solid var(--zd-linie); border-radius: var(--zd-radius-l); box-shadow: var(--zd-schatten-l); padding: var(--zd-s-5); display: grid; gap: var(--zd-s-4); }
+  .lp-vorschau__kopf { display: flex; justify-content: space-between; align-items: center; gap: var(--zd-s-3); flex-wrap: wrap; }
+  .lp-vorschau__kopf strong { font-size: var(--zd-fs-m); }
+  .lp-vorschau__meta { font-size: var(--zd-fs-s); color: var(--zd-text-leise); }
+  .lp-reframe { font-size: var(--zd-fs-h3); line-height: 1.35; color: var(--zd-anthrazit); font-weight: 600; max-width: 30ch; text-wrap: balance; }
+  .lp-fragen { list-style: none; padding: 0; display: grid; gap: var(--zd-s-3); }
+  .lp-fragen li { margin: 0; background: var(--zd-weiss); border: 1px solid var(--zd-linie); border-radius: var(--zd-radius) var(--zd-radius) var(--zd-radius) 6px; padding: var(--zd-s-4) var(--zd-s-5); color: var(--zd-anthrazit); font-weight: 500; }
+  .lp-fragen span { display: block; font-size: var(--zd-fs-xs); color: var(--zd-text-leise); font-weight: 400; margin-top: var(--zd-s-1); }
+
+  /* ---------- Zeitleiste (Landing-Vorschau und Ergebnis) ---------- */
+  .ep-leiste { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--zd-s-2); }
+  .ep-leiste > li { margin: 0; display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); gap: var(--zd-s-3); align-items: stretch; }
+  .ep-leiste__wo { font-size: var(--zd-fs-xs); color: var(--zd-text-leise); line-height: 1.3; padding-top: var(--zd-s-2); }
+  .ep-leiste__wo b { display: block; color: var(--zd-anthrazit); font-size: var(--zd-fs-s); }
+  .ep-leiste__balken { position: relative; border-radius: var(--zd-radius-s); padding: var(--zd-s-2) var(--zd-s-3); background: var(--zd-blau-hell); border-left: 5px solid var(--zd-blau); display: grid; gap: 2px; }
+  .ep-leiste__balken strong { color: var(--zd-anthrazit); font-size: var(--zd-fs-s); line-height: 1.3; }
+  .ep-leiste__balken span { font-size: var(--zd-fs-xs); color: var(--zd-text-leise); }
+  .ep-leiste__balken[data-phase="2"] { background: var(--zd-violett-hell); border-left-color: var(--zd-violett); }
+  .ep-leiste__balken[data-phase="3"] { background: var(--zd-tuerkis-hell); border-left-color: var(--zd-tuerkis); }
+  .ep-leiste__balken[data-phase="4"] { background: var(--zd-gelb-hell); border-left-color: var(--zd-gelb); }
+  .ep-gespraech { display: inline-flex; align-items: center; gap: 6px; font-size: var(--zd-fs-xs); font-weight: 600; color: var(--zd-anthrazit); }
+  .ep-gespraech::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--zd-anthrazit); flex: none; }
+  .ep-legende { display: flex; flex-wrap: wrap; gap: var(--zd-s-2) var(--zd-s-4); font-size: var(--zd-fs-xs); color: var(--zd-text-leise); }
+  .ep-legende span { display: inline-flex; align-items: center; gap: 6px; }
+  .ep-legende i { width: 14px; height: 10px; border-radius: 3px; background: var(--zd-blau); }
+  .ep-legende i[data-phase="2"] { background: var(--zd-violett); }
+  .ep-legende i[data-phase="3"] { background: var(--zd-tuerkis); }
+  .ep-legende i[data-phase="4"] { background: var(--zd-gelb); }
+
+  /* ---------- App ---------- */
+  .nr-app { padding-block: var(--zd-s-7) var(--zd-s-8); }
+  .nr-schrittleiste { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--zd-s-2); }
+  .nr-schrittleiste li { margin: 0; display: grid; gap: var(--zd-s-2); font-size: var(--zd-fs-xs); font-weight: 600; color: var(--zd-text-leise); }
+  .nr-schrittleiste li::before { content: ""; height: 6px; border-radius: var(--zd-radius-pill); background: var(--zd-linie); }
+  .nr-schrittleiste li[data-stand="fertig"]::before, .nr-schrittleiste li[data-stand="aktiv"]::before { background: var(--zd-verlauf); }
+  .nr-schrittleiste li[data-stand="aktiv"] { color: var(--zd-anthrazit); }
+  @media (max-width: 479px) { .nr-schrittleiste span { font-size: 0; } .nr-schrittleiste span::first-letter { font-size: var(--zd-fs-xs); } }
+  .nr-titel:focus { outline: none; }
+  .nr-navi { display: flex; justify-content: space-between; align-items: center; gap: var(--zd-s-3); flex-wrap: wrap; }
+  .nr-felder { display: grid; gap: var(--zd-s-4); }
+  @media (min-width: 640px) { .nr-felder--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .nr-fehler { font-size: var(--zd-fs-s); }
+  .ep-block { display: grid; gap: var(--zd-s-4); background: var(--zd-weiss); border: 1px solid var(--zd-linie); border-radius: var(--zd-radius); padding: var(--zd-s-5); }
+  .ep-block > h3 { font-size: var(--zd-fs-h4); }
+  .ep-block fieldset { border: 0; padding: 0; margin: 0; min-width: 0; display: grid; gap: var(--zd-s-3); }
+  .ep-block legend { font-weight: 600; color: var(--zd-anthrazit); padding: 0; margin-bottom: var(--zd-s-2); }
+
+  /* Auswahlkacheln (Rolle, Vorerfahrung) */
+  .ep-kacheln { display: grid; gap: var(--zd-s-2); grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr)); }
+  .ep-kacheln label { position: relative; display: block; }
+  .ep-kacheln input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .ep-kacheln span { display: grid; gap: 2px; min-height: 52px; height: 100%; padding: var(--zd-s-3) var(--zd-s-4); border-radius: var(--zd-radius-s); border: 1.5px solid var(--zd-linie-stark); background: var(--zd-weiss); cursor: pointer; color: var(--zd-anthrazit); font-weight: 600; font-size: var(--zd-fs-s); }
+  .ep-kacheln small { font-weight: 400; color: var(--zd-text-leise); font-size: var(--zd-fs-xs); }
+  .ep-kacheln input:focus-visible + span { outline: 3px solid rgba(59, 130, 246, 0.55); outline-offset: 2px; }
+  .ep-kacheln input:checked + span { border-color: var(--zd-blau); background: var(--zd-blau-hell); }
+
+  /* Wochentage */
+  .ep-tage { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--zd-s-2); }
+  .ep-tage label { position: relative; }
+  .ep-tage input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .ep-tage span { display: flex; align-items: center; justify-content: center; min-height: 44px; border-radius: var(--zd-radius-pill); border: 1.5px solid var(--zd-linie-stark); background: var(--zd-weiss); font-size: var(--zd-fs-s); font-weight: 600; color: var(--zd-anthrazit); cursor: pointer; }
+  .ep-tage input:focus-visible + span { outline: 3px solid rgba(59, 130, 246, 0.55); outline-offset: 2px; }
+  .ep-tage input:checked + span { border-color: var(--zd-tuerkis); background: var(--zd-tuerkis-hell); }
+  .ep-checks { display: grid; gap: var(--zd-s-2); }
+  .ep-checks .zd-check { min-height: 44px; align-items: center; }
+
+  /* Ergebnis */
+  .nr-kennzahlen { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--zd-s-3); }
+  @media (min-width: 720px) { .nr-kennzahlen { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .nr-kennzahlen > div { background: var(--zd-weiss); border: 1px solid var(--zd-linie); border-radius: var(--zd-radius-s); padding: var(--zd-s-4); }
+  .nr-kennzahlen .zd-kennzahl__wert { font-size: clamp(1.35rem, 1.1rem + 1.2vw, 2rem); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .ep-dauer { display: flex; flex-wrap: wrap; align-items: center; gap: var(--zd-s-3); background: var(--zd-weiss); border: 1px solid var(--zd-linie); border-radius: var(--zd-radius-s); padding: var(--zd-s-3) var(--zd-s-4); font-size: var(--zd-fs-s); }
+  .ep-dauer label { font-weight: 600; color: var(--zd-anthrazit); }
+  .ep-dauer .zd-select { width: auto; min-width: 9rem; }
+  .ep-dauer p { flex: 1 1 16rem; color: var(--zd-text-leise); }
+  .ep-termine { list-style: none; padding: 0; display: grid; gap: var(--zd-s-2); }
+  .ep-termine li { margin: 0; display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: var(--zd-s-3); padding: var(--zd-s-3) 0; border-top: 1px solid var(--zd-linie); font-size: var(--zd-fs-s); }
+  .ep-termine li:first-child { border-top: 0; }
+  .ep-termine b { color: var(--zd-anthrazit); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .ep-wochen { list-style: none; padding: 0; display: grid; gap: var(--zd-s-3); }
+  .ep-wochen > li { margin: 0; background: var(--zd-weiss); border: 1px solid var(--zd-linie); border-radius: var(--zd-radius-s); padding: var(--zd-s-4) var(--zd-s-5); display: grid; gap: var(--zd-s-2); }
+  .ep-wochen h4 { font-size: var(--zd-fs-m); color: var(--zd-anthrazit); }
+  .ep-wochen .ep-meta { font-size: var(--zd-fs-xs); color: var(--zd-text-leise); }
+  .ep-wochen ul { margin: 0; padding-left: 1.2rem; display: grid; gap: var(--zd-s-1); font-size: var(--zd-fs-s); }
+  .ep-wochen .nr-gesperrt { color: var(--zd-text-leise); font-style: italic; font-size: var(--zd-fs-s); }
+  .ep-nachweis { font-size: var(--zd-fs-s); }
+  .nr-details { background: var(--zd-weiss); border: 1px solid var(--zd-linie); border-radius: var(--zd-radius-s); padding: 0 var(--zd-s-5); }
+  .nr-details summary { min-height: 52px; display: flex; align-items: center; cursor: pointer; font-weight: 600; color: var(--zd-anthrazit); }
+  .nr-details > div { padding-bottom: var(--zd-s-5); display: grid; gap: var(--zd-s-3); }
+  .nr-tabelle-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .nr-tabelle { width: 100%; border-collapse: collapse; font-size: var(--zd-fs-s); }
+  .nr-tabelle th, .nr-tabelle td { text-align: left; padding: var(--zd-s-2); border-top: 1px solid var(--zd-linie); vertical-align: top; }
+  .nr-tabelle th { font-weight: 600; color: var(--zd-anthrazit); border-top: 0; }
+  .nr-aktionen { display: flex; flex-wrap: wrap; gap: var(--zd-s-3); }
+  .nr-hinweis-klein { font-size: var(--zd-fs-xs); color: var(--zd-text-leise); }
+
+  /* Druckfassung: nur im Druck sichtbar */
+  .nr-druck { display: none; }
+  @media print {
+    @page { size: A4; margin: 14mm 14mm 16mm; }
+    body { background: #fff; font-size: 10.5pt; padding: 0 !important; }
+    .zd-header, .zd-footer, .zd-cta-leiste, .zd-skip-link, .zd-cookie, .zd-cookie-link, #ansicht-start, #app { display: none !important; }
+    .nr-druck { display: block !important; color: var(--zd-anthrazit); }
+    .nr-druck h1 { font-size: 18pt; margin-bottom: 2mm; }
+    .nr-druck h2 { font-size: 13pt; margin: 6mm 0 3mm; break-after: avoid; }
+    .nr-druck h3 { font-size: 11pt; margin: 0 0 1.5mm; break-after: avoid; }
+    .nr-druck p, .nr-druck li { font-size: 9.5pt; max-width: none; }
+    .nr-druck ul { margin: 1mm 0 0; padding-left: 5mm; }
+    .nr-druck table { width: 100%; border-collapse: collapse; font-size: 8.5pt; }
+    .nr-druck th, .nr-druck td { border: 0.5pt solid #C9CCD3; padding: 1.5mm 2mm; text-align: left; vertical-align: top; }
+    .nr-druck th { background: var(--zd-grund); font-weight: 700; }
+    .nr-druck tr { break-inside: avoid; }
+    .nr-druck .d-kopf { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 1.5pt solid var(--zd-anthrazit); padding-bottom: 3mm; margin-bottom: 4mm; }
+    .nr-druck .d-wortmarke { font-size: 16pt; letter-spacing: -0.02em; }
+    .nr-druck .d-wortmarke b { font-weight: 700; } .nr-druck .d-wortmarke span { font-weight: 400; }
+    .nr-druck .d-kz { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; margin: 3mm 0 4mm; }
+    .nr-druck .d-kz div { border: 0.5pt solid #C9CCD3; border-radius: 2.5mm; padding: 2.5mm 3mm; }
+    .nr-druck .d-kz b { display: block; font-size: 13pt; line-height: 1.15; }
+    .nr-druck .d-kz span { font-size: 8pt; color: var(--zd-text-leise); }
+    .nr-druck .d-box { border: 0.5pt solid #C9CCD3; border-radius: 3mm; padding: 2.5mm 4mm; margin-bottom: 2.5mm; break-inside: avoid; }
+    .nr-druck .d-box p { margin-top: 1mm; }
+    .nr-druck .d-felder { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2mm 5mm; margin-top: 2mm; font-size: 8.5pt; color: var(--zd-text-leise); }
+    .nr-druck .d-linie { border-bottom: 0.5pt solid #9AA0AA; min-height: 5mm; }
+    .nr-druck .d-leer td { height: 8mm; }
+    .nr-druck .d-seite { break-before: page; }
+    .nr-druck .d-fuss { margin-top: 6mm; font-size: 8pt; color: var(--zd-text-leise); }
+  }
+</style>
+
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  { "@type": "Organization", "@id": "https://www.zen-day.ai/#organisation", "name": "Ventria GmbH", "alternateName": "zenday", "url": "https://www.zen-day.ai/", "description": "zenday – digitales QM speziell für Zahnarztpraxen", "address": { "@type": "PostalAddress", "streetAddress": "Malkastenstraße 8", "postalCode": "40211", "addressLocality": "Düsseldorf", "addressCountry": "DE" },
+    "sameAs": ["https://www.instagram.com/zenday.software/", "https://www.youtube.com/channel/UCzG-8JCvCIP1Ikm0UA80Biw", "https://www.linkedin.com/company/zenday-software/", "https://www.facebook.com/zenday.qm/"] },
+  {
+   "@type": "WebApplication",
+   "@id": "https://www.zen-day.ai/learning-lab/mini-apps/einarbeitungsplan-zahnarztpraxis/#app",
+   "name": "Einarbeitungsplan-Generator für Zahnarztpraxen",
+   "alternateName": "Einarbeitungsplan Vorlage für Zahnarztpraxen",
+   "description": "Einarbeitungsplan für neue Mitarbeitende in Empfang, Stuhlassistenz oder Prophylaxe erstellen: Zeitleiste mit Wochenzielen, Gesprächsterminen, Kompetenzmatrix und Unterschriftenliste für Pflichtunterweisungen.",
+   "url": "https://www.zen-day.ai/learning-lab/mini-apps/einarbeitungsplan-zahnarztpraxis/",
+   "applicationCategory": "BusinessApplication",
+   "operatingSystem": "Web",
+   "inLanguage": "de-DE",
+   "isAccessibleForFree": true,
+   "dateModified": "2026-12-14",
+   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+   "publisher": { "@id": "https://www.zen-day.ai/#organisation" },
+   "audience": { "@type": "Audience", "audienceType": "Zahnarztpraxen: Praxisinhaber:innen, Praxismanager:innen" }
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://www.zen-day.ai/learning-lab/mini-apps/einarbeitungsplan-zahnarztpraxis/#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Ist die Einarbeitungsplan-Vorlage kostenlos?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Ja. Plan, Wochenziele, Kompetenzmatrix und Druckfassung sind kostenlos."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Gibt es den Einarbeitungsplan als Word- oder Excel-Vorlage?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Der Generator füllt die Vorlage direkt mit Ihren Daten: Wochen, Kalenderdaten, Namen und Gesprächstermine. Sie erhalten den fertigen Plan als PDF zum Drucken und als Text zum Kopieren, etwa in Word oder eine E-Mail."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Muss ich mich anmelden?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Nein. Zeitleiste, Gesprächstermine und die Checkliste „Vor Tag 1“ sehen Sie direkt. Nur für Wochenziele, Kompetenzmatrix und Druckfassung fragen wir einmal nach Ihren Kontaktdaten."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Wie lange dauert die Einarbeitung einer ZFA?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Der Generator schlägt 4 Wochen für erfahrene Kräfte und 6 Wochen für Berufsanfänger:innen und Quereinsteiger:innen vor. Bei weniger als 25 Wochenstunden kommen 2 Wochen dazu. Das ist eine Planungsregel, keine Vorgabe – Sie können die Länge im Ergebnis auf 4 bis 10 Wochen ändern."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Wie arbeite ich Quereinsteiger:innen in der Zahnarztpraxis ein?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Wählen Sie „Quereinstieg“. Der Plan startet mit Zeigen und Mitlaufen, plant mehr Wochen unter Anleitung ein und setzt die Pflichtunterweisungen vor den ersten Patientenkontakt. Für den Empfang finden Sie im 6-Wochen-Einarbeitungsplan Empfang zusätzlich ein Glossar und Gesprächsleitfäden."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Welche Pflichtunterweisungen sind enthalten?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Der Plan setzt die Unterweisungen und die Datenschutzbelehrung in Woche 1, vor den ersten Patientenkontakt. Welche davon für die Rolle gelten, legen Sie nach Ihrem QM fest. Inhalte und Rechtsgrundlagen finden Sie im E-Book Die 6 Pflichtunterweisungen in der Zahnarztpraxis."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Was passiert mit meinen Eingaben?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Ihre Eingaben bleiben in Ihrem Browser. Wenn Sie den Plan freischalten, senden wir Ihre Kontaktdaten und einige Eckdaten (Rolle, Planlänge, Startmonat). Namen der neuen Kollegin und der Einarbeitenden werden nicht übertragen. Details in der Datenschutzerklärung."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Sie suchen den ausführlichen Plan für den Empfang?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Dann passt der 6-Wochen-Einarbeitungsplan Empfang mit Telefonleitfäden, Rollenspielen und Abschlussprüfung."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Startseite", "item": "https://www.zen-day.ai/" },
+    { "@type": "ListItem", "position": 2, "name": "Learning Lab", "item": "https://www.zen-day.ai/learning-lab/" },
+    { "@type": "ListItem", "position": 3, "name": "Einarbeitungsplan Zahnarztpraxis", "item": "https://www.zen-day.ai/learning-lab/mini-apps/einarbeitungsplan-zahnarztpraxis/" }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body class="zd-mit-cta-leiste">
+
+<a class="zd-skip-link" href="#inhalt">Zum Inhalt springen</a>
+<header class="zd-header">
+  <div class="zd-container zd-header__innen">
+    <a class="zd-wortmarke" href="https://www.zen-day.ai/"><b>zen</b><span>day</span></a>
+    <div class="zd-header__aktionen">
+      <button type="button" class="zd-btn zd-btn--dunkel zd-btn--klein js-start">Plan erstellen</button>
+    </div>
+  </div>
+</header>
+
+<main id="inhalt">
+
+<!-- ======================= LANDING ======================= -->
+<div id="ansicht-start">
+
+  <!-- 1 HERO -->
+  <section class="zd-hero zd-hero--ellipse lp-hero">
+    <div class="zd-container">
+      <div class="zd-split zd-split--text-breit">
+        <div class="zd-stack">
+          <span class="zd-badge zd-badge--violett zd-badge--punkt">Kostenlose Einarbeitungsplan-Vorlage für Praxisinhaber:innen und Praxismanager:innen</span>
+          <h1>Neue Kollegin fängt an? Ihr <span class="zd-text-verlauf">Einarbeitungsplan</span> für die Zahnarztpraxis in 5 Minuten.</h1>
+          <p class="zd-lead">Für neue Mitarbeiter am Empfang, in der Stuhlassistenz oder Prophylaxe – ob erfahrene ZFA oder Quereinsteigerin. Rolle, Startdatum und Arbeitstage eintragen: Sie erhalten einen <b>Wochenplan mit Lernzielen</b>, die <b>Pflichtunterweisungen vor dem ersten Patientenkontakt</b> und feste Termine für die Gespräche – passend zu den Tagen, an denen die Einarbeitende auch da ist.</p>
+          <div class="zd-reihe zd-reihe--stapeln">
+            <button type="button" class="zd-btn zd-btn--primaer zd-btn--gross js-start">Einarbeitungsplan erstellen</button>
+            <button type="button" id="btn-fortsetzen" class="zd-btn zd-btn--sekundaer zd-btn--gross" hidden>Fortsetzen</button>
+          </div>
+          <div class="zd-vertrauen">
+            <span>Ca. 5 Minuten</span>
+            <span>Plan ohne Anmeldung</span>
+            <span>Für Empfang, Stuhlassistenz und Prophylaxe</span>
+          </div>
+          <button type="button" class="zd-btn zd-btn--link js-beispiel">Beispielplan ansehen →</button>
+        </div>
+
+        <div class="lp-vorschau" aria-label="Beispiel eines Einarbeitungsplans">
+          <div class="lp-vorschau__kopf">
+            <strong>Einarbeitungsplan Empfang</strong>
+            <span class="zd-badge zd-badge--gelb">Beispielplan</span>
+          </div>
+          <p class="lp-vorschau__meta">Start Mo 04.01.2027 · 24 Std./Woche · Patin: Sabine</p>
+          <ol class="ep-leiste">
+            <li><div class="ep-leiste__wo"><b>Woche 1</b>ab 04.01.</div><div class="ep-leiste__balken" data-phase="1"><strong>Ankommen &amp; Tagesstart</strong><span class="ep-gespraech">Gespräch Do 07.01.</span></div></li>
+            <li><div class="ep-leiste__wo"><b>Woche 2</b>ab 11.01.</div><div class="ep-leiste__balken" data-phase="2"><strong>Patientenaufnahme &amp; Telefon</strong></div></li>
+            <li><div class="ep-leiste__wo"><b>Woche 3</b>ab 18.01.</div><div class="ep-leiste__balken" data-phase="2"><strong>Termine, Bestätigung, Absagen</strong></div></li>
+            <li><div class="ep-leiste__wo"><b>Woche 4</b>ab 25.01.</div><div class="ep-leiste__balken" data-phase="2"><strong>Schwierige Situationen</strong><span class="ep-gespraech">Halbzeit Do 28.01.</span></div></li>
+            <li><div class="ep-leiste__wo"><b>Woche 5–7</b>ab 01.02.</div><div class="ep-leiste__balken" data-phase="3"><strong>Störungen, Übergaben, Festigen</strong></div></li>
+            <li><div class="ep-leiste__wo"><b>Woche 8</b>ab 22.02.</div><div class="ep-leiste__balken" data-phase="4"><strong>Eigene Schicht &amp; Freigabe</strong><span class="ep-gespraech">Abschluss Do 25.02.</span></div></li>
+          </ol>
+          <p class="zd-klein zd-leise">Jede Woche mit Lernzielen, Nachweis und Kompetenzmatrix zum Abhaken.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 REFRAME -->
+  <section class="zd-sektion zd-sektion--weiss">
+    <div class="zd-container">
+      <div class="zd-split">
+        <div class="zd-stack">
+          <span class="zd-eyebrow">Das eigentliche Problem</span>
+          <p class="lp-reframe">Einarbeitung scheitert selten am Willen. Sondern daran, dass sie <span class="zd-text-verlauf">nebenher läuft.</span></p>
+          <p>Die neue Kraft läuft mit, die erfahrenste Kollegin erklärt zwischen zwei Patienten – und nach drei Wochen weiß niemand genau, was schon sitzt. <b>Ein Plan mit Wochenzielen und festen Gesprächen macht sichtbar, wo die Einarbeitung steht.</b></p>
+        </div>
+        <ul class="lp-fragen" aria-label="Typische Sätze in der Einarbeitung">
+          <li>„Lauf erst mal mit, dann siehst du das schon.“<span>Kein Ziel für die Woche</span></li>
+          <li>„Frag Sabine, die weiß das.“<span>Wissen in einem Kopf</span></li>
+          <li>„Das zeige ich dir, wenn mal Zeit ist.“<span>Einarbeitung nebenher</span></li>
+          <li>„Die Unterweisung hat sie doch bekommen – oder?“<span>Kein Nachweis</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 SO FUNKTIONIERT ES -->
+  <section class="zd-sektion">
+    <div class="zd-container">
+      <div class="zd-sektion-kopf">
+        <span class="zd-eyebrow">So funktioniert der Generator</span>
+        <h2>Einarbeitungsplan erstellen: 2 Schritte statt leerer Vorlage</h2>
+        <p>Sie tragen ein, wer anfängt und wer einarbeitet. Der Generator legt die Wochen auf Ihre Kalenderdaten und die Gespräche auf Tage, an denen beide da sind.</p>
+      </div>
+      <ol class="zd-schritte">
+        <li class="zd-schritt">
+          <h3>Wer fängt an?</h3>
+          <p>Rolle, Startdatum, Wochenstunden, Arbeitstage und Vorerfahrung.</p>
+        </li>
+        <li class="zd-schritt">
+          <h3>Wer begleitet?</h3>
+          <p>Einarbeitende Person, Vertretung, wer die Gespräche führt – und an welchen Tagen sich die Dienste überschneiden.</p>
+        </li>
+        <li class="zd-schritt">
+          <h3>Ihr Plan</h3>
+          <p>Zeitleiste mit Daten, Gesprächstermine, Checkliste „Vor Tag 1“ – sofort sichtbar.</p>
+        </li>
+      </ol>
+      <div class="zd-split zd-mt-8">
+        <div class="zd-stack">
+          <h3>Das erhalten Sie</h3>
+          <ul class="zd-checkliste">
+            <li><b>Sofort:</b> Zeitleiste mit Wochenthemen und Daten, Gesprächstermine und die Checkliste „Vor Tag 1“.</li>
+            <li><b>Wochenziele:</b> je Woche Lernziele, Methode und woran Sie erkennen, dass es sitzt.</li>
+            <li><b>Kompetenzmatrix-Vorlage</b> zum Abhaken: gezeigt, unter Aufsicht, sitzt sicher.</li>
+            <li><b>Druckfassung als PDF</b> – Ihre Checkliste zur Einarbeitung neuer Mitarbeiter, mit Unterschriftenliste für die Pflichtunterweisungen und Freigabe am Ende.</li>
+          </ul>
+        </div>
+        <p class="zd-hinweis zd-hinweis--info">Die Planlänge ist ein Vorschlag aus Rolle, Vorerfahrung und Wochenstunden. Sie können sie im Ergebnis ändern. Welche Unterweisungen für die Rolle gelten, legen Sie nach Ihrem QM fest.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3b WAS GEHÖRT IN EINEN EINARBEITUNGSPLAN -->
+  <section class="zd-sektion zd-sektion--weiss">
+    <div class="zd-container">
+      <div class="zd-sektion-kopf">
+        <span class="zd-eyebrow">Einarbeitungskonzept für die Zahnarztpraxis</span>
+        <h2>Was gehört in einen Einarbeitungsplan?</h2>
+        <p>Eine Vorlage aus dem Internet listet Themen. Damit die Einarbeitung neuer Mitarbeiter in der Zahnarztpraxis wirklich trägt, braucht der Plan 6 Bausteine – genau die legt der Generator für Sie an.</p>
+      </div>
+      <div class="zd-grid zd-grid--3">
+        <div class="zd-karte zd-stack"><h3 class="zd-h4">1. Ziele je Woche</h3><p>Nicht „mitlaufen“, sondern konkret: Was soll die neue ZFA am Ende jeder Woche selbst können?</p></div>
+        <div class="zd-karte zd-stack"><h3 class="zd-h4">2. Pat:in und Vertretung</h3><p>Eine Person ist für die Einarbeitung zuständig, eine zweite springt ein – mit gemeinsamen Diensttagen.</p></div>
+        <div class="zd-karte zd-stack"><h3 class="zd-h4">3. Pflichtunterweisungen</h3><p>Unterweisungen und Datenschutzbelehrung vor dem ersten Patientenkontakt, mit Unterschrift.</p></div>
+        <div class="zd-karte zd-stack"><h3 class="zd-h4">4. Feste Gespräche</h3><p>Nach Woche 1, zur Halbzeit und zum Abschluss – mit Datum, nicht „wenn mal Zeit ist“.</p></div>
+        <div class="zd-karte zd-stack"><h3 class="zd-h4">5. Kompetenzmatrix</h3><p>Je Lernziel 3 Stufen: gezeigt, unter Aufsicht, sitzt sicher. So sehen Sie, was noch fehlt.</p></div>
+        <div class="zd-karte zd-stack"><h3 class="zd-h4">6. Freigabe</h3><p>Am Ende steht eine Entscheidung: eigenständige Arbeit oder Verlängerung mit Frist.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 EMOTIONAL -->
+  <section class="zd-sektion">
+    <div class="zd-container zd-container--schmal zd-stack zd-stack--weit">
+      <div class="zd-sektion-kopf zd-mb-6">
+        <span class="zd-eyebrow">Kennen Sie das?</span>
+        <h2>Ihre erfahrenste Kraft arbeitet ein – und ihre eigene Arbeit bleibt liegen</h2>
+      </div>
+      <ul class="zd-checkliste">
+        <li>Die Neue fragt bei jedem Anruf nach, weil niemand festgelegt hat, wann sie es allein macht.</li>
+        <li>In Teilzeit treffen sich Neue und Einarbeitende nur an zwei Tagen – und genau dann ist viel los.</li>
+        <li>Ob die Unterweisungen vor dem ersten Einsatz stattgefunden haben, weiß im Zweifel nur eine Person.</li>
+        <li>Nach der Probezeit merken Sie, dass Grundlagen nie gezeigt wurden.</li>
+      </ul>
+      <figure class="zd-zitat">
+        <blockquote>„Unser Team muss immer erinnert werden – an Aufgaben, Schulungen, Termine. Sonst vergessen die das.“</blockquote>
+        <figcaption>Das hören wir von Praxisinhabern immer wieder.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 5 UND DANACH -->
+  <section class="zd-sektion zd-sektion--weiss">
+    <div class="zd-container">
+      <div class="zd-sektion-kopf">
+        <span class="zd-eyebrow">Und danach?</span>
+        <h2>Erst planen, dann laufen lassen</h2>
+        <p>Der Plan zeigt, was wann dran ist. Damit er nicht in der Schublade landet, braucht er jemanden, der nachhält – oder ein System.</p>
+      </div>
+      <ol class="zd-schritte" style="--zd-schritte-spalten: 2;">
+        <li class="zd-schritt">
+          <h3>Heute: Ihr Einarbeitungsplan</h3>
+          <p>Zeitleiste, Wochenziele, Gesprächstermine, Kompetenzmatrix und Unterschriftenliste für die Pflichtunterweisungen.</p>
+        </li>
+        <li class="zd-schritt">
+          <h3>Mit zenday: Einarbeitung ohne Hinterherlaufen</h3>
+          <p>Die Einarbeitung läuft als Aufgaben mit Verantwortlicher, Vertretung und Frist. Schulungen und Unterweisungen werden digital unterschrieben. Anleitungen findet die neue Kraft selbst – auch über Ask AI. Offene Punkte werden sichtbar, erinnert und eskaliert.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 6 BEWEIS + FAQ -->
+  <section class="zd-sektion">
+    <div class="zd-container">
+      <div class="zd-sektion-kopf zd-sektion-kopf--mitte">
+        <span class="zd-eyebrow">Von zenday</span>
+        <h2>Speziell für Zahnarztpraxen entwickelt</h2>
+      </div>
+      <div class="zd-grid zd-grid--3">
+        <div class="zd-kennzahl zd-mitte"><span class="zd-kennzahl__wert">200+</span><span class="zd-kennzahl__label">Praxisstandorte arbeiten mit zenday</span></div>
+        <div class="zd-kennzahl zd-mitte"><span class="zd-kennzahl__wert">2.000+</span><span class="zd-kennzahl__label">Nutzerinnen und Nutzer in Praxisteams</span></div>
+        <div class="zd-kennzahl zd-mitte"><span class="zd-kennzahl__wert">4–6</span><span class="zd-kennzahl__label">Wochen bis zum aufgebauten QM</span></div>
+      </div>
+
+      <div class="zd-container--schmal zd-mt-8" style="margin-inline: auto; padding: 0;">
+        <h3 class="zd-mb-6">Fragen und Antworten</h3>
+        <div class="zd-faq">
+          <details><summary>Ist die Einarbeitungsplan-Vorlage kostenlos?</summary><p>Ja. Plan, Wochenziele, Kompetenzmatrix und Druckfassung sind kostenlos.</p></details>
+          <details><summary>Gibt es den Einarbeitungsplan als Word- oder Excel-Vorlage?</summary><p>Der Generator füllt die Vorlage direkt mit Ihren Daten: Wochen, Kalenderdaten, Namen und Gesprächstermine. Sie erhalten den fertigen Plan als PDF zum Drucken und als Text zum Kopieren, etwa in Word oder eine E-Mail.</p></details>
+          <details><summary>Muss ich mich anmelden?</summary><p>Nein. Zeitleiste, Gesprächstermine und die Checkliste „Vor Tag 1“ sehen Sie direkt. Nur für Wochenziele, Kompetenzmatrix und Druckfassung fragen wir einmal nach Ihren Kontaktdaten.</p></details>
+          <details><summary>Wie lange dauert die Einarbeitung einer ZFA?</summary><p>Der Generator schlägt 4 Wochen für erfahrene Kräfte und 6 Wochen für Berufsanfänger:innen und Quereinsteiger:innen vor. Bei weniger als 25 Wochenstunden kommen 2 Wochen dazu. Das ist eine Planungsregel, keine Vorgabe – Sie können die Länge im Ergebnis auf 4 bis 10 Wochen ändern.</p></details>
+          <details><summary>Wie arbeite ich Quereinsteiger:innen in der Zahnarztpraxis ein?</summary><p>Wählen Sie „Quereinstieg“. Der Plan startet mit Zeigen und Mitlaufen, plant mehr Wochen unter Anleitung ein und setzt die Pflichtunterweisungen vor den ersten Patientenkontakt. Für den Empfang finden Sie im <a href="https://www.zen-day.ai/ebooks/einarbeitung-empfang/">6-Wochen-Einarbeitungsplan Empfang</a> zusätzlich ein Glossar und Gesprächsleitfäden.</p></details>
+          <details><summary>Welche Pflichtunterweisungen sind enthalten?</summary><p>Der Plan setzt die Unterweisungen und die Datenschutzbelehrung in Woche 1, vor den ersten Patientenkontakt. Welche davon für die Rolle gelten, legen Sie nach Ihrem QM fest. Inhalte und Rechtsgrundlagen finden Sie im E-Book <a href="https://www.zen-day.ai/ebooks/pflichtunterweisungen/">Die 6 Pflichtunterweisungen in der Zahnarztpraxis</a>.</p></details>
+          <details><summary>Was passiert mit meinen Eingaben?</summary><p>Ihre Eingaben bleiben in Ihrem Browser. Wenn Sie den Plan freischalten, senden wir Ihre Kontaktdaten und einige Eckdaten (Rolle, Planlänge, Startmonat). Namen der neuen Kollegin und der Einarbeitenden werden nicht übertragen. Details in der <a href="https://www.zen-day.ai/datenschutz" target="_blank" rel="noopener">Datenschutzerklärung</a>.</p></details>
+          <details><summary>Sie suchen den ausführlichen Plan für den Empfang?</summary><p>Dann passt der <a href="https://www.zen-day.ai/ebooks/einarbeitung-empfang/">6-Wochen-Einarbeitungsplan Empfang</a> mit Telefonleitfäden, Rollenspielen und Abschlussprüfung.</p></details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABSCHLUSS-CTA -->
+  <section class="zd-sektion zd-sektion--dunkel">
+    <div class="zd-container zd-container--schmal zd-mitte zd-stack">
+      <h2>Ihr Einarbeitungsplan für neue Mitarbeiter – in 5 Minuten erstellt.</h2>
+      <p>Rolle und Startdatum eintragen, Einarbeitende festlegen. Danach wissen alle, was in welcher Woche dran ist.</p>
+      <div class="zd-reihe zd-reihe--mitte zd-reihe--stapeln"><button type="button" class="zd-btn zd-btn--primaer zd-btn--gross js-start">Einarbeitungsplan erstellen</button></div>
+    </div>
+  </section>
+</div>
+
+<!-- ======================= APP ======================= -->
+<div class="nr-app" id="app" hidden>
+  <div class="zd-container zd-container--schmal zd-stack zd-stack--weit">
+
+    <ol class="nr-schrittleiste" id="schrittleiste" aria-label="Fortschritt">
+      <li data-schritt="1"><span>1 Wer fängt an</span></li>
+      <li data-schritt="2"><span>2 Wer begleitet</span></li>
+      <li data-schritt="3"><span>3 Ihr Plan</span></li>
+    </ol>
+
+    <!-- SCHRITT 1 -->
+    <section id="ansicht-1" class="zd-stack zd-stack--weit" hidden>
+      <div class="zd-stack">
+        <h2 class="nr-titel" tabindex="-1">Wer fängt an?</h2>
+        <p>Rolle, Start und Arbeitszeit bestimmen Länge und Inhalt des Plans.</p>
+      </div>
+
+      <div class="ep-block">
+        <fieldset>
+          <legend>Rolle<span class="zd-pflicht">*</span></legend>
+          <div class="ep-kacheln" id="rollen"></div>
+        </fieldset>
+      </div>
+
+      <div class="ep-block">
+        <div class="nr-felder nr-felder--2">
+          <div class="zd-feld"><label for="e-name">Vorname der neuen Kollegin oder des neuen Kollegen</label><input class="zd-input" id="e-name" autocomplete="off" maxlength="40" placeholder="z. B. Lena"><span class="zd-feld__hilfe">Optional, erscheint nur im Plan.</span></div>
+          <div class="zd-feld"><label for="e-start">Erster Arbeitstag<span class="zd-pflicht">*</span></label><input class="zd-input" id="e-start" type="date"></div>
+          <div class="zd-feld"><label for="e-stunden">Wochenstunden<span class="zd-pflicht">*</span></label><input class="zd-input" id="e-stunden" type="number" inputmode="numeric" min="4" max="45" step="1" placeholder="z. B. 30"></div>
+        </div>
+        <fieldset>
+          <legend>Arbeitstage<span class="zd-pflicht">*</span></legend>
+          <div class="ep-tage" id="tage-neu"></div>
+        </fieldset>
+      </div>
+
+      <div class="ep-block">
+        <fieldset>
+          <legend>Vorerfahrung<span class="zd-pflicht">*</span></legend>
+          <div class="ep-kacheln" id="erfahrung"></div>
+        </fieldset>
+      </div>
+
+      <p class="zd-feld__fehler nr-fehler" id="s1-fehler" role="alert" hidden></p>
+      <div class="nr-navi">
+        <button type="button" class="zd-btn zd-btn--link" id="s1-zurueck">← Zur Übersicht</button>
+        <button type="button" class="zd-btn zd-btn--primaer" id="s1-weiter">Weiter</button>
+      </div>
+    </section>
+
+    <!-- SCHRITT 2 -->
+    <section id="ansicht-2" class="zd-stack zd-stack--weit" hidden>
+      <div class="zd-stack">
+        <h2 class="nr-titel" tabindex="-1">Wer begleitet die Einarbeitung?</h2>
+        <p>Gespräche und Übungen legt der Plan auf Tage, an denen beide im Dienst sind.</p>
+      </div>
+
+      <div class="ep-block">
+        <div class="nr-felder nr-felder--2">
+          <div class="zd-feld"><label for="e-pate">Einarbeitende Person (Pat:in)</label><input class="zd-input" id="e-pate" autocomplete="off" maxlength="40" placeholder="z. B. Sabine"></div>
+          <div class="zd-feld"><label for="e-vertretung">Vertretung</label><input class="zd-input" id="e-vertretung" autocomplete="off" maxlength="40" placeholder="z. B. Jana"></div>
+          <div class="zd-feld"><label for="e-leitung">Führt die Gespräche</label><input class="zd-input" id="e-leitung" autocomplete="off" maxlength="40" placeholder="z. B. Praxismanagerin"></div>
+        </div>
+        <p class="zd-klein zd-leise">Namen sind optional und erscheinen nur in Ihrem Plan.</p>
+        <fieldset>
+          <legend>An welchen Tagen arbeitet die einarbeitende Person?<span class="zd-pflicht">*</span></legend>
+          <div class="ep-tage" id="tage-pate"></div>
+        </fieldset>
+        <p class="zd-hinweis zd-hinweis--info" id="ueberschneidung" aria-live="polite"></p>
+      </div>
+
+      <div class="ep-block">
+        <fieldset>
+          <legend>Das gibt es in Ihrer Praxis</legend>
+          <div class="ep-checks" id="extras"></div>
+        </fieldset>
+      </div>
+
+      <p class="zd-feld__fehler nr-fehler" id="s2-fehler" role="alert" hidden></p>
+      <div class="nr-navi">
+        <button type="button" class="zd-btn zd-btn--link" id="s2-zurueck">← Zurück</button>
+        <button type="button" class="zd-btn zd-btn--primaer" id="s2-weiter">Plan erstellen</button>
+      </div>
+    </section>
+
+    <!-- ERGEBNIS -->
+    <section id="ansicht-3" class="zd-stack zd-stack--weit" hidden>
+      <div class="zd-stack">
+        <span class="zd-badge zd-badge--tuerkis" id="ergebnis-rolle">Einarbeitung</span>
+        <h2 class="nr-titel" id="ergebnis-titel" tabindex="-1">…</h2>
+        <p class="zd-lead" id="ergebnis-text"></p>
+      </div>
+      <p class="zd-hinweis zd-hinweis--info" id="beispiel-hinweis" hidden>Das ist ein Beispielplan mit erfundenen Angaben. <button type="button" class="zd-btn zd-btn--link js-eigener" style="min-height:0">Eigenen Plan erstellen →</button></p>
+
+      <div class="nr-kennzahlen">
+        <div class="zd-kennzahl"><span class="zd-kennzahl__wert" id="kz-wochen">0</span><span class="zd-kennzahl__label">Wochen Einarbeitung</span></div>
+        <div class="zd-kennzahl"><span class="zd-kennzahl__wert" id="kz-start">–</span><span class="zd-kennzahl__label">Erster Arbeitstag</span></div>
+        <div class="zd-kennzahl"><span class="zd-kennzahl__wert" id="kz-ende">–</span><span class="zd-kennzahl__label">Abschluss­gespräch</span></div>
+        <div class="zd-kennzahl"><span class="zd-kennzahl__wert" id="kz-tage">0</span><span class="zd-kennzahl__label">gemeinsame Tage pro Woche</span></div>
+      </div>
+
+      <div class="ep-dauer">
+        <label for="e-dauer">Planlänge</label>
+        <select class="zd-select" id="e-dauer"></select>
+        <p id="dauer-grund"></p>
+      </div>
+      <p class="zd-hinweis zd-hinweis--warnung" id="warnung" hidden></p>
+
+      <div class="zd-karte zd-stack">
+        <h3 class="zd-h4">Ihre Zeitleiste</h3>
+        <ol class="ep-leiste" id="leiste"></ol>
+        <div class="ep-legende" aria-hidden="true">
+          <span><i data-phase="1"></i>Zeigen &amp; mitlaufen</span>
+          <span><i data-phase="2"></i>Mitmachen unter Anleitung</span>
+          <span><i data-phase="3"></i>Selbst machen, Pat:in prüft</span>
+          <span><i data-phase="4"></i>Allein, Ansprechpartner erreichbar</span>
+        </div>
+      </div>
+
+      <div class="zd-split">
+        <div class="zd-karte zd-stack">
+          <h3 class="zd-h4">Gespräche</h3>
+          <ul class="ep-termine" id="termine"></ul>
+        </div>
+        <div class="zd-karte zd-stack">
+          <h3 class="zd-h4" id="vor-titel">Vor Tag 1</h3>
+          <ul class="zd-checkliste" id="vorher"></ul>
+        </div>
+      </div>
+
+      <div class="zd-stack">
+        <h3>Wochenziele</h3>
+        <ol class="ep-wochen" id="wochen"></ol>
+      </div>
+
+      <!-- LEAD-GATE -->
+      <div class="zd-formular-box" id="report-box">
+        <h3>Wochenziele und Druckfassung freischalten</h3>
+        <p>Sie erhalten zu jeder Woche die <b>Lernziele und den Nachweis</b>, die <b>Kompetenzmatrix</b> zum Abhaken und den kompletten Plan als <b>Druckfassung</b> mit Unterschriftenliste für die Pflichtunterweisungen.</p>
+        <form class="zd-formular" id="lead-form" novalidate>
+          <div class="zd-grid zd-grid--2">
+            <div class="zd-feld"><label for="f-vorname">Ihr Vorname<span class="zd-pflicht">*</span></label><input class="zd-input" id="f-vorname" name="vorname" autocomplete="given-name" required></div>
+            <div class="zd-feld">
+              <label for="f-rolle">Ihre Rolle<span class="zd-pflicht">*</span></label>
+              <select class="zd-select" id="f-rolle" name="rolle" required>
+                <option value="">Bitte wählen</option>
+                <option value="Praxisinhaber/in">Praxisinhaber:in</option>
+                <option value="Praxismanager/in">Praxismanager:in</option>
+                <option value="QM-Beauftragte/r">QM-Beauftragte:r</option>
+                <option value="Empfang/Assistenz">Empfang/Assistenz</option>
+                <option value="Andere">Andere</option>
+              </select>
+            </div>
+          </div>
+          <div class="zd-feld"><label for="f-praxis">Name der Praxis</label><input class="zd-input" id="f-praxis" name="praxis" autocomplete="organization"><span class="zd-feld__hilfe">Erscheint im Kopf Ihres Plans.</span></div>
+          <div class="zd-grid zd-grid--2">
+            <div class="zd-feld">
+              <label for="f-email">E-Mail<span class="zd-pflicht">*</span></label>
+              <input class="zd-input" id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required>
+            </div>
+            <div class="zd-feld">
+              <label for="f-telefon">Telefon<span class="zd-pflicht">*</span></label>
+              <input class="zd-input" id="f-telefon" name="telefon" type="tel" autocomplete="tel" inputmode="tel" pattern="[0-9+\(\)\/ \-]{6,}" required>
+              <span class="zd-feld__hilfe">Für eine kurze Rückfrage zu Ihrem Plan.</span>
+            </div>
+          </div>
+          <div aria-hidden="true">
+            <label class="zd-sr-only" for="f-website">Website</label>
+            <input class="zd-sr-only" id="f-website" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <input type="hidden" name="ebook" value="einarbeitungsplan-zahnarztpraxis">
+          <input type="hidden" name="persona" value="inhaber-praxismanagement">
+          <input type="hidden" name="quelle" value="website-organisch">
+          <input type="hidden" name="utm_source">
+          <input type="hidden" name="utm_medium">
+          <input type="hidden" name="utm_campaign">
+          <input type="hidden" name="utm_content">
+          <label class="zd-check">
+            <input type="checkbox" name="consent" value="ja">
+            <span>Ja, ich möchte weitere Praxis-Tipps von zenday per E-Mail erhalten. Abmeldung jederzeit möglich.</span>
+          </label>
+          <button type="submit" class="zd-btn zd-btn--primaer zd-btn--voll" id="btn-senden">Plan freischalten</button>
+          <p class="zd-feld__fehler" id="form-error" role="alert" hidden>Das hat leider nicht geklappt. Bitte versuchen Sie es erneut oder schreiben Sie an support@zen-day.de.</p>
+          <p class="nr-hinweis-klein">Kostenlos. Namen aus Ihrem Plan werden nicht übertragen. Wir melden uns ggf. kurz telefonisch. Mehr in der <a href="https://www.zen-day.ai/datenschutz" target="_blank" rel="noopener">Datenschutzerklärung</a>.</p>
+        </form>
+      </div>
+
+      <div class="zd-stack zd-stack--weit" id="danke" hidden>
+        <p class="zd-hinweis zd-hinweis--erfolg" id="danke-hinweis" role="status"></p>
+        <div class="zd-karte zd-stack">
+          <h3 class="zd-h4">Ihre Unterlagen</h3>
+          <div class="nr-aktionen">
+            <button type="button" class="zd-btn zd-btn--sekundaer" id="btn-drucken">Drucken oder als PDF speichern</button>
+            <button type="button" class="zd-btn zd-btn--sekundaer" id="btn-kopieren">Als Text kopieren</button>
+          </div>
+          <p class="zd-klein zd-leise" id="aktion-status" role="status"></p>
+          <details class="nr-details"><summary>Kompetenzmatrix ansehen</summary><div id="matrix-vorschau"></div></details>
+        </div>
+      </div>
+
+      <div class="zd-karte zd-karte--akzent zd-stack">
+        <h3>Lassen Sie den Plan im Alltag laufen</h3>
+        <p>In zenday wird die Einarbeitung zu Aufgaben mit Verantwortlicher, Vertretung und Frist. Schulungen und Unterweisungen werden digital unterschrieben, Anleitungen findet die neue Kraft selbst – auch über Ask AI. Offene Punkte werden sichtbar, erinnert und eskaliert, ohne dass Sie nachfragen müssen.</p>
+        <div><a class="zd-btn zd-btn--primaer js-demo" href="https://calendly.com/digitalesqm/demo-praesentation" target="_blank" rel="noopener">15-Minuten-Demo buchen</a></div>
+        <p class="zd-klein zd-leise">In der Demo zeigen wir Ihnen an Ihrem Plan, wie zenday die Einarbeitung nachhält.</p>
+      </div>
+
+      <div class="nr-navi">
+        <button type="button" class="zd-btn zd-btn--link" id="btn-aendern">← Eingaben ändern</button>
+        <button type="button" class="zd-btn zd-btn--link" id="btn-neu">Neu beginnen</button>
+      </div>
+      <p class="nr-hinweis-klein">Der Plan ist eine Arbeitshilfe zur Organisation der Einarbeitung, keine Rechtsberatung. Inhalte an Ihre Praxis, Ihr QM und Ihre Arbeitsanweisungen anpassen.</p>
+    </section>
+  </div>
+</div>
+
+<!-- Druckfassung (wird nach dem Freischalten befüllt) -->
+<div class="nr-druck" id="druck" aria-hidden="true"></div>
+</main>
+
+<footer class="zd-footer">
+  <div class="zd-container">
+    <a class="zd-wortmarke" href="https://www.zen-day.ai/"><b>zen</b><span>day</span></a>
+    <p class="zd-mt-4">Digitales QM speziell für Zahnarztpraxen. Ventria GmbH, Malkastenstraße 8, 40211 Düsseldorf.</p>
+    <div class="zd-footer__unten">
+      <span>© 2026 Ventria GmbH</span>
+      <ul class="zd-footer__social" aria-label="zenday in sozialen Netzwerken">
+        <li><a href="https://www.instagram.com/zenday.software/" target="_blank" rel="noopener" aria-label="zenday auf Instagram"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg></a></li>
+        <li><a href="https://www.youtube.com/channel/UCzG-8JCvCIP1Ikm0UA80Biw" target="_blank" rel="noopener" aria-label="zenday auf YouTube"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4a2.5 2.5 0 0 0-1.8 1.8A26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15V9l5.2 3z"/></svg></a></li>
+        <li><a href="https://www.linkedin.com/company/zenday-software/" target="_blank" rel="noopener" aria-label="zenday auf LinkedIn"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M20 3H4a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1V4a1 1 0 0 0-1-1zM8.3 18H5.7V9.8h2.6zM7 8.7a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zM18.3 18h-2.6v-4c0-1 0-2.2-1.3-2.2s-1.6 1-1.6 2.1V18h-2.6V9.8h2.5v1.1a2.7 2.7 0 0 1 2.4-1.3c2.6 0 3.2 1.7 3.2 3.9z"/></svg></a></li>
+      </ul>
+      <ul class="zd-footer__links">
+        <li><a href="https://www.zen-day.ai/impressum" target="_blank" rel="noopener">Impressum</a></li>
+        <li><a href="https://www.zen-day.ai/datenschutz" target="_blank" rel="noopener">Datenschutz</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<div class="zd-cta-leiste" id="cta-leiste"><button type="button" class="zd-btn zd-btn--primaer js-start">Einarbeitungsplan erstellen</button></div>
+
+<script src="/zenday.js?v=0.7.0" defer></script>
+<script>
+(function () {
+  /* ===================== KONFIGURATION ===================== */
+  // Zapier-Workflow „zenday-landingpage-leads“ (Catch Hook → Sheet „FB Leads“ → Slack #leads), wie Nachhalte-Rechner und Maßnahmenplan
+  var FORM_ENDPOINT = 'https://hooks.zapier.com/hooks/catch/5504389/C5lwaBt49fBLCqbw/';
+  var SLUG = 'einarbeitungsplan-zahnarztpraxis';
+  // Außerhalb von zen-day.ai (z. B. Vorschau) wird nichts gesendet; die Freischaltung erfolgt mit Hinweis.
+  var LIVE = /(^|\.)zen-day\.ai$/.test(location.hostname);
+
+  /* ===================== INHALT ===================== */
+  var TAGE = [{ id: 1, k: 'Mo' }, { id: 2, k: 'Di' }, { id: 3, k: 'Mi' }, { id: 4, k: 'Do' }, { id: 5, k: 'Fr' }, { id: 6, k: 'Sa' }];
+  var WT = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
+
+  var ERFAHRUNG = [
+    { id: 'erfahren', name: 'Erfahren in der Rolle', info: 'Kennt die Arbeit, neu in Ihrer Praxis', wochen: 4 },
+    { id: 'neu', name: 'Neu im Beruf', info: 'Ausbildung gerade abgeschlossen', wochen: 6 },
+    { id: 'quer', name: 'Quereinstieg', info: 'Ohne zahnmedizinische Ausbildung', wochen: 6 }
+  ];
+
+  var EXTRAS = [
+    { id: 'roe', name: 'Röntgen in der Praxis' },
+    { id: 'aufb', name: 'Die neue Kraft soll Medizinprodukte aufbereiten' },
+    { id: 'schicht', name: 'Früh- und Spätdienst bzw. Übergaben zwischen Teilzeitkräften' }
+  ];
+
+  // 6 Module je Rolle; Lernziele aus den QM-Vorlagen Empfang (CL-, PAT-, AUS-, TB-) bzw. den E-Books Assistenz und Pflichtunterweisungen
+  var UNTERWEISUNG = 'Pflichtunterweisungen und Datenschutzbelehrung vor dem ersten Patientenkontakt – mit Unterschrift';
+  var ROLLEN = [
+    { id: 'empfang', name: 'Empfang / Verwaltung', info: 'Tresen, Telefon, Termine', kurz: 'Empfang',
+      module: [
+        { titel: 'Ankommen & Tagesstart', ziele: [UNTERWEISUNG, 'Rundgang: Notfallplan, Notfallausstattung und Fluchtwege kennen', 'Im Praxisverwaltungssystem anmelden, Tagesliste lesen, Patientenstatus setzen', 'Tagesstart am Empfang mitmachen (Checkliste CL-01)'], nachweis: 'Unterschriftenliste Unterweisungen, CL-01 einmal gemeinsam abgehakt' },
+        { titel: 'Patientenaufnahme & Telefon', ziele: ['Check-in und Check-out nach Praxisstandard (CL-03, CL-04)', 'Neupatienten aufnehmen: Stammdaten, Anamnese, Einwilligungen (PAT-01)', 'Telefonleitfaden und Rückrufnotiz anwenden', 'Schmerzanruf erkennen und sofort ans Behandlerteam geben (CL-06)'], nachweis: '5 Check-ins und 10 Anrufe unter Aufsicht, Pat:in zeichnet ab' },
+        { titel: 'Termine, Bestätigung, Absagen', ziele: ['Terminarten und Zeitbedarf Ihrer Praxis kennen', 'Terminbestätigung für die Folgetage durchführen (CL-07)', 'Absage und No-Show nach Praxisregel bearbeiten und dokumentieren (CL-08)', 'Freie Termine über die Warteliste nachbesetzen'], nachweis: 'Eine Tageskontrolle Terminbestätigung allein, Pat:in prüft' },
+        { titel: 'Schwierige Situationen', ziele: ['Verzögerungen ansprechen, bevor Patienten nachfragen', 'Beschwerden annehmen, einstufen und weitergeben', 'Auskunft am Telefon: was der Empfang sagen darf und was nicht', 'Diskretion am Tresen: keine Patientendaten im Sichtbereich'], nachweis: 'Gespräch mit der Pat:in über 2 echte Situationen der Woche' },
+        { titel: 'Störungen & Übergaben', ziele: ['Ablauf bei Ausfall von Praxissoftware, Telefon oder Internet kennen (CL-09)', 'Tagesabschluss am Empfang (CL-02)', 'Übergabe an die nächste Schicht: offene Rückrufe, Aufgaben, Besonderheiten', 'Notfall am Empfang einmal durchsprechen'], nachweis: 'Tagesabschluss allein, Pat:in prüft am Folgetag' },
+        { titel: 'Eigene Schicht & Freigabe', ziele: ['Ganze Schicht allein, Ansprechpartner erreichbar', 'Wochenplanung des Empfangs kennen (CL-10)', 'Offene Punkte der Kompetenzmatrix nachholen', 'Abschlussgespräch: Freigabe oder Verlängerung mit Frist'], nachweis: 'Kompetenzmatrix vollständig, Freigabe unterschrieben' }
+      ] },
+    { id: 'assistenz', name: 'Stuhlassistenz', info: 'Behandlungszimmer, Assistenz am Stuhl', kurz: 'Stuhlassistenz',
+      module: [
+        { titel: 'Ankommen & Hygiene', ziele: [UNTERWEISUNG, 'Hygieneplan der Praxis, Händehygiene und Schutzausrüstung', 'Rundgang: Notfallplan, Notfallausstattung, Fluchtwege', 'Zimmervorbereitung bei der Pat:in mitlaufen'], nachweis: 'Unterschriftenliste Unterweisungen, Hygieneplan gelesen und unterschrieben' },
+        { titel: 'Zimmer & Patientenaufruf', ziele: ['Behandlungszimmer vor- und nachbereiten nach Hygieneplan', 'Patientenaufruf und Begleitung ins Zimmer', 'Instrumente und Materialien für die häufigsten Behandlungen Ihrer Praxis kennen', 'Einweisung in die Geräte am Arbeitsplatz'], nachweis: 'Zimmer 3-mal selbst vorbereitet, Pat:in prüft' },
+        { titel: 'Assistenz am Stuhl', ziele: ['Bei den häufigsten Behandlungsarten assistieren', 'Absaugen und Halten, Instrumente anreichen in der Reihenfolge Ihrer Behandler:innen', 'Einträge und Dokumentation nach Praxisregel', 'Übergabe am Empfang: Folgetermin und Hinweise'], nachweis: 'Je Behandlungsart eine Assistenz unter Aufsicht, Behandler:in zeichnet ab' },
+        { titel: 'Material & Abläufe', ziele: ['Materialbestand und Bestellweg der Praxis kennen', 'Chargendokumentation und Tagesabschluss im Zimmer', 'Wer ist wofür zuständig: Zuständigkeiten im Team kennen', 'Fragen der Woche sammeln und mit der Pat:in klären'], nachweis: 'Tagesabschluss im Zimmer allein, Pat:in prüft' },
+        { titel: 'Notfall & Übergaben', ziele: ['Ablauf bei einem Notfall am Stuhl üben', 'Übergaben zwischen Behandlungstagen und Teilzeitkräften', 'Patientenfragen zu Folgeterminen beantworten', 'Grenzen kennen: was nur Behandler:innen entscheiden'], nachweis: 'Notfallablauf einmal gemeinsam geübt' },
+        { titel: 'Eigene Behandlungstage & Freigabe', ziele: ['Ganze Behandlungstage selbstständig assistieren', 'Offene Punkte der Kompetenzmatrix nachholen', 'Rückmeldung der Behandler:innen einholen', 'Abschlussgespräch: Freigabe oder Verlängerung mit Frist'], nachweis: 'Kompetenzmatrix vollständig, Freigabe unterschrieben' }
+      ] },
+    { id: 'prophylaxe', name: 'Prophylaxe', info: 'ZMP, DH oder ZFA mit Prophylaxe', kurz: 'Prophylaxe',
+      module: [
+        { titel: 'Ankommen & Hygiene', ziele: [UNTERWEISUNG, 'Hygieneplan der Praxis und Ablauf im Prophylaxezimmer', 'Rundgang: Notfallplan, Notfallausstattung, Fluchtwege', 'Praxisverwaltungssystem: Befunde und Dokumentation'], nachweis: 'Unterschriftenliste Unterweisungen' },
+        { titel: 'Prophylaxekonzept der Praxis', ziele: ['Ablauf der Prophylaxesitzung in Ihrer Praxis', 'Befundbögen und Indizes, die Ihre Praxis nutzt', 'Materialien und Pflegeprodukte der Praxis', 'Einweisung in die Geräte im Prophylaxezimmer'], nachweis: '2 Sitzungen bei der Pat:in begleitet' },
+        { titel: 'Sitzungen unter Begleitung', ziele: ['Erste eigene Patient:innen mit Rücksprache', 'Dokumentation und Leistungserfassung nach Praxisregel', 'Befunde an die Behandler:innen übergeben', 'Zeitplanung: Sitzungen im geplanten Zeitfenster'], nachweis: '3 Sitzungen, Pat:in prüft die Dokumentation' },
+        { titel: 'Recall & Patientengespräch', ziele: ['Recall-Intervall nach Freigabe durch Behandler:innen eintragen', 'Patientengespräch zu Mundhygiene und Folgeterminen', 'Fragen zu Selbstzahlerleistungen nach Praxisregel beantworten', 'Übergabe an den Empfang'], nachweis: 'Gespräch mit der Pat:in über 2 Patientengespräche' },
+        { titel: 'Eigener Terminplan & Notfall', ziele: ['Eigenen Terminplan mit dem Empfang abstimmen', 'Ablauf bei einem Notfall im Prophylaxezimmer üben', 'Absprachen mit den Behandler:innen: wann wird wer hinzugezogen', 'Offene Fragen der Woche klären'], nachweis: 'Notfallablauf einmal gemeinsam geübt' },
+        { titel: 'Eigene Sitzungen & Freigabe', ziele: ['Ganze Prophylaxetage selbstständig', 'Offene Punkte der Kompetenzmatrix nachholen', 'Rückmeldung der Behandler:innen einholen', 'Abschlussgespräch: Freigabe oder Verlängerung mit Frist'], nachweis: 'Kompetenzmatrix vollständig, Freigabe unterschrieben' }
+      ] }
+  ];
+  var FESTIGEN = { titel: 'Festigen', ziele: ['Gelerntes aus den Vorwochen selbstständig, Pat:in prüft stichprobenhaft', 'Offene Punkte der Kompetenzmatrix gezielt nachholen', 'Fragen der Woche sammeln und gemeinsam klären'], nachweis: 'Kompetenzmatrix: offene Punkte abgehakt' };
+  var PHASEN = { 1: 'Zeigen & mitlaufen', 2: 'Mitmachen unter Anleitung', 3: 'Selbst machen, Pat:in prüft', 4: 'Allein, Ansprechpartner erreichbar' };
+  var UNTERWEISUNGEN = ['Umgang mit Gefahrstoffen', 'Brandschutz', 'Strahlenschutz', 'Druckgeräte und Gasflaschen', 'Medizinprodukte', 'Arbeitsmedizinische Vorsorge und Impfungen', 'Datenschutz und Schweigepflicht'];
+
+  /* ===================== ZUSTAND ===================== */
+  var SPEICHER = 'zd-einarbeitungsplan-v1';
+  var FREI_KEY = 'zd-lead-frei:' + SLUG;
+  function leer() { return { rolle: '', name: '', start: '', stunden: '', tageNeu: [], erfahrung: '', pate: '', vertretung: '', leitung: '', tagePate: [], extras: [], dauer: 0, ansicht: 1, begonnen: false }; }
+  var zustand = leer();
+  var beispiel = false;
+  var gesendet = false;
+  var praxisName = '';
+
+  function laden() { try { var s = JSON.parse(localStorage.getItem(SPEICHER) || 'null'); if (s && s.tageNeu) zustand = s; } catch (e) {} }
+  function speichern() { if (beispiel) return; try { localStorage.setItem(SPEICHER, JSON.stringify(zustand)); } catch (e) {} }
+  function istFrei() { try { return localStorage.getItem(FREI_KEY) === '1'; } catch (e) { return false; } }
+  function merkeFrei() { try { localStorage.setItem(FREI_KEY, '1'); } catch (e) {} }
+  function $(id) { return document.getElementById(id); }
+  function esc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function finde(liste, id) { for (var i = 0; i < liste.length; i++) if (liste[i].id === id) return liste[i]; return null; }
+  function hat(liste, id) { return liste.indexOf(id) > -1; }
+
+  /* ===================== DATUM (immer lokal, nie UTC) ===================== */
+  function parseDatum(s) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ''); return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null; }
+  function plusTage(d, n) { return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); }
+  function kurz(d) { return ('0' + d.getDate()).slice(-2) + '.' + ('0' + (d.getMonth() + 1)).slice(-2) + '.'; }
+  function lang(d) { return kurz(d) + d.getFullYear(); }
+  function mitTag(d) { return WT[d.getDay()] + ' ' + lang(d); }
+  function heute() { var h = new Date(); return new Date(h.getFullYear(), h.getMonth(), h.getDate()); }
+  // Wochentag als 1 (Mo) … 6 (Sa), Sonntag 0
+  function wtag(d) { return d.getDay(); }
+
+  /* ===================== PLAN ===================== */
+  function vorschlag() {
+    var e = finde(ERFAHRUNG, zustand.erfahrung);
+    var w = e ? e.wochen : 6;
+    var st = parseFloat(zustand.stunden);
+    var teilzeit = st > 0 && st < 25;
+    return { wochen: w + (teilzeit ? 2 : 0), basis: w, teilzeit: teilzeit, erfahrung: e };
+  }
+
+  function modulFolge(n) {
+    // 4 Wochen: Module 2+3 und 4+5 zusammengelegt; mehr als 6: Festigen-Wochen vor der letzten
+    if (n === 4) return [[0], [1, 2], [3, 4], [5]];
+    var f = [[0], [1], [2], [3], [4]];
+    for (var i = 6; i < n; i++) f.push(['F']);
+    f.push([5]);
+    return f;
+  }
+
+  function phase(i, n) { if (i === 1) return 1; if (i <= Math.ceil(n / 2)) return 2; if (i < n) return 3; return 4; }
+
+  // letzter gemeinsamer Arbeitstag in der Woche, die an 'ab' beginnt (7 Tage); sonst letzter Arbeitstag der neuen Kraft; sonst Wochenmitte
+  function gespraechsTag(ab, tage, zuerst) {
+    var kandidaten = [];
+    for (var k = 0; k < 7; k++) { var d = plusTage(ab, k); if (hat(tage, wtag(d))) kandidaten.push(d); }
+    if (!kandidaten.length) return null;
+    return zuerst ? kandidaten[0] : kandidaten[kandidaten.length - 1];
+  }
+
+  function auswerten() {
+    var rolle = finde(ROLLEN, zustand.rolle) || ROLLEN[0];
+    var start = parseDatum(zustand.start) || heute();
+    var v = vorschlag();
+    var n = zustand.dauer || v.wochen;
+    var gemeinsam = zustand.tageNeu.filter(function (t) { return hat(zustand.tagePate, t); }).sort();
+    var gTage = gemeinsam.length ? gemeinsam : zustand.tageNeu.slice().sort();
+    var folge = modulFolge(n);
+    var wochen = folge.map(function (mods, idx) {
+      var i = idx + 1;
+      var ab = plusTage(start, idx * 7);
+      var inhalte = mods.map(function (m) { return m === 'F' ? FESTIGEN : rolle.module[m]; });
+      var titel = inhalte.map(function (x) { return x.titel; }).join(' + ');
+      var ziele = [], nachweise = [];
+      inhalte.forEach(function (x) { ziele = ziele.concat(x.ziele); nachweise.push(x.nachweis); });
+      // Zusatzziele aus den Praxis-Besonderheiten
+      if (mods[0] === 0) {
+        if (hat(zustand.extras, 'roe')) ziele.push('Strahlenschutz: Unterweisung vor dem ersten Einsatz; Aufgaben beim Röntgen nur mit den dafür nötigen Kenntnissen');
+      }
+      if (hat(mods, 1) || hat(mods, 3)) {
+        if (hat(zustand.extras, 'aufb') && rolle.id !== 'empfang' && hat(mods, 3)) ziele.push('Aufbereitung von Medizinprodukten nur nach Ihren Arbeitsanweisungen und nach Freigabe durch die Hygieneverantwortliche');
+      }
+      if (hat(mods, 4) && hat(zustand.extras, 'schicht')) ziele.push('Übergabe zwischen Früh- und Spätdienst bzw. Teilzeitkräften selbst durchführen');
+      return { nr: i, ab: ab, bis: plusTage(ab, 6), titel: titel, ziele: ziele, nachweis: nachweise.join('; '), phase: phase(i, n), festigen: mods[0] === 'F' };
+    });
+    // Gespräche
+    var mitte = Math.ceil(n / 2);
+    var termine = [
+      { titel: 'Begrüßung und Plan besprechen', datum: start, wer: zustand.leitung || 'Praxisleitung', woche: 1 },
+      { titel: 'Kurzes Gespräch nach Woche 1', datum: gespraechsTag(start, gTage, false), wer: (zustand.pate || 'Pat:in') + (zustand.leitung ? ' + ' + zustand.leitung : ''), woche: 1 },
+      { titel: 'Halbzeitgespräch', datum: gespraechsTag(plusTage(start, (mitte - 1) * 7), gTage, false), wer: (zustand.leitung || 'Praxisleitung') + ' + ' + (zustand.pate || 'Pat:in'), woche: mitte },
+      { titel: 'Abschlussgespräch: Freigabe oder Verlängerung', datum: gespraechsTag(plusTage(start, (n - 1) * 7), gTage, false), wer: (zustand.leitung || 'Praxisleitung') + ' + ' + (zustand.pate || 'Pat:in'), woche: n }
+    ];
+    termine.forEach(function (t) { if (!t.datum) t.datum = plusTage(start, (t.woche - 1) * 7 + 3); });
+    wochen.forEach(function (w) { w.gespraeche = termine.filter(function (t, k) { return k > 0 && t.woche === w.nr; }); });
+    var vorTag = plusTage(start, -7);
+    var vorher = [
+      'Arbeitsvertrag, Personalbogen und Dienstplan mit gemeinsamen Tagen fertig',
+      'Zugänge anlegen: Praxisverwaltungssystem, E-Mail, Telefon, Schlüssel bzw. Transponder',
+      'Arbeitskleidung und Spind bzw. Ablage bereit',
+      (zustand.pate || 'Die einarbeitende Person') + ' kennt den Plan und hat in Woche 1 feste Zeit dafür',
+      'Termine für die Pflichtunterweisungen in Woche 1 vereinbart',
+      'Team informiert: wer kommt, ab wann, wer einarbeitet'
+    ];
+    return { rolle: rolle, start: start, n: n, v: v, wochen: wochen, termine: termine, gemeinsam: gemeinsam, vorTag: vorTag, vorher: vorher };
+  }
+
+  /* ===================== ANSICHTEN ===================== */
+  function zeige(name) {
+    var landing = name === 'start';
+    $('ansicht-start').hidden = !landing;
+    $('app').hidden = landing;
+    [1, 2, 3].forEach(function (n) { $('ansicht-' + n).hidden = name !== n; });
+    $('cta-leiste').hidden = !landing;
+    document.body.classList.toggle('zd-mit-cta-leiste', landing);
+    document.querySelectorAll('.zd-header .js-start').forEach(function (b) { b.hidden = !landing; });
+    if (!landing) {
+      zustand.ansicht = name;
+      Array.prototype.forEach.call($('schrittleiste').children, function (li) {
+        var s = +li.getAttribute('data-schritt');
+        li.setAttribute('data-stand', s < name ? 'fertig' : (s === name ? 'aktiv' : 'offen'));
+        if (s === name) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current');
+      });
+      speichern();
+    }
+    window.scrollTo(0, 0);
+    if (!landing) { var t = $('ansicht-' + name).querySelector('.nr-titel'); if (t) t.focus({ preventScroll: true }); }
+  }
+  function startStatus() { $('btn-fortsetzen').hidden = !zustand.begonnen; }
+
+  function kacheln(liste, name, wert) {
+    return liste.map(function (x) {
+      return '<label><input type="radio" name="' + name + '" value="' + x.id + '"' + (wert === x.id ? ' checked' : '') + '><span>' + esc(x.name) + '<small>' + esc(x.info) + '</small></span></label>';
+    }).join('');
+  }
+  function tageHtml(name, werte) {
+    return TAGE.map(function (t) { return '<label><input type="checkbox" name="' + name + '" value="' + t.id + '"' + (hat(werte, t.id) ? ' checked' : '') + '><span>' + t.k + '</span></label>'; }).join('');
+  }
+
+  function schritt1Zeichnen() {
+    $('rollen').innerHTML = kacheln(ROLLEN, 'rolle', zustand.rolle);
+    $('erfahrung').innerHTML = kacheln(ERFAHRUNG, 'erfahrung', zustand.erfahrung);
+    $('tage-neu').innerHTML = tageHtml('tag-neu', zustand.tageNeu);
+    $('e-name').value = zustand.name; $('e-start').value = zustand.start; $('e-stunden').value = zustand.stunden;
+  }
+  function schritt2Zeichnen() {
+    $('tage-pate').innerHTML = tageHtml('tag-pate', zustand.tagePate);
+    $('extras').innerHTML = EXTRAS.map(function (x) { return '<label class="zd-check"><input type="checkbox" value="' + x.id + '"' + (hat(zustand.extras, x.id) ? ' checked' : '') + '><span>' + esc(x.name) + '</span></label>'; }).join('');
+    $('e-pate').value = zustand.pate; $('e-vertretung').value = zustand.vertretung; $('e-leitung').value = zustand.leitung;
+    ueberschneidung();
+  }
+  function tagNamen(t) { return t.map(function (x) { return finde(TAGE, x).k; }).join(', '); }
+  function ueberschneidung() {
+    var el = $('ueberschneidung');
+    if (!zustand.tagePate.length) { el.textContent = 'Wählen Sie die Arbeitstage der einarbeitenden Person – der Plan legt Gespräche auf gemeinsame Tage.'; el.className = 'zd-hinweis zd-hinweis--info'; return; }
+    var g = zustand.tageNeu.filter(function (t) { return hat(zustand.tagePate, t); }).sort();
+    if (!g.length) { el.textContent = 'Keine gemeinsamen Tage. Ohne Überschneidung findet Einarbeitung nur über Notizen statt – prüfen Sie den Dienstplan oder wählen Sie die Vertretung als einarbeitende Person.'; el.className = 'zd-hinweis zd-hinweis--warnung'; return; }
+    el.textContent = g.length + ' gemeinsame' + (g.length === 1 ? 'r Tag' : ' Tage') + ' pro Woche: ' + tagNamen(g) + '.' + (g.length < 2 ? ' Das ist knapp – planen Sie in Woche 1 möglichst zusätzliche gemeinsame Tage ein.' : '');
+    el.className = 'zd-hinweis ' + (g.length < 2 ? 'zd-hinweis--warnung' : 'zd-hinweis--info');
+  }
+
+  /* ---------- Ergebnis ---------- */
+  function ergebnisZeigen() {
+    var r = auswerten();
+    var frei = gesendet || istFrei();
+    $('beispiel-hinweis').hidden = !beispiel;
+    $('ergebnis-rolle').textContent = 'Einarbeitung ' + r.rolle.kurz;
+    $('ergebnis-titel').textContent = (zustand.name ? 'Einarbeitungsplan für ' + zustand.name : 'Ihr Einarbeitungsplan') + ': ' + r.n + ' Wochen';
+    $('ergebnis-text').textContent = 'Start ' + mitTag(r.start) + ', Abschlussgespräch ' + mitTag(r.termine[3].datum) + '. ' +
+      (zustand.pate ? zustand.pate + ' arbeitet ein' + (zustand.vertretung ? ', ' + zustand.vertretung + ' vertritt' : '') + '.' : 'Legen Sie fest, wer einarbeitet – der Plan funktioniert nur mit einer zuständigen Person.');
+    $('kz-wochen').textContent = r.n;
+    $('kz-start').textContent = lang(r.start);
+    $('kz-ende').textContent = lang(r.termine[3].datum);
+    $('kz-tage').textContent = r.gemeinsam.length;
+
+    var opts = [4, 6, 8, 10];
+    $('e-dauer').innerHTML = opts.map(function (w) { return '<option value="' + w + '"' + (w === r.n ? ' selected' : '') + '>' + w + ' Wochen' + (w === r.v.wochen ? ' (Vorschlag)' : '') + '</option>'; }).join('');
+    $('dauer-grund').textContent = 'Vorschlag ' + r.v.wochen + ' Wochen: ' + r.v.basis + ' Wochen für „' + (r.v.erfahrung ? r.v.erfahrung.name : '–') + '“' + (r.v.teilzeit ? ', plus 2 Wochen bei unter 25 Wochenstunden' : '') + '.';
+
+    var warn = [];
+    if (!r.gemeinsam.length) warn.push('Die einarbeitende Person und die neue Kraft haben keinen gemeinsamen Arbeitstag. Die Gesprächstermine liegen deshalb auf Arbeitstagen der neuen Kraft – bitte im Dienstplan prüfen.');
+    else if (r.gemeinsam.length < 2) warn.push('Nur 1 gemeinsamer Tag pro Woche. Planen Sie zumindest in Woche 1 und 2 zusätzliche gemeinsame Tage ein.');
+    if (r.start < heute()) warn.push('Der erste Arbeitstag liegt in der Vergangenheit. Der Plan zeigt trotzdem alle Wochen – holen Sie offene Punkte aus den ersten Wochen nach.');
+    $('warnung').hidden = !warn.length; $('warnung').textContent = warn.join(' ');
+
+    $('leiste').innerHTML = r.wochen.map(function (w) {
+      var g = w.gespraeche.map(function (t) { return '<span class="ep-gespraech">' + esc(t.titel.split(':')[0]) + ' ' + WT[t.datum.getDay()] + ' ' + kurz(t.datum) + '</span>'; }).join('');
+      return '<li><div class="ep-leiste__wo"><b>Woche ' + w.nr + '</b>ab ' + kurz(w.ab) + '</div><div class="ep-leiste__balken" data-phase="' + w.phase + '"><strong>' + esc(w.titel) + '</strong><span>' + esc(PHASEN[w.phase]) + '</span>' + g + '</div></li>';
+    }).join('');
+
+    $('termine').innerHTML = r.termine.map(function (t) { return '<li><b>' + WT[t.datum.getDay()] + ' ' + lang(t.datum) + '</b><span><strong>' + esc(t.titel) + '</strong><br><span class="zd-leise">' + esc(t.wer) + '</span></span></li>'; }).join('');
+    $('vor-titel').textContent = 'Vor Tag 1 – bis ' + mitTag(r.vorTag);
+    $('vorher').innerHTML = r.vorher.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('');
+
+    $('wochen').innerHTML = r.wochen.map(function (w) {
+      var kopf = '<h4>Woche ' + w.nr + ': ' + esc(w.titel) + '</h4><span class="ep-meta">' + mitTag(w.ab) + ' – ' + mitTag(w.bis) + ' · ' + esc(PHASEN[w.phase]) + '</span>';
+      if (!frei) {
+        var erstes = w.ziele[0];
+        return '<li>' + kopf + '<ul><li>' + esc(erstes) + '</li></ul><p class="nr-gesperrt">+ ' + (w.ziele.length - 1) + ' weitere Lernziele und Nachweis – unten freischalten.</p></li>';
+      }
+      return '<li>' + kopf + '<ul>' + w.ziele.map(function (z) { return '<li>' + esc(z) + '</li>'; }).join('') + '</ul><p class="ep-nachweis"><b>Woran Sie erkennen, dass es sitzt:</b> ' + esc(w.nachweis) + '</p></li>';
+    }).join('');
+
+    $('report-box').hidden = frei;
+    $('danke').hidden = !frei;
+    if (frei) { if (!$('danke-hinweis').textContent) $('danke-hinweis').textContent = 'Ihr Plan ist freigeschaltet: alle Wochenziele, Kompetenzmatrix und Druckfassung.'; unterlagen(r); }
+    zeige(3);
+  }
+
+  /* ===================== UNTERLAGEN ===================== */
+  function matrixZeilen(r) {
+    var z = [];
+    r.wochen.forEach(function (w) { if (!w.festigen) w.ziele.forEach(function (x) { if (x !== UNTERWEISUNG) z.push({ woche: w.nr, ziel: x }); }); });
+    return z;
+  }
+  function matrixHtml(r, druck) {
+    var kopf = '<tr><th>Woche</th><th>Lernziel</th><th>Gezeigt<br>(Datum, Kürzel)</th><th>Unter Aufsicht</th><th>Sitzt sicher</th></tr>';
+    var zeilen = matrixZeilen(r).map(function (x) { return '<tr><td>' + x.woche + '</td><td>' + esc(x.ziel) + '</td><td></td><td></td><td></td></tr>'; }).join('');
+    var t = '<table class="nr-tabelle">' + kopf + zeilen + '</table>';
+    return druck ? t : '<p class="zd-klein">Je Lernziel 3 Stufen. Freigabe, wenn alles „sitzt sicher“ ist oder offene Punkte mit Frist vereinbart sind.</p><div class="nr-tabelle-wrap">' + t + '</div>';
+  }
+
+  function druckHtml(r) {
+    var wer = zustand.name ? esc(zustand.name) + ' · ' : '';
+    var kopf = '<div class="d-kopf"><div><h1>Einarbeitungsplan ' + esc(r.rolle.kurz) + '</h1><div>' + wer + esc(praxisName || 'Praxis: ____________________') + ' · erstellt ' + lang(heute()) + '</div></div><div class="d-wortmarke"><b>zen</b><span>day</span></div></div>';
+    var kz = '<div class="d-kz"><div><b>' + lang(r.start) + '</b><span>Erster Arbeitstag</span></div><div><b>' + r.n + ' Wochen</b><span>Einarbeitung</span></div><div><b>' + esc(zustand.pate || '________') + '</b><span>Pat:in' + (zustand.vertretung ? ' · Vertretung ' + esc(zustand.vertretung) : '') + '</span></div><div><b>' + lang(r.termine[3].datum) + '</b><span>Abschlussgespräch</span></div></div>';
+    var leiste = '<h2>Zeitleiste</h2><table><tr><th>Woche</th><th>Zeitraum</th><th>Thema</th><th>Methode</th><th>Gespräch</th></tr>' + r.wochen.map(function (w) {
+      return '<tr><td>' + w.nr + '</td><td>' + kurz(w.ab) + '–' + kurz(w.bis) + '</td><td>' + esc(w.titel) + '</td><td>' + esc(PHASEN[w.phase]) + '</td><td>' + w.gespraeche.map(function (t) { return esc(t.titel.split(':')[0]) + ' ' + WT[t.datum.getDay()] + ' ' + kurz(t.datum); }).join('<br>') + '</td></tr>';
+    }).join('') + '</table>';
+    var vorher = '<h2>Vor Tag 1 – bis ' + mitTag(r.vorTag) + '</h2><table><tr><th>Erledigt</th><th>Punkt</th></tr>' + r.vorher.map(function (x) { return '<tr><td style="width:18mm"></td><td>' + esc(x) + '</td></tr>'; }).join('') + '</table>';
+    var gespr = '<h2>Gespräche</h2><table><tr><th>Datum</th><th>Gespräch</th><th>Mit</th><th>Notiz</th></tr>' + r.termine.map(function (t) { return '<tr><td>' + mitTag(t.datum) + '</td><td>' + esc(t.titel) + '</td><td>' + esc(t.wer) + '</td><td style="width:45mm"></td></tr>'; }).join('') + '</table>';
+    var wochen = '<div class="d-seite"><h2>Wochenziele</h2>' + r.wochen.map(function (w) {
+      return '<div class="d-box"><h3>Woche ' + w.nr + ': ' + esc(w.titel) + ' <span style="font-weight:400">(' + kurz(w.ab) + '–' + kurz(w.bis) + ', ' + esc(PHASEN[w.phase]) + ')</span></h3><ul>' + w.ziele.map(function (z) { return '<li>' + esc(z) + '</li>'; }).join('') + '</ul><p><b>Nachweis:</b> ' + esc(w.nachweis) + '</p>' +
+        '<div class="d-felder"><div>Erledigt am<div class="d-linie"></div></div><div>Kürzel Pat:in<div class="d-linie"></div></div><div>Kürzel neue Kraft<div class="d-linie"></div></div></div></div>';
+    }).join('') + '</div>';
+    var matrix = '<div class="d-seite"><h2>Kompetenzmatrix</h2>' + matrixHtml(r, true) + '</div>';
+    var unterw = '<div class="d-seite"><h2>Unterschriftenliste Pflichtunterweisungen und Belehrungen</h2><p>Vor dem ersten Patientenkontakt. Welche Unterweisungen für die Rolle gelten, legt die Praxis nach ihrem QM fest; nicht zutreffende Zeilen streichen.</p><table class="d-leer"><tr><th>Unterweisung</th><th>Datum</th><th>Unterwiesen durch</th><th>Unterschrift neue Kraft</th></tr>' +
+      UNTERWEISUNGEN.map(function (u) { return '<tr><td>' + esc(u) + '</td><td></td><td></td><td></td></tr>'; }).join('') + '<tr><td></td><td></td><td></td><td></td></tr></table>' +
+      '<h2>Abschluss der Einarbeitung</h2><table class="d-leer"><tr><th>Ergebnis</th><th>Offene Punkte mit Frist</th><th>Datum</th><th>Unterschrift Praxisleitung</th><th>Unterschrift neue Kraft</th></tr><tr><td>☐ Freigabe für eigenständige Arbeit<br>☐ Verlängerung bis ________</td><td></td><td></td><td></td><td></td></tr></table>' +
+      '<p class="d-fuss">Erstellt mit dem Einarbeitungsplan-Generator von zenday · zen-day.ai · Arbeitshilfe, keine Rechtsberatung. Inhalte an Ihre Praxis und Ihr QM anpassen.</p></div>';
+    return kopf + kz + leiste + gespr + vorher + wochen + matrix + unterw;
+  }
+
+  function unterlagen(r) {
+    $('matrix-vorschau').innerHTML = matrixHtml(r, false);
+    $('druck').innerHTML = druckHtml(r);
+  }
+
+  function textFassung(r) {
+    var t = 'Einarbeitungsplan ' + r.rolle.kurz + (zustand.name ? ' – ' + zustand.name : '') + (praxisName ? ' – ' + praxisName : '') + '\n';
+    t += 'Start: ' + mitTag(r.start) + ' · ' + r.n + ' Wochen' + (zustand.pate ? ' · Pat:in: ' + zustand.pate : '') + (zustand.vertretung ? ' · Vertretung: ' + zustand.vertretung : '') + '\n\n';
+    t += 'Gespräche:\n'; r.termine.forEach(function (x) { t += '- ' + mitTag(x.datum) + ': ' + x.titel + ' (' + x.wer + ')\n'; });
+    t += '\nVor Tag 1 (bis ' + mitTag(r.vorTag) + '):\n'; r.vorher.forEach(function (x) { t += '[ ] ' + x + '\n'; });
+    t += '\n';
+    r.wochen.forEach(function (w) {
+      t += 'Woche ' + w.nr + ' (' + kurz(w.ab) + '–' + kurz(w.bis) + '): ' + w.titel + ' – ' + PHASEN[w.phase] + '\n';
+      w.ziele.forEach(function (z) { t += '  [ ] ' + z + '\n'; });
+      t += '  Nachweis: ' + w.nachweis + '\n';
+    });
+    return t;
+  }
+
+  /* ===================== FORMULAR (Logik wie Nachhalte-Rechner) ===================== */
+  var form = $('lead-form');
+  var params = new URLSearchParams(location.search);
+  ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'].forEach(function (k) {
+    var el = form.querySelector('[name="' + k + '"]');
+    if (el) el.value = params.get(k) || '';
+  });
+  if (params.get('utm_medium') === 'paid') form.querySelector('[name="quelle"]').value = 'meta-paid';
+  else if (params.get('utm_source')) form.querySelector('[name="quelle"]').value = params.get('utm_source');
+
+  form.addEventListener('input', function (ev) {
+    if (ev.target.getAttribute('aria-invalid') === 'true' && ev.target.checkValidity()) ev.target.setAttribute('aria-invalid', 'false');
+  });
+
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var err = $('form-error');
+    err.hidden = true;
+    form.querySelectorAll('[required]').forEach(function (f) { f.setAttribute('aria-invalid', f.checkValidity() ? 'false' : 'true'); });
+    if (!form.reportValidity()) return;
+
+    var data = new URLSearchParams(new FormData(form));
+    praxisName = (data.get('praxis') || '').trim();
+    var fertig = function (hinweis) {
+      gesendet = true; merkeFrei();
+      $('danke-hinweis').textContent = hinweis || ('Danke, ' + (data.get('vorname') || '') + '. Ihr Plan ist freigeschaltet: alle Wochenziele, Kompetenzmatrix und Druckfassung.');
+      ergebnisZeigen();
+      $('wochen').scrollIntoView({ block: 'start' });
+    };
+    if (data.get('website')) { fertig(); return; } // Honeypot: still verwerfen
+    data.delete('website');
+
+    var r = auswerten();
+    data.set('consent', form.querySelector('[name=consent]').checked ? 'ja' : 'nein');
+    data.set('zeitstempel', new Date().toISOString());
+    data.set('seite', location.href.split('?')[0]);
+    // Nur Eckdaten, keine Namen (siehe FAQ)
+    data.set('rolle_neu', r.rolle.kurz);
+    data.set('vorerfahrung', zustand.erfahrung);
+    data.set('planwochen', String(r.n));
+    data.set('startmonat', r.start.getFullYear() + '-' + ('0' + (r.start.getMonth() + 1)).slice(-2));
+    data.set('wochenstunden', String(zustand.stunden));
+    data.set('gemeinsame_tage', String(r.gemeinsam.length));
+    data.set('beispieldaten', beispiel ? 'ja' : 'nein');
+
+    if (!LIVE) { fertig('Vorschau: Das Formular wurde nicht gesendet. Auf zen-day.ai geht der Lead an den Zapier-Workflow. Ihr Plan ist freigeschaltet.'); return; }
+
+    var btn = $('btn-senden');
+    btn.disabled = true; btn.textContent = 'Wird gesendet …';
+    fetch(FORM_ENDPOINT, { method: 'POST', body: data })
+      .then(function (res) {
+        if (!res.ok) throw new Error('Status ' + res.status);
+        if (typeof window.fbq === 'function') window.fbq('track', 'Lead', { content_name: SLUG }, window.zdLeadId ? { eventID: window.zdLeadId() } : {});
+        fertig();
+      })
+      .catch(function () {
+        err.hidden = false;
+        btn.disabled = false; btn.textContent = 'Plan freischalten';
+      });
+  });
+
+  /* ===================== BEISPIEL ===================== */
+  function beispielLaden() {
+    beispiel = true;
+    zustand = leer();
+    zustand.rolle = 'empfang'; zustand.name = 'Lena'; zustand.start = '2027-01-04'; zustand.stunden = '24';
+    zustand.tageNeu = [1, 2, 3, 4]; zustand.erfahrung = 'quer';
+    zustand.pate = 'Sabine'; zustand.vertretung = 'Jana'; zustand.leitung = 'Praxismanagerin';
+    zustand.tagePate = [1, 2, 4, 5]; zustand.extras = ['schicht'];
+    ergebnisZeigen();
+  }
+
+  /* ===================== EREIGNISSE ===================== */
+  function eigenesLaden() { beispiel = false; zustand = leer(); laden(); }
+  function starten(ansicht) { schritt1Zeichnen(); if (ansicht === 2) schritt2Zeichnen(); zeige(ansicht || 1); }
+  document.querySelectorAll('.js-start').forEach(function (b) { b.addEventListener('click', function () { if (beispiel) eigenesLaden(); starten(1); }); });
+  document.querySelectorAll('.js-beispiel').forEach(function (b) { b.addEventListener('click', beispielLaden); });
+  document.querySelectorAll('.js-eigener').forEach(function (b) { b.addEventListener('click', function () { eigenesLaden(); starten(1); }); });
+  $('btn-fortsetzen').addEventListener('click', function () {
+    if (beispiel) eigenesLaden();
+    var a = zustand.ansicht || 1;
+    if (a === 3) { ergebnisZeigen(); return; }
+    starten(a);
+  });
+  document.querySelectorAll('.js-demo').forEach(function (a) {
+    a.addEventListener('click', function () { if (typeof window.fbq === 'function') window.fbq('track', 'Schedule', { content_name: SLUG }); });
+  });
+
+  function tageLesen(name) { return Array.prototype.map.call(document.querySelectorAll('input[name="' + name + '"]:checked'), function (i) { return +i.value; }); }
+
+  // Schritt 1
+  $('ansicht-1').addEventListener('change', function (ev) {
+    var n = ev.target.name;
+    if (n === 'rolle') zustand.rolle = ev.target.value;
+    if (n === 'erfahrung') { zustand.erfahrung = ev.target.value; zustand.dauer = 0; }
+    if (n === 'tag-neu') zustand.tageNeu = tageLesen('tag-neu');
+    $('s1-fehler').hidden = true; speichern();
+  });
+  $('e-name').addEventListener('input', function () { zustand.name = $('e-name').value.trim(); speichern(); });
+  $('e-start').addEventListener('input', function () { zustand.start = $('e-start').value; $('e-start').setAttribute('aria-invalid', 'false'); speichern(); });
+  $('e-stunden').addEventListener('input', function () { zustand.stunden = $('e-stunden').value; zustand.dauer = 0; speichern(); });
+  $('s1-zurueck').addEventListener('click', function () { startStatus(); zeige('start'); });
+  $('s1-weiter').addEventListener('click', function () {
+    var f = $('s1-fehler'), fehler = '';
+    var st = parseFloat(zustand.stunden);
+    if (!zustand.rolle) fehler = 'Bitte wählen Sie die Rolle.';
+    else if (!parseDatum(zustand.start)) { fehler = 'Bitte tragen Sie den ersten Arbeitstag ein.'; $('e-start').setAttribute('aria-invalid', 'true'); $('e-start').focus(); }
+    else if (!(st >= 4 && st <= 45)) { fehler = 'Bitte tragen Sie die Wochenstunden ein (4 bis 45).'; $('e-stunden').setAttribute('aria-invalid', 'true'); $('e-stunden').focus(); }
+    else if (!zustand.tageNeu.length) fehler = 'Bitte wählen Sie mindestens einen Arbeitstag.';
+    else if (!zustand.erfahrung) fehler = 'Bitte wählen Sie die Vorerfahrung.';
+    if (fehler) { f.textContent = fehler; f.hidden = false; return; }
+    $('e-stunden').setAttribute('aria-invalid', 'false'); f.hidden = true;
+    zustand.begonnen = true;
+    schritt2Zeichnen(); zeige(2);
+  });
+
+  // Schritt 2
+  $('tage-pate').addEventListener('change', function () { zustand.tagePate = tageLesen('tag-pate'); $('s2-fehler').hidden = true; ueberschneidung(); speichern(); });
+  $('extras').addEventListener('change', function () { zustand.extras = Array.prototype.map.call($('extras').querySelectorAll('input:checked'), function (i) { return i.value; }); speichern(); });
+  [['e-pate', 'pate'], ['e-vertretung', 'vertretung'], ['e-leitung', 'leitung']].forEach(function (p) {
+    $(p[0]).addEventListener('input', function () { zustand[p[1]] = $(p[0]).value.trim(); speichern(); });
+  });
+  $('s2-zurueck').addEventListener('click', function () { schritt1Zeichnen(); zeige(1); });
+  $('s2-weiter').addEventListener('click', function () {
+    if (!zustand.tagePate.length) { $('s2-fehler').textContent = 'Bitte wählen Sie die Arbeitstage der einarbeitenden Person.'; $('s2-fehler').hidden = false; return; }
+    ergebnisZeigen();
+  });
+
+  // Ergebnis
+  $('e-dauer').addEventListener('change', function () { zustand.dauer = +$('e-dauer').value; speichern(); ergebnisZeigen(); });
+  $('btn-aendern').addEventListener('click', function () { if (beispiel) eigenesLaden(); starten(1); });
+  $('btn-neu').addEventListener('click', function () { beispiel = false; zustand = leer(); speichern(); starten(1); });
+
+  function status(t) { $('aktion-status').textContent = t; }
+  $('btn-drucken').addEventListener('click', function () { unterlagen(auswerten()); window.print(); });
+  $('btn-kopieren').addEventListener('click', function () {
+    var t = textFassung(auswerten());
+    var fallback = function () {
+      var ta = document.createElement('textarea'); ta.value = t; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); status('Plan als Text kopiert.'); } catch (e) { status('Kopieren nicht möglich.'); }
+      ta.remove();
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(function () { status('Plan als Text kopiert – z. B. für eine E-Mail an die Einarbeitende.'); }, fallback);
+    else fallback();
+  });
+
+  /* ===================== START ===================== */
+  laden();
+  startStatus();
+  zeige('start');
+  // #beispiel: Beispielplan direkt anzeigen (zum Testen und für Screenshots)
+  if (/^#beispiel/.test(location.hash)) beispielLaden();
+})();
+</script>
+  <script src="/zd-warteliste-cta.js?v=1.0" defer></script>
+</body>
+</html>
