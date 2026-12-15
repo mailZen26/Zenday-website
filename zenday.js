@@ -1,4 +1,4 @@
-/* zenday.js — optionale Komfortfunktionen zu zenday.css (Version 0.8.0: Feinschliff mit Spotlight, Zähler, Einblenden, Header-Schatten, Laufband)
+/* zenday.js — optionale Komfortfunktionen zu zenday.css (Version 0.9.0: Regler, Ausprobieren, Schritte als Weg, Scroll-Geschichte; aktiver Menüpunkt je Bereich und Abschnitt, Tipp-Animation in Formularen, Feinschliff mit Spotlight, Zähler, Einblenden, Header-Schatten, Laufband)
    Einbinden am Ende des <body>: <script src="/zenday.js" defer></script>
    Ohne dieses Skript funktioniert alles weiterhin, nur das Menü schließt sich nicht von selbst. */
 (function () {
@@ -73,12 +73,41 @@
   var zu = function () { menues.forEach(function (m) { if (desktop.matches) m.open = false; }); drops.forEach(function (d) { if (!desktop.matches) d.open = false; }); };
   desktop.addEventListener ? desktop.addEventListener('change', zu) : desktop.addListener(zu);
 
-  // Aktuellen Menüpunkt markieren (gleicher Pfad)
+  // Aktuellen Menüpunkt markieren:
+  // gleiche Seite → aria-current="page", Unterseite eines Bereichs (z. B. /learning-lab/mini-apps/…) → aria-current="true".
+  // Aufklappmenüs, die die aktuelle Seite enthalten, bekommen zd-nav__drop--aktiv.
   var pfad = location.pathname.replace(/\/index\.html$/, '/');
   document.querySelectorAll('.zd-nav a, .zd-menue__panel a:not(.zd-btn), .zd-pills a').forEach(function (a) {
-    var ziel = a.getAttribute('href') || '';
-    if (ziel && ziel.charAt(0) === '/' && ziel.replace(/\/index\.html$/, '/') === pfad) a.setAttribute('aria-current', 'page');
+    var ziel = (a.getAttribute('href') || '').replace(/\/index\.html$/, '/');
+    if (!ziel || ziel.charAt(0) !== '/' || ziel.indexOf('#') !== -1) return;
+    if (ziel === pfad) a.setAttribute('aria-current', 'page');
+    else if (ziel !== '/' && ziel.slice(-1) === '/' && pfad.indexOf(ziel) === 0) a.setAttribute('aria-current', 'true');
   });
+  drops.forEach(function (d) { if (d.querySelector('a[aria-current]')) d.classList.add('zd-nav__drop--aktiv'); });
+
+  // Startseite: Menüpunkte mit Sprungziel (#funktionen, #faq …) leuchten, solange ihr Abschnitt im Bild ist
+  if ('IntersectionObserver' in window) {
+    var spy = [];
+    document.querySelectorAll('.zd-nav a[href*="#"], .zd-menue__panel a[href*="#"]:not(.zd-btn)').forEach(function (a) {
+      var h = a.getAttribute('href'), i = h.indexOf('#'), seite = h.slice(0, i);
+      if (seite && seite.replace(/\/index\.html$/, '/') !== pfad) return;
+      var ziel = document.getElementById(h.slice(i + 1));
+      if (ziel) spy.push({ a: a, ziel: ziel });
+    });
+    if (spy.length) {
+      var sichtbar = {};
+      var setzen = function () {
+        var aktiv = null;
+        spy.forEach(function (s) { if (sichtbar[s.ziel.id] && !aktiv) aktiv = s.ziel.id; });
+        spy.forEach(function (s) { s.a.classList.toggle('ist-aktiv', s.ziel.id === aktiv); });
+      };
+      var spion = new IntersectionObserver(function (eintraege) {
+        eintraege.forEach(function (e) { sichtbar[e.target.id] = e.isIntersecting; });
+        setzen();
+      }, { rootMargin: '-35% 0px -55% 0px' });
+      spy.forEach(function (s) { spion.observe(s.ziel); });
+    }
+  }
 })();
 
 /* ------------------------------------------------------------------
@@ -398,6 +427,33 @@
     tab.focus({ preventScroll: true });
   });
 
+  // Tipp-Animation: Formulare mit data-tipp-animation schreiben die Beispiele aus
+  // data-tipp-beispiel Buchstabe für Buchstabe als graue Platzhalter in die Felder,
+  // sobald das Formular ins Bild kommt. Tippt jemand selbst, stehen alle Beispiele sofort fertig da.
+  document.querySelectorAll('form[data-tipp-animation]').forEach(function (form) {
+    var felder = Array.prototype.slice.call(form.querySelectorAll('[data-tipp-beispiel]'));
+    if (!felder.length) return;
+    var fertig = function () { felder.forEach(function (f) { f.placeholder = f.getAttribute('data-tipp-beispiel'); }); };
+    if (ruhig || !('IntersectionObserver' in window)) { fertig(); return; }
+    var abgebrochen = false, timer = null;
+    var abbrechen = function () { abgebrochen = true; clearTimeout(timer); fertig(); };
+    form.addEventListener('focusin', abbrechen, { once: true });
+    var tippe = function (i, n) {
+      if (abgebrochen || i >= felder.length) return;
+      var f = felder[i], text = f.getAttribute('data-tipp-beispiel');
+      if (f.value) { timer = setTimeout(function () { tippe(i + 1, 0); }, 0); return; }
+      f.placeholder = text.slice(0, n) + (n < text.length ? '|' : '');
+      if (n < text.length) timer = setTimeout(function () { tippe(i, n + 1); }, 45 + Math.random() * 55);
+      else timer = setTimeout(function () { tippe(i + 1, 0); }, 450);
+    };
+    var start = new IntersectionObserver(function (e) {
+      if (!e[0].isIntersecting) return;
+      start.disconnect();
+      timer = setTimeout(function () { tippe(0, 0); }, 500);
+    }, { threshold: 0.4 });
+    start.observe(form);
+  });
+
   // Spotlight-Karten: Mausposition als CSS-Variablen
   if (window.matchMedia('(hover: hover)').matches) {
     document.querySelectorAll('.zd-karte--spot').forEach(function (k) {
@@ -449,6 +505,79 @@
     el.textContent = fmt(0);
     requestAnimationFrame(schritt);
   };
+
+  // Schieberegler zu Zahlenfeldern mit data-regler
+  document.querySelectorAll('input[type="number"][data-regler]').forEach(function (zahl) {
+    var r = document.createElement('input');
+    r.type = 'range'; r.className = 'zd-regler';
+    r.min = zahl.min || 0; r.max = zahl.max || 100; r.step = zahl.step || 1;
+    r.setAttribute('aria-label', (zahl.labels && zahl.labels[0] ? zahl.labels[0].textContent.trim() : 'Wert') + ' (Regler)');
+    var fuellung = function () { var min = +r.min, max = +r.max; r.style.setProperty('--_f', ((r.value - min) / (max - min) * 100) + '%'); };
+    var vonZahl = function () { if (zahl.value !== '') { r.value = zahl.value; fuellung(); } };
+    r.value = zahl.value || zahl.placeholder.replace(/\D/g, '') || r.min; fuellung();
+    r.addEventListener('input', function () {
+      zahl.value = r.value; fuellung();
+      zahl.dispatchEvent(new Event('input', { bubbles: true }));
+      zahl.dispatchEvent(new Event('change', { bubbles: true }));
+    });
+    zahl.addEventListener('input', vonZahl);
+    zahl.insertAdjacentElement('afterend', r);
+  });
+
+  // Ausprobieren-Bereiche: erstes Feld pulsiert, bis jemand etwas anfasst
+  document.querySelectorAll('.zd-ausprobieren').forEach(function (box) {
+    var erstes = box.querySelector('input:not([type="hidden"]):not([type="range"]), select');
+    if (!erstes) return;
+    var an = false;
+    var stopp = function () { erstes.classList.remove('zd-puls'); };
+    box.addEventListener('pointerdown', stopp, { once: true });
+    box.addEventListener('focusin', stopp, { once: true });
+    if ('IntersectionObserver' in window) {
+      var b = new IntersectionObserver(function (e) {
+        if (!e[0].isIntersecting || an) return;
+        an = true; b.disconnect(); erstes.classList.add('zd-puls');
+      }, { threshold: 0.5 });
+      b.observe(box);
+    }
+  });
+
+  // Schritte als Weg: Richtung der Verbindungslinie je nach Layout bestimmen
+  var schritteListen = Array.prototype.slice.call(document.querySelectorAll('.zd-schritte'));
+  var wegSetzen = function () {
+    schritteListen.forEach(function (ol) {
+      var cs = getComputedStyle(ol);
+      var items = Array.prototype.slice.call(ol.children).filter(function (li) { return li.classList.contains('zd-schritt'); });
+      items.forEach(function (li, i) {
+        li.classList.remove('zd-schritt--quer', 'zd-schritt--runter');
+        var next = items[i + 1];
+        if (!next) return;
+        var a = li.getBoundingClientRect(), b = next.getBoundingClientRect();
+        if (Math.abs(a.top - b.top) < 4 && b.left > a.left) { li.classList.add('zd-schritt--quer'); li.style.setProperty('--_luecke', (b.left - a.right) + 'px'); }
+        else if (b.top > a.top && Math.abs(a.left - b.left) < 4) { li.classList.add('zd-schritt--runter'); li.style.setProperty('--_luecke', (b.top - a.bottom) + 'px'); }
+      });
+      if (!ol.classList.contains('zd-einblenden-gruppe')) ol.classList.add('zd-einblenden-gruppe');
+    });
+  };
+  if (schritteListen.length) {
+    wegSetzen();
+    var wegTimer; window.addEventListener('resize', function () { clearTimeout(wegTimer); wegTimer = setTimeout(wegSetzen, 150); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(wegSetzen);
+  }
+
+  // Scroll-Geschichte: Schritt in der Bildmitte markieren
+  if ('IntersectionObserver' in window) {
+    document.querySelectorAll('.zd-story').forEach(function (story) {
+      var schritte = Array.prototype.slice.call(story.querySelectorAll(':scope > .zd-story__schritt'));
+      if (schritte[0]) schritte[0].classList.add('ist-aktiv');
+      var so = new IntersectionObserver(function (eintraege) {
+        eintraege.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          schritte.forEach(function (s) { s.classList.toggle('ist-aktiv', s === e.target); });
+        });
+      }, { rootMargin: '-45% 0px -45% 0px' });
+      schritte.forEach(function (s) { so.observe(s); });
+    });
+  }
 
   // Einblenden und Zähler beim Erreichen des Bildschirms starten
   var gruppen = document.querySelectorAll('.zd-einblenden-gruppe');

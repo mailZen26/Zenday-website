@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/zenday.css?v=0.6.0">
+<link rel="stylesheet" href="/zenday.css?v=0.7.0">
 <style>
   /* Störungs- & Notfallplan Empfang: Landing und App auf derselben Seite (wie Ausfall-Risiko-Check) */
   :root { color-scheme: light; }
@@ -428,7 +428,7 @@
 </footer>
 
 <div class="zd-cta-leiste" id="cta-leiste"><button type="button" class="zd-btn zd-btn--primaer js-start">Plan jetzt erstellen</button></div>
-<script src="/zenday.js?v=0.8.0" defer></script>
+<script src="/zenday.js?v=0.9.0" defer></script>
 
 <!-- Lead-Gate: Logik und Zapier-Webhook aus /learning-lab/mini-apps/lead-gate.js (v=1) übernommen.
      Ergänzt: Feld „Praxisname“ (praxis) und Vorschau-Schutz (sendet nur auf zen-day.ai). -->
@@ -473,9 +473,9 @@
       '<div class="zdlg__innen">' +
         '<div class="zdlg__kopf"><h2 id="zdlg-titel"></h2><button type="button" class="zdlg__zu" aria-label="Schließen">×</button></div>' +
         '<p class="zdlg__text" id="zdlg-text"></p>' +
-        '<form class="zd-formular" novalidate>' +
+        '<form data-tipp-animation class="zd-formular" novalidate>' +
           '<div class="zd-grid zd-grid--2">' +
-            '<div class="zd-feld"><label for="zdlg-vorname">Vorname<span class="zd-pflicht">*</span></label><input class="zd-input" id="zdlg-vorname" name="vorname" autocomplete="given-name" autofocus required></div>' +
+            '<div class="zd-feld"><label for="zdlg-vorname">Vorname<span class="zd-pflicht">*</span></label><input data-tipp-beispiel="z. B. Anna" class="zd-input" id="zdlg-vorname" name="vorname" autocomplete="given-name" autofocus required></div>' +
             '<div class="zd-feld"><label for="zdlg-rolle">Ihre Rolle<span class="zd-pflicht">*</span></label>' +
               '<select class="zd-select" id="zdlg-rolle" name="rolle" required>' +
                 '<option value="">Bitte wählen</option>' +
@@ -487,10 +487,10 @@
               '</select></div>' +
           '</div>' +
           '<div class="zd-grid zd-grid--2">' +
-            '<div class="zd-feld"><label for="zdlg-email">E-Mail<span class="zd-pflicht">*</span></label><input class="zd-input" id="zdlg-email" name="email" type="email" autocomplete="email" inputmode="email" required></div>' +
-            '<div class="zd-feld"><label for="zdlg-telefon">Telefon<span class="zd-pflicht">*</span></label><input class="zd-input" id="zdlg-telefon" name="telefon" type="tel" autocomplete="tel" inputmode="tel" pattern="[0-9+()\\/ -]{6,}" required></div>' +
+            '<div class="zd-feld"><label for="zdlg-email">E-Mail<span class="zd-pflicht">*</span></label><input data-tipp-beispiel="z. B. anna@praxis-am-park.de" class="zd-input" id="zdlg-email" name="email" type="email" autocomplete="email" inputmode="email" required></div>' +
+            '<div class="zd-feld"><label for="zdlg-telefon">Telefon<span class="zd-pflicht">*</span></label><input data-tipp-beispiel="z. B. 0211 123 45 67" class="zd-input" id="zdlg-telefon" name="telefon" type="tel" autocomplete="tel" inputmode="tel" pattern="[0-9+()\\/ -]{6,}" required></div>' +
           '</div>' +
-          '<div class="zd-feld"><label for="zdlg-praxis">Praxisname</label><input class="zd-input" id="zdlg-praxis" name="praxis" autocomplete="organization"></div>' +
+          '<div class="zd-feld"><label for="zdlg-praxis">Praxisname</label><input data-tipp-beispiel="z. B. Zahnarztpraxis am Park" class="zd-input" id="zdlg-praxis" name="praxis" autocomplete="organization"></div>' +
           '<div aria-hidden="true"><label class="zd-sr-only" for="zdlg-website">Website</label><input class="zd-sr-only" id="zdlg-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>' +
           '<label class="zd-check"><input type="checkbox" name="consent" value="ja"><span>Ja, ich möchte weitere Praxis-Tipps von zenday per E-Mail erhalten. Abmeldung jederzeit möglich.</span></label>' +
           '<button type="submit" class="zd-btn zd-btn--primaer zd-btn--voll" id="zdlg-senden"></button>' +

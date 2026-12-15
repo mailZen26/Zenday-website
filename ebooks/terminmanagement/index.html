@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/zenday.css?v=0.6.0">
+  <link rel="stylesheet" href="/zenday.css?v=0.7.0">
   <style>
     .lp-cover { border-radius: var(--zd-radius-s); box-shadow: var(--zd-schatten); border: 1px solid var(--zd-linie); margin-bottom: var(--zd-s-5); }
     .lp-weg { display: grid; gap: var(--zd-s-2); }
@@ -137,18 +137,18 @@
             <img class="lp-cover" src="assets/cover.jpg" width="1280" height="720" alt="Cover des Leitfadens „Terminmanagement am Empfang“ mit Tagesplan-Ansicht">
             <h2>Leitfaden kostenlos erhalten</h2>
             <p class="zd-klein zd-leise">Sie erhalten den Download direkt auf der nächsten Seite.</p>
-            <form class="zd-formular" id="lead-form" novalidate>
+            <form data-tipp-animation class="zd-formular" id="lead-form" novalidate>
               <div class="zd-feld">
                 <label for="vorname">Vorname<span class="zd-pflicht" aria-hidden="true">*</span></label>
-                <input class="zd-input" id="vorname" name="vorname" type="text" required autocomplete="given-name">
+                <input data-tipp-beispiel="z. B. Anna" class="zd-input" id="vorname" name="vorname" type="text" required autocomplete="given-name">
               </div>
               <div class="zd-feld">
                 <label for="email">E-Mail<span class="zd-pflicht" aria-hidden="true">*</span></label>
-                <input class="zd-input" id="email" name="email" type="email" required autocomplete="email" inputmode="email">
+                <input data-tipp-beispiel="z. B. anna@praxis-am-park.de" class="zd-input" id="email" name="email" type="email" required autocomplete="email" inputmode="email">
               </div>
               <div class="zd-feld">
                 <label for="telefon">Telefon<span class="zd-pflicht" aria-hidden="true">*</span></label>
-                <input class="zd-input" id="telefon" name="telefon" type="tel" required autocomplete="tel" inputmode="tel" pattern="[0-9+()\/ -]{6,}">
+                <input data-tipp-beispiel="z. B. 0211 123 45 67" class="zd-input" id="telefon" name="telefon" type="tel" required autocomplete="tel" inputmode="tel" pattern="[0-9+()\/ -]{6,}">
               </div>
               <div class="zd-feld">
                 <label for="rolle">Ihre Rolle<span class="zd-pflicht" aria-hidden="true">*</span></label>
@@ -352,7 +352,7 @@
 
   <div class="zd-cta-leiste"><a class="zd-btn zd-btn--primaer" href="#formular">Leitfaden kostenlos erhalten</a></div>
 
-  <script src="/zenday.js?v=0.8.0" defer></script>
+  <script src="/zenday.js?v=0.9.0" defer></script>
   <script>
   // Zapier-Workflow „zenday-landingpage-leads“ → Google Sheet „FB Leads“
   const FORM_ENDPOINT = 'https://hooks.zapier.com/hooks/catch/5504389/C5lwaBt49fBLCqbw/';
