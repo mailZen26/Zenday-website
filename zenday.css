@@ -1,6 +1,6 @@
 /* ==========================================================================
    zenday.css — Basis-Stylesheet für zenday-Webseiten und Landingpages
-   Version: 0.7.0 (Prototyp) · Stand: 2026-12-15
+   Version: 0.7.1 (Prototyp) · Stand: 2026-12-15
    Breakpoints (mobile first):
      Handy   < 640 px   eine Spalte, Menü als Klappmenü
      Tablet  ≥ 640 px   zwei Spalten, Menü weiter als Klappmenü
@@ -8,6 +8,7 @@
    Geräte: Die Seite passt sich allein an die Bildschirmgröße an (keine
      Geräteerkennung). Getestet von 320 px (kleinste Handys) bis 2560 px,
      hoch und quer, mit Touch und Maus.
+   Änderungen 0.7.1: Schritte mit Licht statt Verbindungslinie, Ziffern schimmern
    Änderungen 0.7.0: Ausprobieren-Bereich, Schieberegler, Bühne für Beispielansichten,
      Schritte als Weg, Scroll-Geschichte (20.16–20.20)
    Änderungen 0.6.2: aktueller Menüpunkt deutlicher (Bereich, Aufklappmenü, Abschnitt)
@@ -1330,21 +1331,31 @@ a.zd-bento__kachel:focus-visible { outline-offset: 4px; border-radius: var(--zd-
 .zd-buehne .zd-haken { border-radius: 50%; border-style: dashed; }
 @media (max-width: 639px) { .zd-buehne { --_neigung: 0deg; } }
 
-/* 20.19 Schritte als Weg: eine Linie verbindet die Ziffern und füllt sich mit dem Verlauf.
-   zenday.js setzt zd-schritt--quer (nächster Schritt rechts) oder zd-schritt--runter (darunter). */
-.zd-schritt { position: relative; }
-.zd-schritt::before { position: relative; z-index: 2; }
-.zd-schritt--quer::after, .zd-schritt--runter::after {
-  content: ""; position: absolute; z-index: 1; pointer-events: none; border-radius: 2px;
-  background: var(--zd-verlauf) 0 0 / 100% 100% no-repeat, var(--zd-linie-stark);
+/* 20.19 Schritte mit Licht: Die Karte unter der Maus leuchtet auf (Lichtkegel folgt der Maus,
+   feiner violetter Rand), die übrigen Karten treten etwas zurück. Die Ziffern bleiben immer voll
+   sichtbar und schimmern ruhig im Verlauf. Ohne Maus (Touch) bleibt alles voll sichtbar. */
+.zd-schritt { position: relative; isolation: isolate; --mx: 50%; --my: -300px; transition: opacity 350ms var(--zd-kurve), box-shadow 350ms var(--zd-kurve), transform 350ms var(--zd-kurve); }
+.zd-schritt::before { position: relative; z-index: 2; background-size: 220% 100%; background-position: 0% 50%; }
+.zd-schritt > * { position: relative; z-index: 1; }
+.zd-schritt::after {
+  content: ""; position: absolute; inset: 0; z-index: 0; border-radius: inherit; pointer-events: none;
+  background: radial-gradient(360px circle at var(--mx) var(--my), rgba(155, 92, 246, 0.10), rgba(59, 130, 246, 0.05) 45%, transparent 70%);
+  opacity: 0; transition: opacity 350ms var(--zd-kurve);
 }
-.zd-schritt--quer::after { height: 2px; top: calc(var(--zd-s-6) + 19px); left: calc(var(--zd-s-5) + 46px); width: calc(100% - var(--zd-s-5) - 52px + var(--_luecke, 1rem) + var(--zd-s-5)); }
-.zd-schritt--runter::after { width: 2px; left: calc(var(--zd-s-5) + 19px); top: calc(var(--zd-s-5) + 46px); height: calc(100% - var(--zd-s-5) - 52px + var(--_luecke, 1.5rem) + var(--zd-s-5)); }
-@media (min-width: 720px) { .zd-schritt--runter::after { top: calc(var(--zd-s-6) + 46px); height: calc(100% - var(--zd-s-6) - 52px + var(--_luecke, 1rem) + var(--zd-s-6)); } }
 @media (prefers-reduced-motion: no-preference) {
-  .zd-js .zd-schritt--quer::after { background-size: 0% 100%, auto; transition: background-size 900ms var(--zd-kurve) calc(var(--zd-verzoegerung, 0ms) + 450ms); }
-  .zd-js .zd-schritt--runter::after { background-size: 100% 0%, auto; transition: background-size 900ms var(--zd-kurve) calc(var(--zd-verzoegerung, 0ms) + 450ms); }
-  .zd-js .zd-schritt.ist-sichtbar::after { background-size: 100% 100%, auto; }
+  .zd-schritt::before { animation: zd-ziffer-schimmer 7s ease-in-out infinite alternate; }
+  .zd-schritt:nth-child(2)::before { animation-delay: -2.3s; }
+  .zd-schritt:nth-child(3)::before { animation-delay: -4.6s; }
+  .zd-schritt:nth-child(4)::before { animation-delay: -1.2s; }
+}
+@keyframes zd-ziffer-schimmer { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
+@media (hover: hover) {
+  .zd-schritt:hover { box-shadow: 0 0 0 1.5px rgba(155, 92, 246, 0.35), var(--zd-schatten); transform: translateY(-3px); }
+  .zd-schritt:hover::after { opacity: 1; }
+  .zd-schritt:hover::before { box-shadow: 0 0 0 6px rgba(155, 92, 246, 0.14); }
+  .zd-schritte:hover > .zd-schritt:not(:hover) > * { opacity: 0.45; }
+  .zd-schritte:hover > .zd-schritt:not(:hover) { box-shadow: none; }
+  .zd-schritt > * { transition: opacity 350ms var(--zd-kurve); }
 }
 .zd-schritte-ziel { display: flex; flex-wrap: wrap; align-items: center; gap: var(--zd-s-3) var(--zd-s-5); margin-top: var(--zd-s-6); }
 
