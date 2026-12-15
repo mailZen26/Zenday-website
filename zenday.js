@@ -1,4 +1,4 @@
-/* zenday.js — optionale Komfortfunktionen zu zenday.css (Version 0.8.0: Feinschliff mit Spotlight, Zähler, Einblenden, Header-Schatten, Laufband)
+/* zenday.js — optionale Komfortfunktionen zu zenday.css (Version 0.8.1: Tipp-Animation in Formularen, Feinschliff mit Spotlight, Zähler, Einblenden, Header-Schatten, Laufband)
    Einbinden am Ende des <body>: <script src="/zenday.js" defer></script>
    Ohne dieses Skript funktioniert alles weiterhin, nur das Menü schließt sich nicht von selbst. */
 (function () {
@@ -396,6 +396,33 @@
     var box = tab.closest('.zd-tabs') || tab;
     box.scrollIntoView({ behavior: ruhig ? 'auto' : 'smooth', block: 'start' });
     tab.focus({ preventScroll: true });
+  });
+
+  // Tipp-Animation: Formulare mit data-tipp-animation schreiben die Beispiele aus
+  // data-tipp-beispiel Buchstabe für Buchstabe als graue Platzhalter in die Felder,
+  // sobald das Formular ins Bild kommt. Tippt jemand selbst, stehen alle Beispiele sofort fertig da.
+  document.querySelectorAll('form[data-tipp-animation]').forEach(function (form) {
+    var felder = Array.prototype.slice.call(form.querySelectorAll('[data-tipp-beispiel]'));
+    if (!felder.length) return;
+    var fertig = function () { felder.forEach(function (f) { f.placeholder = f.getAttribute('data-tipp-beispiel'); }); };
+    if (ruhig || !('IntersectionObserver' in window)) { fertig(); return; }
+    var abgebrochen = false, timer = null;
+    var abbrechen = function () { abgebrochen = true; clearTimeout(timer); fertig(); };
+    form.addEventListener('focusin', abbrechen, { once: true });
+    var tippe = function (i, n) {
+      if (abgebrochen || i >= felder.length) return;
+      var f = felder[i], text = f.getAttribute('data-tipp-beispiel');
+      if (f.value) { timer = setTimeout(function () { tippe(i + 1, 0); }, 0); return; }
+      f.placeholder = text.slice(0, n) + (n < text.length ? '|' : '');
+      if (n < text.length) timer = setTimeout(function () { tippe(i, n + 1); }, 45 + Math.random() * 55);
+      else timer = setTimeout(function () { tippe(i + 1, 0); }, 450);
+    };
+    var start = new IntersectionObserver(function (e) {
+      if (!e[0].isIntersecting) return;
+      start.disconnect();
+      timer = setTimeout(function () { tippe(0, 0); }, 500);
+    }, { threshold: 0.4 });
+    start.observe(form);
   });
 
   // Spotlight-Karten: Mausposition als CSS-Variablen

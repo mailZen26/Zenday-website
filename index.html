@@ -730,10 +730,10 @@
         <div class="zd-formular-box zd-strahl">
           <h3>Wartelistenplatz sichern</h3>
           <p class="zd-leise">Dauert 30 Sekunden. Unverbindlich und kostenlos.</p>
-          <form class="zd-formular" data-warteliste novalidate>
-            <div class="zd-feld"><label for="wl-vorname">Vorname<span class="zd-pflicht" aria-hidden="true">*</span></label><input class="zd-input" id="wl-vorname" name="vorname" type="text" autocomplete="given-name" required></div>
-            <div class="zd-feld"><label for="wl-email">Praxis-E-Mail<span class="zd-pflicht" aria-hidden="true">*</span></label><input class="zd-input" id="wl-email" name="email" type="email" autocomplete="email" inputmode="email" required></div>
-            <div class="zd-feld"><label for="wl-telefon">Telefon<span class="zd-pflicht" aria-hidden="true">*</span></label><input class="zd-input" id="wl-telefon" name="telefon" type="tel" autocomplete="tel" inputmode="tel" required></div>
+          <form class="zd-formular" data-warteliste data-tipp-animation novalidate>
+            <div class="zd-feld"><label for="wl-vorname">Vorname<span class="zd-pflicht" aria-hidden="true">*</span></label><input class="zd-input" data-tipp-beispiel="z. B. Anna" id="wl-vorname" name="vorname" type="text" autocomplete="given-name" required></div>
+            <div class="zd-feld"><label for="wl-email">Praxis-E-Mail<span class="zd-pflicht" aria-hidden="true">*</span></label><input class="zd-input" data-tipp-beispiel="z. B. anna@praxis-am-park.de" id="wl-email" name="email" type="email" autocomplete="email" inputmode="email" required></div>
+            <div class="zd-feld"><label for="wl-telefon">Telefon<span class="zd-pflicht" aria-hidden="true">*</span></label><input class="zd-input" data-tipp-beispiel="z. B. 0211 123 45 67" id="wl-telefon" name="telefon" type="tel" autocomplete="tel" inputmode="tel" required></div>
             <div class="zd-feld"><label for="wl-rolle">Ihre Rolle<span class="zd-pflicht" aria-hidden="true">*</span></label>
               <select class="zd-select" id="wl-rolle" name="rolle" required><option value="">Bitte wählen</option><option>Praxisinhaber/in</option><option>Praxismanager/in</option><option>QM-Beauftragte/r</option><option>Empfang/Assistenz</option><option>Andere</option></select></div>
             <label class="zd-check"><input type="checkbox" name="bestandskunde" value="ja"><span>Wir nutzen zenday bereits.</span></label>
@@ -961,7 +961,7 @@
   });
 })();
 </script>
-<script src="/zenday.js?v=0.8.0" defer></script>
+<script src="/zenday.js?v=0.8.1" defer></script>
 <script src="/warteliste.js?v=1.0" defer></script>
 </body>
 </html>
