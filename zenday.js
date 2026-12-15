@@ -384,6 +384,20 @@
   var ruhig = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   doc.classList.add('zd-js');
 
+  // Links mit data-zeige-tab="TAB-ID" öffnen einen Tab der Feature-Tabs und scrollen hin
+  // (ohne JavaScript springt der Link per href zum Panel, dann sind alle Panels sichtbar)
+  document.addEventListener('click', function (e) {
+    var link = e.target.closest && e.target.closest('[data-zeige-tab]');
+    if (!link) return;
+    var tab = document.getElementById(link.getAttribute('data-zeige-tab'));
+    if (!tab) return;
+    e.preventDefault();
+    tab.click();
+    var box = tab.closest('.zd-tabs') || tab;
+    box.scrollIntoView({ behavior: ruhig ? 'auto' : 'smooth', block: 'start' });
+    tab.focus({ preventScroll: true });
+  });
+
   // Spotlight-Karten: Mausposition als CSS-Variablen
   if (window.matchMedia('(hover: hover)').matches) {
     document.querySelectorAll('.zd-karte--spot').forEach(function (k) {

@@ -248,6 +248,26 @@
 }
 </script>
 <style>
+  .bento-funktionen { margin-bottom: var(--zd-s-8); }
+  /* Handy: kompakte 2-Spalten-Kacheln ohne Vorschau, die Details folgen in den Tabs */
+  @media (max-width: 719px) {
+    .bento-funktionen { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--zd-s-3); margin-bottom: var(--zd-s-6); }
+    .bento-funktionen .zd-bento__kachel { --_pad: var(--zd-s-4); gap: var(--zd-s-2); border-radius: var(--zd-radius); }
+    .bento-funktionen .zd-bento__kachel--breit { grid-column: span 2; }
+    .bento-funktionen :is(.zd-bento__flaeche, p, .bento__mehr, .zd-badge) { display: none; }
+    .bento-funktionen h3 { font-size: var(--zd-fs-s); line-height: 1.3; }
+    .bento-funktionen .zd-icon { width: 40px; height: 40px; border-radius: 12px; }
+  }
+  .bento-funktionen .zd-reihe { width: 100%; }
+  .bento__mehr { display: inline-flex; align-items: center; gap: var(--zd-s-1); font-size: var(--zd-fs-s); font-weight: 600; color: var(--zd-blau-tief); }
+  .bento__mehr svg { width: 16px; height: 16px; stroke: currentColor; stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; transition: transform var(--zd-dauer) var(--zd-kurve); }
+  .zd-bento__kachel:hover .bento__mehr svg { transform: translateX(3px); }
+  .mini { display: grid; gap: var(--zd-s-2); padding: var(--zd-s-4); background: var(--zd-weiss); border: 1px solid var(--zd-linie); border-radius: var(--zd-radius-s) var(--zd-radius-s) 0 0; box-shadow: var(--zd-schatten); font-size: var(--zd-fs-xs); }
+  .mini__zeile { display: flex; justify-content: space-between; align-items: center; gap: var(--zd-s-2); padding: var(--zd-s-2) var(--zd-s-3); border-radius: var(--zd-radius-s); background: var(--zd-grund); color: var(--zd-anthrazit); }
+  .mini__feld { background: var(--zd-violett-hell); color: var(--zd-violett); font-weight: 600; padding: 0 0.4em; border-radius: 6px; }
+  .mini .zd-blase { font-size: var(--zd-fs-xs); }
+  .bento-funktionen .zd-bento__kachel--hoch .zd-bento__flaeche { flex: 1; }
+  .bento-funktionen .zd-bento__kachel--hoch .mini { align-self: flex-end; }
   .themenband { padding-block: var(--zd-s-5); border-block: 1px solid var(--zd-linie); background: var(--zd-weiss); }
 </style>
 </head>
@@ -470,10 +490,58 @@
       <div class="zd-einblenden zd-sektion-kopf zd-sektion-kopf--mitte">
         <span class="zd-eyebrow">Funktionen</span>
         <h2>Alles, was das QM Ihrer Zahnarztpraxis braucht, an einem Ort</h2>
-        <p>QM-Handbuch, Prüffristen der Geräte, Pflichtunterweisungen und Hygieneplan: Wählen Sie eine Funktion und sehen Sie, wie sie in zenday aussieht.</p>
+        <p>QM-Handbuch, Prüffristen der Geräte, Pflichtunterweisungen und Hygieneplan: Wählen Sie eine Funktion, und darunter sehen Sie, wie sie in zenday aussieht.</p>
       </div>
 
-      <div class="zd-tabs">
+      <div class="zd-bento zd-einblenden-gruppe bento-funktionen">
+        <a class="zd-bento__kachel zd-bento__kachel--breit" href="#p-sf" data-zeige-tab="t-sf">
+          <span class="zd-reihe zd-reihe--zwischen"><span class="zd-icon zd-icon--violett"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7"/><path d="M17 15l2 2 3-4"/></svg></span></span>
+          <h3>Smart Fields</h3>
+          <p>Praxisname, Verantwortliche und Geräte einmal eintragen. zenday setzt sie in alle QM-Dokumente ein.</p>
+          <span class="bento__mehr">Ansehen <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          <span class="zd-bento__flaeche" aria-hidden="true"><span class="mini"><span class="mini__zeile"><span>Hygienebeauftragte: <span class="mini__feld">Lea Wagner</span></span><span class="zd-badge zd-badge--tuerkis">eingesetzt</span></span><span class="mini__zeile"><span>Sterilisator: <span class="mini__feld">MELAG Vacuklav 41 B+</span></span><span class="zd-badge zd-badge--tuerkis">eingesetzt</span></span></span></span>
+        </a>
+        <a class="zd-bento__kachel zd-bento__kachel--hoch" href="#p-tf" data-zeige-tab="t-tf">
+          <span class="zd-reihe zd-reihe--zwischen"><span class="zd-icon zd-icon--violett"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5M12 16.5h.01"/></svg></span><span class="zd-badge zd-badge--violett">Im Test</span></span>
+          <h3>KI für alle Fragen des Teams</h3>
+          <p>Antworten aus den Dokumenten Ihrer Praxis, immer mit Quelle zum Nachlesen.</p>
+          <span class="bento__mehr">Ansehen <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          <span class="zd-bento__flaeche" aria-hidden="true"><span class="mini"><span class="zd-blase zd-blase--frage">Wer ist bei uns Brandschutzhelfer:in?</span><span class="zd-blase zd-blase--ki">Lea Wagner und Tim Schulz.<small>Quelle: Organigramm der Praxis</small></span><span class="zd-blase zd-blase--frage">Wie geben wir den Thermodesinfektor frei?</span><span class="zd-blase zd-blase--ki">Das steht in Ihrer Arbeitsanweisung zur Aufbereitung, Schritt 4.<small>Quelle: AA Aufbereitung</small></span></span></span>
+        </a>
+        <a class="zd-bento__kachel" href="#p-ak" data-zeige-tab="t-ak">
+          <span class="zd-reihe zd-reihe--zwischen"><span class="zd-icon zd-icon--tuerkis"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></span></span>
+          <h3>Aufgabenketten</h3>
+          <p>Prüfungen und Fristen landen bei der richtigen Person.</p>
+          <span class="bento__mehr">Ansehen <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          <span class="zd-bento__flaeche" aria-hidden="true"><span class="mini"><span class="mini__zeile"><span>Konstanzprüfung OPG</span><span class="zd-badge zd-badge--gelb">Heute</span></span><span class="mini__zeile"><span>Chargenfreigabe</span><span class="zd-badge zd-badge--tuerkis">Erledigt</span></span></span></span>
+        </a>
+        <a class="zd-bento__kachel" href="#p-ki" data-zeige-tab="t-ki">
+          <span class="zd-reihe zd-reihe--zwischen"><span class="zd-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/></svg></span></span>
+          <h3>KI für Ihre Geräte</h3>
+          <p>Geräte angelegt, Prüfaufgaben passend, Fragen zur Anleitung sofort beantwortet.</p>
+          <span class="bento__mehr">Ansehen <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+        <a class="zd-bento__kachel" href="#p-uw" data-zeige-tab="t-uw">
+          <span class="zd-reihe zd-reihe--zwischen"><span class="zd-icon zd-icon--koralle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></span></span>
+          <h3>Digitale Unterweisungen</h3>
+          <p>Verteilen, digital unterschreiben lassen, Stand jederzeit sehen.</p>
+          <span class="bento__mehr">Ansehen <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+        <a class="zd-bento__kachel" href="#p-hb" data-zeige-tab="t-hb">
+          <span class="zd-reihe zd-reihe--zwischen"><span class="zd-icon zd-icon--gelb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2z"/><path d="M4 17a2 2 0 0 1 2-2h12M9 7h5"/></svg></span></span>
+          <h3>Praxishandbuch</h3>
+          <p>Ihre eigenen Abläufe an einer Stelle. Das Team findet Antworten, ohne zu fragen.</p>
+          <span class="bento__mehr">Ansehen <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+        <a class="zd-bento__kachel" href="#p-ad" data-zeige-tab="t-ad">
+          <span class="zd-reihe zd-reihe--zwischen"><span class="zd-icon zd-icon--tuerkis"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span></span>
+          <h3>Aktuelle Dokumente</h3>
+          <p>Bei Gesetzesänderungen passen wir Ihre QM-Dokumente an.</p>
+          <span class="bento__mehr">Ansehen <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+      </div>
+
+      <div class="zd-tabs" id="funktionen-details">
         <div class="zd-tabs__leiste" role="tablist" aria-label="Funktionen">
           <button role="tab" id="t-sf" aria-controls="p-sf" aria-selected="true"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h7"/><path d="M17 15l2 2 3-4"/></svg>Smart Fields</button>
           <button role="tab" id="t-ak" aria-controls="p-ak" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>Aufgabenketten</button>
