@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="de">
 <head>
+<script>document.documentElement.classList.add('zd-js');</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="facebook-domain-verification" content="4a0wkbj80tu45yy6ojevruioppk9ig" />
@@ -16,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/zenday.css?v=0.5.1">
+<link rel="stylesheet" href="/zenday.css?v=0.6.0">
 <style>
   /* Seitenspezifisch: nur was zenday.css noch nicht abdeckt.
      Bewusst nur heller Modus, so wie es die Marke vorsieht. */
@@ -246,6 +247,9 @@
  ]
 }
 </script>
+<style>
+  .themenband { padding-block: var(--zd-s-5); border-block: 1px solid var(--zd-linie); background: var(--zd-weiss); }
+</style>
 </head>
 <body>
 <a class="zd-skip-link" href="#inhalt">Zum Inhalt springen</a>
@@ -306,6 +310,7 @@
 
   <!-- HERO -->
   <section class="zd-hero zd-hero--ellipse" id="top">
+    <div class="zd-muster" aria-hidden="true"></div>
     <div class="zd-container">
       <div class="zd-split zd-split--text-breit">
         <div class="zd-stack zd-stack--weit">
@@ -315,8 +320,8 @@
             <p class="zd-lead">zenday ist die QM-Software, die als rechte Hand Ihrer Praxismanagerin arbeitet. Die KI erinnert an Fristen, fasst nach und verteilt Aufgaben im Team. Sie behalten den Überblick und entscheiden, was zählt.</p>
           </div>
           <div class="zd-reihe zd-reihe--stapeln">
-            <a class="zd-btn zd-btn--primaer zd-btn--gross" href="https://calendly.com/digitalesqm/demo-praesentation">Demo in 15 Minuten</a>
-            <a class="zd-btn zd-btn--sekundaer zd-btn--gross" href="#smart-fields">So funktionieren Smart Fields</a>
+            <a class="zd-btn zd-btn--primaer zd-btn--glanz zd-btn--gross" href="https://calendly.com/digitalesqm/demo-praesentation">Demo in 15 Minuten <svg class="zd-btn__pfeil" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a class="zd-btn zd-btn--sekundaer zd-btn--ring zd-btn--gross" href="#smart-fields">So funktionieren Smart Fields</a>
           </div>
           <div class="zd-vertrauen">
             <span>Über 200 Praxisstandorte</span>
@@ -356,10 +361,28 @@
     </div>
   </section>
 
+  <!-- LAUFBAND: QM-THEMEN -->
+  <section class="themenband" aria-label="Themen, die zenday abdeckt">
+    <div class="zd-laufband">
+      <ul class="zd-laufband__spur">
+        <li><span class="zd-laufband__element"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Hygieneplan</span></li>
+        <li><span class="zd-laufband__element"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Medizinprodukte-Aufbereitung</span></li>
+        <li><span class="zd-laufband__element"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Röntgen-Konstanzprüfung</span></li>
+        <li><span class="zd-laufband__element"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Pflichtunterweisungen</span></li>
+        <li><span class="zd-laufband__element"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Gefährdungsbeurteilung</span></li>
+        <li><span class="zd-laufband__element"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Gerätefristen</span></li>
+        <li><span class="zd-laufband__element"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Datenschutz</span></li>
+        <li><span class="zd-laufband__element"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Brandschutz</span></li>
+        <li><span class="zd-laufband__element"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Notfallmanagement</span></li>
+        <li><span class="zd-laufband__element"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>QM-Handbuch</span></li>
+      </ul>
+    </div>
+  </section>
+
   <!-- SMART FIELDS: BEDIENUNG UND LIVE-DEMO -->
   <section class="zd-sektion zd-sektion--weiss" id="smart-fields">
     <div class="zd-container">
-      <div class="zd-sektion-kopf">
+      <div class="zd-einblenden zd-sektion-kopf">
         <span class="zd-eyebrow">Smart Fields</span>
         <h2>Einmal eintragen. In jedem Dokument richtig.</h2>
         <p>Probieren Sie es aus: Ändern Sie unten eine Angabe und sehen Sie, wie zenday sie in die Hygienedokumente Ihrer Praxis einsetzt.</p>
@@ -373,7 +396,7 @@
             <source src="/assets/videos/smart-fields.mp4" type="video/mp4">
           </video>
         </div>
-        <ol class="zd-schritte">
+        <ol class="zd-schritte zd-einblenden-gruppe">
           <li class="zd-schritt"><h3>Einmal eintragen</h3><p>Praxisname, Verantwortliche und Geräte erfassen Sie an einer Stelle. Ihre Geräte legen wir mit dem Smart Fill Service für Sie an.</p></li>
           <li class="zd-schritt"><h3>Automatisch eingesetzt</h3><p>zenday setzt jede Angabe in alle Dokumente ein, in denen sie vorkommt: Hygieneplan, Arbeitsanweisungen, Prüflisten, Unterweisungen.</p></li>
           <li class="zd-schritt"><h3>An einer Stelle ändern</h3><p>Wechselt die Hygienebeauftragte oder kommt ein neues Gerät dazu, ändern Sie es einmal. Alle Dokumente zeigen den neuen Stand.</p></li>
@@ -418,10 +441,10 @@
 
       <p class="zd-hinweis zd-hinweis--erfolg zd-mt-6">Seit Einführung der Smart Fields sind neue Praxen nach rund drei Wochen begehungsbereit.</p>
 
-      <div class="zd-sektion-kopf zd-mt-8 sf-kopf">
+      <div class="zd-einblenden zd-sektion-kopf zd-mt-8 sf-kopf">
         <h3>Warum Smart Fields mehr sind als Platzhalter</h3>
       </div>
-      <div class="zd-grid zd-grid--3">
+      <div class="zd-grid zd-grid--3 zd-einblenden-gruppe">
         <article class="zd-karte">
           <span class="zd-icon zd-icon--koralle"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg></span>
           <h4>Aktuell bleiben, ohne neu zu schreiben</h4>
@@ -444,7 +467,7 @@
   <!-- FUNKTIONEN: SHOWCASE MIT TABS -->
   <section class="zd-sektion" id="funktionen">
     <div class="zd-container">
-      <div class="zd-sektion-kopf zd-sektion-kopf--mitte">
+      <div class="zd-einblenden zd-sektion-kopf zd-sektion-kopf--mitte">
         <span class="zd-eyebrow">Funktionen</span>
         <h2>Alles, was das QM Ihrer Zahnarztpraxis braucht, an einem Ort</h2>
         <p>QM-Handbuch, Prüffristen der Geräte, Pflichtunterweisungen und Hygieneplan: Wählen Sie eine Funktion und sehen Sie, wie sie in zenday aussieht.</p>
@@ -636,7 +659,7 @@
           <div class="zd-hinweis zd-hinweis--info"><span><strong>Für die ersten 20 Praxen:</strong> 20 % auf die Jahresgebühr. Start im März 2027. Sie nutzen zenday schon? Dann tragen Sie sich ebenfalls ein.</span></div>
           <a class="zd-btn zd-btn--link" href="/ki-teamassistenz/">Mehr zur KI Teamassistenz</a>
         </div>
-        <div class="zd-formular-box">
+        <div class="zd-formular-box zd-strahl">
           <h3>Wartelistenplatz sichern</h3>
           <p class="zd-leise">Dauert 30 Sekunden. Unverbindlich und kostenlos.</p>
           <form class="zd-formular" data-warteliste novalidate>
@@ -665,17 +688,17 @@
   <!-- FÜR IHRE PRAXIS: SEGMENTE -->
   <section class="zd-sektion zd-sektion--weiss" id="praxis">
     <div class="zd-container">
-      <div class="zd-sektion-kopf">
+      <div class="zd-einblenden zd-sektion-kopf">
         <span class="zd-eyebrow">Für Ihre Praxis</span>
         <h2>Jede Praxis tickt anders</h2>
         <p>Eine Einzelpraxis braucht andere Funktionen als ein Verbund mit zehn Standorten. Wählen Sie, was zu Ihnen passt.</p>
       </div>
-      <div class="zd-grid zd-grid--3">
-        <a class="zd-karte zd-karte--link" href="/praxis/einzelpraxis/"><span class="zd-badge zd-badge--blau">Einzelpraxis</span><strong class="zd-h4">„Ich muss alles selbst im Kopf haben.“</strong><span class="zd-klein zd-leise">Erinnerungen, Jahresvorschau und ein schneller Start.</span></a>
-        <a class="zd-karte zd-karte--link" href="/praxis/mehrbehandlerpraxis/"><span class="zd-badge zd-badge--violett">Mehrbehandlerpraxis</span><strong class="zd-h4">„Was mit vier Leuten lief, trägt mit zwölf nicht mehr.“</strong><span class="zd-klein zd-leise">Einarbeitung, Wissen im Team und klare Zuständigkeiten.</span></a>
-        <a class="zd-karte zd-karte--link" href="/praxis/grosspraxis-mvz/"><span class="zd-badge zd-badge--tuerkis">Großpraxis &amp; MVZ</span><strong class="zd-h4">„Zwischen den Schichten geht etwas verloren.“</strong><span class="zd-klein zd-leise">Schichtübergabe, Bereiche und Gesamtübersicht.</span></a>
-        <a class="zd-karte zd-karte--link" href="/praxis/mehrere-standorte/"><span class="zd-badge zd-badge--gelb">Mehrere Standorte</span><strong class="zd-h4">„Jeder Standort macht es anders.“</strong><span class="zd-klein zd-leise">Gemeinsame Standards und Status je Standort.</span></a>
-        <a class="zd-karte zd-karte--link" href="/praxis/praxisketten/"><span class="zd-badge zd-badge--koralle">Praxisketten &amp; Verbünde</span><strong class="zd-h4">„Jeder neue Standort fängt bei null an.“</strong><span class="zd-klein zd-leise">Wiederholbare Abläufe für Eröffnungen und Übernahmen.</span></a>
+      <div class="zd-grid zd-grid--3 zd-einblenden-gruppe">
+        <a class="zd-karte zd-karte--link zd-karte--spot" href="/praxis/einzelpraxis/"><span class="zd-badge zd-badge--blau">Einzelpraxis</span><strong class="zd-h4">„Ich muss alles selbst im Kopf haben.“</strong><span class="zd-klein zd-leise">Erinnerungen, Jahresvorschau und ein schneller Start.</span></a>
+        <a class="zd-karte zd-karte--link zd-karte--spot" href="/praxis/mehrbehandlerpraxis/"><span class="zd-badge zd-badge--violett">Mehrbehandlerpraxis</span><strong class="zd-h4">„Was mit vier Leuten lief, trägt mit zwölf nicht mehr.“</strong><span class="zd-klein zd-leise">Einarbeitung, Wissen im Team und klare Zuständigkeiten.</span></a>
+        <a class="zd-karte zd-karte--link zd-karte--spot" href="/praxis/grosspraxis-mvz/"><span class="zd-badge zd-badge--tuerkis">Großpraxis &amp; MVZ</span><strong class="zd-h4">„Zwischen den Schichten geht etwas verloren.“</strong><span class="zd-klein zd-leise">Schichtübergabe, Bereiche und Gesamtübersicht.</span></a>
+        <a class="zd-karte zd-karte--link zd-karte--spot" href="/praxis/mehrere-standorte/"><span class="zd-badge zd-badge--gelb">Mehrere Standorte</span><strong class="zd-h4">„Jeder Standort macht es anders.“</strong><span class="zd-klein zd-leise">Gemeinsame Standards und Status je Standort.</span></a>
+        <a class="zd-karte zd-karte--link zd-karte--spot" href="/praxis/praxisketten/"><span class="zd-badge zd-badge--koralle">Praxisketten &amp; Verbünde</span><strong class="zd-h4">„Jeder neue Standort fängt bei null an.“</strong><span class="zd-klein zd-leise">Wiederholbare Abläufe für Eröffnungen und Übernahmen.</span></a>
         <div class="zd-karte rolle">
           <span class="zd-icon zd-icon--violett"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c2 .7 3.2 2.5 3.5 5.2"/></svg></span>
           <strong class="zd-h4">Für Praxismanagerinnen</strong>
@@ -688,12 +711,12 @@
   <!-- SO STARTEN SIE -->
   <section class="zd-sektion zd-sektion--zart" id="start">
     <div class="zd-container">
-      <div class="zd-sektion-kopf">
+      <div class="zd-einblenden zd-sektion-kopf">
         <span class="zd-eyebrow">So starten Sie</span>
         <h2>In rund drei Wochen begehungsbereit</h2>
         <p>Seit es die Smart Fields gibt, sind neue Praxen nach etwa drei Wochen begehungsbereit. Wir begleiten Sie bei jedem Schritt.</p>
       </div>
-      <ol class="zd-schritte">
+      <ol class="zd-schritte zd-einblenden-gruppe">
         <li class="zd-schritt"><h3>Demo buchen</h3><p>In 15 Minuten zeigen wir Ihnen, wie zenday in Ihrer Praxis arbeitet.</p></li>
         <li class="zd-schritt"><h3>Gemeinsam einrichten</h3><p>Wir legen Ihre Geräte an und schulen die Verantwortlichen und Ihr Team online.</p></li>
         <li class="zd-schritt"><h3>Ruhig weiterarbeiten</h3><p>Fristen und Aufgaben laufen im Hintergrund. In Check-in-Calls planen wir die nächsten Schritte.</p></li>
@@ -712,11 +735,11 @@
   <!-- KENNZAHLEN -->
   <section class="zd-sektion zd-sektion--weiss">
     <div class="zd-container">
-      <div class="zd-grid zd-grid--4 zd-grid--kompakt">
-        <div class="zd-kennzahl"><span class="zd-kennzahl__wert">200+</span><span class="zd-kennzahl__label">Praxisstandorte</span></div>
-        <div class="zd-kennzahl"><span class="zd-kennzahl__wert">2.000+</span><span class="zd-kennzahl__label">Nutzer im Praxisalltag</span></div>
-        <div class="zd-kennzahl"><span class="zd-kennzahl__wert">25+</span><span class="zd-kennzahl__label">begleitete Begehungen</span></div>
-        <div class="zd-kennzahl"><span class="zd-kennzahl__wert">3 Wochen</span><span class="zd-kennzahl__label">bis begehungsbereit</span></div>
+      <div class="zd-kennzahlen">
+        <div class="zd-kennzahl"><span class="zd-kennzahl__wert" data-zaehlen="200" data-suffix="+">200+</span><span class="zd-kennzahl__label">Praxisstandorte</span></div>
+        <div class="zd-kennzahl"><span class="zd-kennzahl__wert" data-zaehlen="2000" data-suffix="+">2.000+</span><span class="zd-kennzahl__label">Nutzer im Praxisalltag</span></div>
+        <div class="zd-kennzahl"><span class="zd-kennzahl__wert" data-zaehlen="25" data-suffix="+">25+</span><span class="zd-kennzahl__label">begleitete Begehungen</span></div>
+        <div class="zd-kennzahl"><span class="zd-kennzahl__wert" data-zaehlen="3" data-suffix=" Wochen">3 Wochen</span><span class="zd-kennzahl__label">bis begehungsbereit</span></div>
       </div>
     </div>
   </section>
@@ -729,17 +752,17 @@
           <span class="zd-eyebrow">zenday Learning Lab</span>
           <h2>Wissen für Ihr Praxis-QM, kostenlos</h2>
           <p class="zd-lead">E-Books, Leitfäden und Mini-Apps für Praxisinhaber:innen und Praxismanager:innen: zur <a href="/ebooks/begehung/">Praxisbegehung</a>, zu den <a href="/ebooks/pflichtunterweisungen/">Pflichtunterweisungen</a>, zur <a href="/learning-lab/mini-apps/gefaehrdungsbeurteilung/">Gefährdungsbeurteilung</a> und zu den <a href="/learning-lab/mini-apps/fristen-generator/">Prüffristen</a> Ihrer Zahnarztpraxis. Regelmäßig kommen neue Themen dazu.</p>
-          <div class="zd-reihe zd-mt-4"><a class="zd-btn zd-btn--sekundaer" href="/learning-lab/">Zum Learning Lab</a></div>
+          <div class="zd-reihe zd-mt-4"><a class="zd-btn zd-btn--sekundaer zd-btn--ring" href="/learning-lab/">Zum Learning Lab</a></div>
         </div>
         <div class="zd-stack">
-          <a class="zd-karte zd-karte--link zd-karte--gross" href="/learning-lab/mini-apps/begehungs-check/">
+          <a class="zd-karte zd-karte--link zd-karte--gross zd-karte--spot" href="/learning-lab/mini-apps/begehungs-check/">
             <span class="zd-stack zd-stack--eng">
               <span class="zd-badge zd-badge--tuerkis">Mini-App · kostenlos</span>
               <strong class="zd-h4">Begehungs-Check: Wie begehungsbereit ist Ihre Praxis?</strong>
               <span class="zd-klein zd-leise">19 Fragen, 5 Minuten, eine Ampel pro Bereich. Lückenreport per E-Mail.</span>
             </span>
           </a>
-          <a class="zd-karte zd-karte--link zd-karte--gross ebook" href="/ebooks/compliance/">
+          <a class="zd-karte zd-karte--link zd-karte--gross zd-karte--spot ebook" href="/ebooks/compliance/">
             <span class="ebook__cover" aria-hidden="true">Compliance Update 2024–2026</span>
             <span class="zd-stack zd-stack--eng">
               <span class="zd-badge zd-badge--gelb">E-Book · 8 Seiten</span>
@@ -755,7 +778,7 @@
   <!-- FAQ -->
   <section class="zd-sektion zd-sektion--weiss" id="faq">
     <div class="zd-container zd-container--schmal">
-      <div class="zd-sektion-kopf zd-sektion-kopf--mitte">
+      <div class="zd-einblenden zd-sektion-kopf zd-sektion-kopf--mitte">
         <span class="zd-eyebrow">FAQ</span>
         <h2>Häufige Fragen</h2>
       </div>
@@ -780,7 +803,7 @@
     <div class="zd-container zd-mitte zd-stack">
       <h2>Mehr Ruhe im Praxisalltag</h2>
       <p class="zd-lead" style="color:inherit">Sehen Sie in 15 Minuten, wie zenday in Ihrer Praxis arbeitet.</p>
-      <div class="zd-reihe zd-reihe--mitte zd-reihe--stapeln zd-mt-4"><a class="zd-btn zd-btn--primaer zd-btn--gross" href="https://calendly.com/digitalesqm/demo-praesentation">Demo buchen</a></div>
+      <div class="zd-reihe zd-reihe--mitte zd-reihe--stapeln zd-mt-4"><a class="zd-btn zd-btn--primaer zd-btn--glanz zd-btn--gross" href="https://calendly.com/digitalesqm/demo-praesentation">Demo buchen <svg class="zd-btn__pfeil" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
     </div>
   </section>
 </main>
@@ -870,7 +893,7 @@
   });
 })();
 </script>
-<script src="/zenday.js?v=0.7.0" defer></script>
+<script src="/zenday.js?v=0.8.0" defer></script>
 <script src="/warteliste.js?v=1.0" defer></script>
 </body>
 </html>

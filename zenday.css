@@ -1,6 +1,6 @@
 /* ==========================================================================
    zenday.css — Basis-Stylesheet für zenday-Webseiten und Landingpages
-   Version: 0.5.1 (Prototyp) · Stand: 2026-11-26
+   Version: 0.6.0 (Prototyp) · Stand: 2026-12-15
    Breakpoints (mobile first):
      Handy   < 640 px   eine Spalte, Menü als Klappmenü
      Tablet  ≥ 640 px   zwei Spalten, Menü weiter als Klappmenü
@@ -8,6 +8,10 @@
    Geräte: Die Seite passt sich allein an die Bildschirmgröße an (keine
      Geräteerkennung). Getestet von 320 px (kleinste Handys) bis 2560 px,
      hoch und quer, mit Touch und Maus.
+   Änderungen 0.6.0: Feinschliff (Abschnitt 20): CTA mit Glanz, Verlaufskante,
+     Neu-Pill, Punktraster, Spotlight-Karten, Bento-Raster, Lichtstrahl,
+     Kennzahlen-Band mit Zähler, Einblenden beim Scrollen, Header-Schatten,
+     weiches FAQ, Laufband
    Änderungen 0.5.1: hidden-Attribut gilt immer (auch bei zd-stack, zd-grid usw.)
    Änderungen 0.5.0: Ankündigungsleiste (zd-ankuendigung)
    Änderungen 0.4.0: Aufklappmenü in der Navigation (zd-nav__drop) und
@@ -35,6 +39,7 @@
                                                   17. Navigation erweitert
                                                   18. Produkt-Mockups & Tabs
                                                   19. Ankündigungsleiste
+                                                  20. Feinschliff
    Konvention: Alle Klassen beginnen mit "zd-", alle Variablen mit "--zd-".
    ========================================================================== */
 
@@ -961,3 +966,242 @@ hr { border: 0; height: 1px; background: var(--zd-linie); margin: var(--zd-s-6) 
 .zd-ankuendigung__neu { display: inline-block; margin-right: var(--zd-s-2); padding: 0.1em 0.55em; border-radius: var(--zd-radius-pill); background: var(--zd-verlauf-button); color: var(--zd-anthrazit); font-size: var(--zd-fs-xs); font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
 .zd-ankuendigung button { flex: none; width: 44px; height: 44px; margin-right: calc(-1 * var(--zd-s-3)); border: 0; background: none; color: inherit; font-size: 1.4rem; line-height: 1; }
 @media (max-width: 639px) { .zd-ankuendigung__lang { display: none; } }
+
+
+/* 20. FEINSCHLIFF (ab 0.6.0) ============================================== */
+/* Kleine Effekte, die die Seiten hochwertiger wirken lassen. Alle Bausteine
+   sind optional und funktionieren ohne JavaScript; zenday.js ergänzt nur
+   Bewegung (Spotlight, Zähler, Einblenden, Header-Schatten, Laufband).
+   Inspiration: 21st.dev (Spotlight Card, Border Beam, Grid Pattern, Logo
+   Cloud), CodePen (Shiny CTA von Ryan Mulligan, @property-Verläufe),
+   monet.design (Feature-Bento und Stats-Sektionen).                       */
+
+@property --zd-winkel { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+
+/* 20.1 Markierter Text in Markenfarbe */
+::selection { background: var(--zd-violett-hell); color: var(--zd-anthrazit); }
+
+/* 20.2 CTA mit Glanz: <a class="zd-btn zd-btn--primaer zd-btn--glanz">
+        Text <svg class="zd-btn__pfeil">…</svg></a>
+   Ein Lichtstreif zieht alle 7 s und beim Hover über den Button. */
+.zd-btn--glanz { position: relative; isolation: isolate; overflow: hidden; }
+.zd-btn--glanz::after {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  border-radius: inherit; pointer-events: none;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.75) 48%, rgba(255, 255, 255, 0.75) 52%, transparent 70%);
+  transform: translateX(-130%);
+  animation: zd-glanz 7s var(--zd-kurve) 1.2s infinite;
+}
+@keyframes zd-glanz { 0% { transform: translateX(-130%); } 14%, 100% { transform: translateX(130%); } }
+@media (hover: hover) {
+  .zd-btn--glanz:hover::after { animation: zd-glanz-einmal 750ms var(--zd-kurve); }
+}
+@keyframes zd-glanz-einmal { from { transform: translateX(-130%); } to { transform: translateX(130%); } }
+.zd-btn__pfeil { stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; fill: none; transition: transform var(--zd-dauer) var(--zd-kurve); }
+@media (hover: hover) { .zd-btn:hover .zd-btn__pfeil { transform: translateX(3px); } }
+
+/* 20.3 Zweitbutton mit Verlaufskante beim Hover: zd-btn--sekundaer zd-btn--ring */
+@media (hover: hover) {
+  .zd-btn--ring:hover {
+    border-color: transparent;
+    background: linear-gradient(var(--zd-weiss), var(--zd-weiss)) padding-box, var(--zd-verlauf) border-box;
+  }
+}
+
+/* 20.4 Neu-Pill über der Hero-Überschrift (verlinkt) */
+.zd-pill-neu {
+  display: inline-flex; align-items: center; gap: var(--zd-s-2);
+  min-height: 36px; padding: 0.25rem 0.85rem 0.25rem 0.3rem;
+  border-radius: var(--zd-radius-pill);
+  background: var(--zd-weiss); border: 1px solid var(--zd-linie);
+  box-shadow: var(--zd-schatten-s);
+  font-size: var(--zd-fs-s); font-weight: 500; color: var(--zd-anthrazit);
+  text-decoration: none;
+  transition: box-shadow var(--zd-dauer), border-color var(--zd-dauer);
+}
+.zd-pill-neu:hover { text-decoration: none; border-color: var(--zd-linie-stark); box-shadow: var(--zd-schatten); }
+.zd-pill-neu__marke {
+  padding: 0.2em 0.65em; border-radius: var(--zd-radius-pill);
+  background: var(--zd-verlauf-button); color: var(--zd-anthrazit);
+  font-size: var(--zd-fs-xs); font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+}
+.zd-pill-neu svg { width: 16px; height: 16px; stroke: currentColor; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; transition: transform var(--zd-dauer) var(--zd-kurve); }
+.zd-pill-neu:hover svg { transform: translateX(2px); }
+.zd-stack > .zd-pill-neu { align-self: flex-start; }
+.zd-mitte .zd-pill-neu, .zd-hero--mitte .zd-pill-neu { align-self: center; }
+
+/* 20.5 Punktraster im Hintergrund: <div class="zd-muster" aria-hidden="true">
+        als erstes Kind einer Sektion oder eines Hero (position: relative). */
+.zd-muster {
+  position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background-image: radial-gradient(rgba(43, 47, 56, 0.16) 1px, transparent 1.3px);
+  background-size: 22px 22px;
+  -webkit-mask-image: radial-gradient(ellipse 75% 65% at 30% 35%, #000 25%, transparent 75%);
+  mask-image: radial-gradient(ellipse 75% 65% at 30% 35%, #000 25%, transparent 75%);
+}
+.zd-muster--raster {
+  background-image: linear-gradient(rgba(43, 47, 56, 0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(43, 47, 56, 0.06) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+.zd-muster--mitte { -webkit-mask-image: radial-gradient(ellipse 60% 70% at 50% 40%, #000 20%, transparent 75%); mask-image: radial-gradient(ellipse 60% 70% at 50% 40%, #000 20%, transparent 75%); }
+.zd-sektion:has(> .zd-muster) { isolation: isolate; overflow: hidden; }
+
+/* 20.6 Spotlight-Karte: zd-karte zd-karte--spot
+   Ein weicher Lichtkegel und eine Verlaufskante folgen der Maus. */
+.zd-karte--spot { position: relative; isolation: isolate; --mx: 50%; --my: -300px; }
+.zd-karte--spot::before,
+.zd-karte--spot::after {
+  content: ""; position: absolute; border-radius: inherit; pointer-events: none;
+  opacity: 0; transition: opacity 350ms var(--zd-kurve);
+}
+.zd-karte--spot::before {
+  inset: 0; z-index: -1;
+  background: radial-gradient(380px circle at var(--mx) var(--my), rgba(155, 92, 246, 0.09), rgba(59, 130, 246, 0.04) 40%, transparent 65%);
+}
+.zd-karte--spot::after {
+  inset: -1px; padding: 1.5px;
+  background: radial-gradient(240px circle at var(--mx) var(--my), var(--zd-magenta), var(--zd-violett) 35%, transparent 70%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+@media (hover: hover) {
+  .zd-karte--spot:hover::before, .zd-karte--spot:hover::after { opacity: 1; }
+}
+
+/* Icon kippt leicht, wenn die Karte darüber gehovert wird */
+.zd-icon { transition: transform 260ms var(--zd-kurve); }
+@media (hover: hover) {
+  :is(.zd-karte--link, .zd-karte--spot, .zd-bento__kachel):hover .zd-icon { transform: rotate(-6deg) scale(1.06); }
+}
+
+/* 20.7 Bento-Raster für Funktionen
+   <div class="zd-bento">
+     <article class="zd-bento__kachel zd-bento__kachel--breit">…<div class="zd-bento__flaeche">Mockup</div></article>
+   </div>
+   Handy: eine Spalte · Tablet: zwei · Desktop: drei, Kacheln breit/hoch. */
+.zd-bento { display: grid; gap: var(--zd-s-4); grid-template-columns: 1fr; }
+@media (min-width: 720px) { .zd-bento { grid-template-columns: repeat(2, 1fr); } .zd-bento__kachel--breit { grid-column: span 2; } }
+@media (min-width: 1024px) {
+  .zd-bento { grid-template-columns: repeat(3, 1fr); grid-auto-rows: minmax(240px, auto); gap: var(--zd-s-5); }
+  .zd-bento__kachel--hoch { grid-row: span 2; }
+}
+.zd-bento > * { min-width: 0; }
+.zd-bento__kachel {
+  --_pad: clamp(1.5rem, 1rem + 1.2vw, 2rem);
+  position: relative; display: flex; flex-direction: column; gap: var(--zd-s-3);
+  padding: var(--_pad);
+  background: var(--zd-weiss);
+  border: 1px solid var(--zd-linie);
+  border-radius: var(--zd-radius-l);
+  box-shadow: var(--zd-schatten-s);
+  overflow: hidden;
+  transition: box-shadow var(--zd-dauer) var(--zd-kurve), transform var(--zd-dauer) var(--zd-kurve);
+}
+@media (hover: hover) { .zd-bento__kachel:hover { box-shadow: var(--zd-schatten); transform: translateY(-2px); } }
+.zd-bento__kachel h3 { font-size: var(--zd-fs-h4); }
+.zd-bento__kachel p { font-size: var(--zd-fs-s); color: var(--zd-text-leise); }
+/* Bildfläche läuft bis an den Kartenrand */
+.zd-bento__flaeche {
+  margin: auto calc(-1 * var(--_pad)) calc(-1 * var(--_pad));
+  padding: var(--zd-s-5) var(--_pad) 0;
+  min-height: 140px;
+  background:
+    radial-gradient(rgba(43, 47, 56, 0.10) 1px, transparent 1.3px) 0 0 / 18px 18px,
+    linear-gradient(180deg, var(--zd-weiss), var(--zd-grund));
+  border-top: 1px solid var(--zd-linie);
+  display: flex; align-items: flex-end; justify-content: center;
+}
+.zd-bento__flaeche > * { width: 100%; max-width: 420px; border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+
+/* 20.8 Lichtstrahl um eine Karte: zd-strahl (z. B. an zd-formular-box)
+   Ein Verlaufsstreif läuft langsam an der Kante entlang. */
+.zd-strahl { position: relative; }
+.zd-strahl::after {
+  content: ""; position: absolute; inset: -1.5px; padding: 2px;
+  border-radius: inherit; pointer-events: none;
+  background: conic-gradient(from var(--zd-winkel), transparent 0 62%, var(--zd-gelb) 72%, var(--zd-magenta) 80%, var(--zd-violett) 88%, var(--zd-blau) 94%, transparent 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation: zd-drehen 7s linear infinite;
+}
+@keyframes zd-drehen { to { --zd-winkel: 360deg; } }
+
+/* 20.9 Kennzahlen-Band mit Trennlinien und Zähler
+   <div class="zd-kennzahlen"><div class="zd-kennzahl">
+     <span class="zd-kennzahl__wert" data-zaehlen="200" data-suffix="+">200+</span>… */
+.zd-kennzahlen { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--zd-s-6) var(--zd-s-4); }
+@media (min-width: 1024px) {
+  .zd-kennzahlen { grid-template-columns: repeat(4, 1fr); gap: 0; }
+  .zd-kennzahlen > .zd-kennzahl { padding-inline: var(--zd-s-6); }
+  .zd-kennzahlen > .zd-kennzahl + .zd-kennzahl { border-left: 1px solid var(--zd-linie); }
+  .zd-kennzahlen > .zd-kennzahl:first-child { padding-left: 0; }
+}
+.zd-kennzahlen .zd-kennzahl::before {
+  content: ""; width: 28px; height: 3px; border-radius: 3px;
+  background: var(--zd-verlauf); margin-bottom: var(--zd-s-3);
+}
+.zd-kennzahl__wert { font-variant-numeric: tabular-nums; }
+@media (min-width: 1024px) { .zd-kennzahlen .zd-kennzahl__wert { white-space: nowrap; font-size: clamp(2rem, 1rem + 1.8vw, 2.75rem); } }
+
+/* 20.10 Einblenden beim Scrollen: zd-einblenden am Element,
+   zd-einblenden-gruppe am Eltern-Element (Kinder kommen nacheinander).
+   Ohne JavaScript oder bei reduzierter Bewegung bleibt alles sichtbar. */
+@media (prefers-reduced-motion: no-preference) {
+  .zd-js :is(.zd-einblenden, .zd-einblenden-gruppe > *) { opacity: 0; }
+  .zd-js :is(.zd-einblenden, .zd-einblenden-gruppe > *).ist-sichtbar {
+    animation: zd-auftauchen 650ms var(--zd-kurve) var(--zd-verzoegerung, 0ms) both;
+  }
+}
+/* nutzt "translate" statt "transform", damit Hover-Bewegungen der Karten erhalten bleiben */
+@keyframes zd-auftauchen { from { opacity: 0; translate: 0 18px; } to { opacity: 1; translate: 0 0; } }
+
+/* 20.11 Header bekommt beim Scrollen Schatten und feine Verlaufslinie */
+.zd-header { transition: background-color 250ms, box-shadow 250ms; }
+.zd-header--gescrollt { background: rgba(255, 255, 255, 0.88); box-shadow: 0 8px 28px rgba(43, 47, 56, 0.06); }
+.zd-header--gescrollt::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px;
+  background: var(--zd-verlauf); opacity: 0.35;
+}
+
+/* 20.12 FAQ öffnet weich (Chrome/Edge ab 131, sonst wie bisher) */
+@supports (interpolate-size: allow-keywords) {
+  .zd-faq { interpolate-size: allow-keywords; }
+  .zd-faq details::details-content {
+    block-size: 0; overflow: hidden;
+    transition: block-size 320ms var(--zd-kurve), content-visibility 320ms allow-discrete;
+  }
+  .zd-faq details[open]::details-content { block-size: auto; }
+}
+@media (hover: hover) { .zd-faq summary:hover::after { background-color: var(--zd-violett-hell); } }
+
+/* 20.13 Laufband für Vertrauenselemente (Praxisarten, Module, Partner)
+   <div class="zd-laufband"><ul class="zd-laufband__spur"><li>…</li></ul></div>
+   zenday.js verdoppelt die Liste für die Endlosschleife. */
+.zd-laufband {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+.zd-laufband__spur { display: flex; width: max-content; gap: var(--zd-s-3); list-style: none; padding: var(--zd-s-2) 0; margin: 0; }
+.zd-laufband__spur li { margin: 0; }
+.zd-laufband--laeuft .zd-laufband__spur { animation: zd-laufen var(--zd-laufband-dauer, 45s) linear infinite; }
+@media (hover: hover) { .zd-laufband:hover .zd-laufband__spur { animation-play-state: paused; } }
+@keyframes zd-laufen { to { transform: translateX(calc(-50% - var(--zd-s-3) / 2)); } }
+.zd-laufband__element {
+  display: inline-flex; align-items: center; gap: var(--zd-s-2);
+  min-height: 44px; padding: 0 var(--zd-s-4);
+  border-radius: var(--zd-radius-pill);
+  background: var(--zd-weiss); border: 1px solid var(--zd-linie);
+  font-size: var(--zd-fs-s); font-weight: 500; color: var(--zd-anthrazit); white-space: nowrap;
+}
+.zd-laufband__element svg { width: 18px; height: 18px; stroke: var(--zd-violett); stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+
+/* 20.14 Bewegung reduziert: Glanz, Strahl und Laufband stehen still */
+@media (prefers-reduced-motion: reduce) {
+  .zd-btn--glanz::after, .zd-strahl::after { animation: none; }
+  .zd-btn--glanz::after { display: none; }
+  .zd-laufband { overflow-x: auto; }
+  .zd-laufband--laeuft .zd-laufband__spur { animation: none; }
+}
