@@ -1,4 +1,4 @@
-/* zenday.js — optionale Komfortfunktionen zu zenday.css (Version 0.8.1: Tipp-Animation in Formularen, Feinschliff mit Spotlight, Zähler, Einblenden, Header-Schatten, Laufband)
+/* zenday.js — optionale Komfortfunktionen zu zenday.css (Version 0.8.2: aktiver Menüpunkt je Bereich und Abschnitt, Tipp-Animation in Formularen, Feinschliff mit Spotlight, Zähler, Einblenden, Header-Schatten, Laufband)
    Einbinden am Ende des <body>: <script src="/zenday.js" defer></script>
    Ohne dieses Skript funktioniert alles weiterhin, nur das Menü schließt sich nicht von selbst. */
 (function () {
@@ -73,12 +73,41 @@
   var zu = function () { menues.forEach(function (m) { if (desktop.matches) m.open = false; }); drops.forEach(function (d) { if (!desktop.matches) d.open = false; }); };
   desktop.addEventListener ? desktop.addEventListener('change', zu) : desktop.addListener(zu);
 
-  // Aktuellen Menüpunkt markieren (gleicher Pfad)
+  // Aktuellen Menüpunkt markieren:
+  // gleiche Seite → aria-current="page", Unterseite eines Bereichs (z. B. /learning-lab/mini-apps/…) → aria-current="true".
+  // Aufklappmenüs, die die aktuelle Seite enthalten, bekommen zd-nav__drop--aktiv.
   var pfad = location.pathname.replace(/\/index\.html$/, '/');
   document.querySelectorAll('.zd-nav a, .zd-menue__panel a:not(.zd-btn), .zd-pills a').forEach(function (a) {
-    var ziel = a.getAttribute('href') || '';
-    if (ziel && ziel.charAt(0) === '/' && ziel.replace(/\/index\.html$/, '/') === pfad) a.setAttribute('aria-current', 'page');
+    var ziel = (a.getAttribute('href') || '').replace(/\/index\.html$/, '/');
+    if (!ziel || ziel.charAt(0) !== '/' || ziel.indexOf('#') !== -1) return;
+    if (ziel === pfad) a.setAttribute('aria-current', 'page');
+    else if (ziel !== '/' && ziel.slice(-1) === '/' && pfad.indexOf(ziel) === 0) a.setAttribute('aria-current', 'true');
   });
+  drops.forEach(function (d) { if (d.querySelector('a[aria-current]')) d.classList.add('zd-nav__drop--aktiv'); });
+
+  // Startseite: Menüpunkte mit Sprungziel (#funktionen, #faq …) leuchten, solange ihr Abschnitt im Bild ist
+  if ('IntersectionObserver' in window) {
+    var spy = [];
+    document.querySelectorAll('.zd-nav a[href*="#"], .zd-menue__panel a[href*="#"]:not(.zd-btn)').forEach(function (a) {
+      var h = a.getAttribute('href'), i = h.indexOf('#'), seite = h.slice(0, i);
+      if (seite && seite.replace(/\/index\.html$/, '/') !== pfad) return;
+      var ziel = document.getElementById(h.slice(i + 1));
+      if (ziel) spy.push({ a: a, ziel: ziel });
+    });
+    if (spy.length) {
+      var sichtbar = {};
+      var setzen = function () {
+        var aktiv = null;
+        spy.forEach(function (s) { if (sichtbar[s.ziel.id] && !aktiv) aktiv = s.ziel.id; });
+        spy.forEach(function (s) { s.a.classList.toggle('ist-aktiv', s.ziel.id === aktiv); });
+      };
+      var spion = new IntersectionObserver(function (eintraege) {
+        eintraege.forEach(function (e) { sichtbar[e.target.id] = e.isIntersecting; });
+        setzen();
+      }, { rootMargin: '-35% 0px -55% 0px' });
+      spy.forEach(function (s) { spion.observe(s.ziel); });
+    }
+  }
 })();
 
 /* ------------------------------------------------------------------

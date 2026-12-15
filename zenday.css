@@ -1,6 +1,6 @@
 /* ==========================================================================
    zenday.css — Basis-Stylesheet für zenday-Webseiten und Landingpages
-   Version: 0.6.1 (Prototyp) · Stand: 2026-12-15
+   Version: 0.6.2 (Prototyp) · Stand: 2026-12-15
    Breakpoints (mobile first):
      Handy   < 640 px   eine Spalte, Menü als Klappmenü
      Tablet  ≥ 640 px   zwei Spalten, Menü weiter als Klappmenü
@@ -8,6 +8,7 @@
    Geräte: Die Seite passt sich allein an die Bildschirmgröße an (keine
      Geräteerkennung). Getestet von 320 px (kleinste Handys) bis 2560 px,
      hoch und quer, mit Touch und Maus.
+   Änderungen 0.6.2: aktueller Menüpunkt deutlicher (Bereich, Aufklappmenü, Abschnitt)
    Änderungen 0.6.1: FAQ-Plus deutlicher (Rand, Verlauf beim Hover)
    Änderungen 0.6.0: Feinschliff (Abschnitt 20): CTA mit Glanz, Verlaufskante,
      Neu-Pill, Punktraster, Spotlight-Karten, Bento-Raster, Lichtstrahl,
@@ -1178,6 +1179,22 @@ a.zd-bento__kachel:focus-visible { outline-offset: 4px; border-radius: var(--zd-
   }
   .zd-faq details[open]::details-content { block-size: auto; }
 }
+/* 20.15 Aktueller Menüpunkt: zartvioletter Grund, fette Schrift, Verlaufsstrich darunter.
+   Greift für die aktuelle Seite, ihren Bereich (aria-current), Aufklappmenüs mit aktueller Seite
+   (zd-nav__drop--aktiv) und auf der Startseite für den Abschnitt im Bild (ist-aktiv). */
+.zd-nav > a, .zd-nav__drop > summary { position: relative; }
+.zd-nav > a[aria-current], .zd-nav > a.ist-aktiv, .zd-nav__drop--aktiv > summary {
+  background: var(--zd-violett-hell); box-shadow: none; font-weight: 600; color: var(--zd-anthrazit);
+}
+.zd-nav > a[aria-current]::before, .zd-nav > a.ist-aktiv::before, .zd-nav__drop--aktiv > summary::before {
+  content: ""; position: absolute; left: var(--zd-s-3); right: var(--zd-s-3); bottom: 5px; height: 2px;
+  border-radius: 2px; background: var(--zd-verlauf);
+}
+.zd-nav__panel a[aria-current] { background: var(--zd-violett-hell); }
+.zd-menue__panel a[aria-current]:not(.zd-btn), .zd-menue__panel a.ist-aktiv:not(.zd-btn) {
+  background: var(--zd-violett-hell); font-weight: 600; box-shadow: inset 3px 0 0 var(--zd-violett);
+}
+
 /* FAQ zeigt deutlicher, dass sie aufklappt: Plus-Knopf mit Rand, Hover auf der ganzen Zeile */
 .zd-faq summary::after {
   width: 34px; height: 34px;
