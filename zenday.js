@@ -1,4 +1,4 @@
-/* zenday.js — optionale Komfortfunktionen zu zenday.css (Version 0.9.0: Regler, Ausprobieren, Schritte als Weg, Scroll-Geschichte; aktiver Menüpunkt je Bereich und Abschnitt, Tipp-Animation in Formularen, Feinschliff mit Spotlight, Zähler, Einblenden, Header-Schatten, Laufband)
+/* zenday.js — optionale Komfortfunktionen zu zenday.css (Version 0.9.2: FAQ-Hinweis, Schritte mit Licht, Regler, Ausprobieren, Scroll-Geschichte; aktiver Menüpunkt je Bereich und Abschnitt, Tipp-Animation in Formularen, Feinschliff mit Spotlight, Zähler, Einblenden, Header-Schatten, Laufband)
    Einbinden am Ende des <body>: <script src="/zenday.js" defer></script>
    Ohne dieses Skript funktioniert alles weiterhin, nur das Menü schließt sich nicht von selbst. */
 (function () {
@@ -541,27 +541,42 @@
     }
   });
 
-  // Schritte als Weg: Richtung der Verbindungslinie je nach Layout bestimmen
-  var schritteListen = Array.prototype.slice.call(document.querySelectorAll('.zd-schritte'));
-  var wegSetzen = function () {
-    schritteListen.forEach(function (ol) {
-      var cs = getComputedStyle(ol);
-      var items = Array.prototype.slice.call(ol.children).filter(function (li) { return li.classList.contains('zd-schritt'); });
-      items.forEach(function (li, i) {
-        li.classList.remove('zd-schritt--quer', 'zd-schritt--runter');
-        var next = items[i + 1];
-        if (!next) return;
-        var a = li.getBoundingClientRect(), b = next.getBoundingClientRect();
-        if (Math.abs(a.top - b.top) < 4 && b.left > a.left) { li.classList.add('zd-schritt--quer'); li.style.setProperty('--_luecke', (b.left - a.right) + 'px'); }
-        else if (b.top > a.top && Math.abs(a.left - b.left) < 4) { li.classList.add('zd-schritt--runter'); li.style.setProperty('--_luecke', (b.top - a.bottom) + 'px'); }
-      });
-      if (!ol.classList.contains('zd-einblenden-gruppe')) ol.classList.add('zd-einblenden-gruppe');
+  // FAQ: Hinweis mit „Alle öffnen“ über jeder Liste, erste Frage offen, wenn keine offen ist
+  document.querySelectorAll('.zd-faq').forEach(function (faq) {
+    var fragen = Array.prototype.slice.call(faq.querySelectorAll(':scope > details'));
+    if (fragen.length < 2) return;
+    if (!fragen.some(function (d) { return d.open; })) fragen[0].open = true;
+    var zeile = document.createElement('div');
+    zeile.className = 'zd-faq__hinweis';
+    zeile.innerHTML = '<span>Tippen Sie auf eine Frage, um die Antwort zu sehen.</span><button type="button" aria-expanded="false">Alle öffnen</button>';
+    var knopf = zeile.querySelector('button');
+    var aktualisieren = function () {
+      var alle = fragen.every(function (d) { return d.open; });
+      knopf.textContent = alle ? 'Alle schließen' : 'Alle öffnen';
+      knopf.setAttribute('aria-expanded', alle ? 'true' : 'false');
+    };
+    knopf.addEventListener('click', function () {
+      var alle = fragen.every(function (d) { return d.open; });
+      fragen.forEach(function (d) { d.open = !alle; });
+      aktualisieren();
     });
-  };
-  if (schritteListen.length) {
-    wegSetzen();
-    var wegTimer; window.addEventListener('resize', function () { clearTimeout(wegTimer); wegTimer = setTimeout(wegSetzen, 150); });
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(wegSetzen);
+    fragen.forEach(function (d) { d.addEventListener('toggle', aktualisieren); });
+    faq.parentNode.insertBefore(zeile, faq);
+    aktualisieren();
+  });
+
+  // Schritte: nacheinander einblenden; Licht folgt der Maus (wie Spotlight-Karten)
+  document.querySelectorAll('.zd-schritte').forEach(function (ol) {
+    if (!ol.classList.contains('zd-einblenden-gruppe')) ol.classList.add('zd-einblenden-gruppe');
+  });
+  if (window.matchMedia('(hover: hover)').matches) {
+    document.querySelectorAll('.zd-schritt').forEach(function (k) {
+      k.addEventListener('pointermove', function (e) {
+        var r = k.getBoundingClientRect();
+        k.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+        k.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      });
+    });
   }
 
   // Scroll-Geschichte: Schritt in der Bildmitte markieren
