@@ -1,4 +1,4 @@
-/* zenday.js — optionale Komfortfunktionen zu zenday.css (Version 0.3)
+/* zenday.js — optionale Komfortfunktionen zu zenday.css (Version 0.8.0: Feinschliff mit Spotlight, Zähler, Einblenden, Header-Schatten, Laufband)
    Einbinden am Ende des <body>: <script src="/zenday.js" defer></script>
    Ohne dieses Skript funktioniert alles weiterhin, nur das Menü schließt sich nicht von selbst. */
 (function () {
@@ -375,4 +375,95 @@
     gezaehlt = true;
     if (typeof window.zdDemoGebucht === 'function') window.zdDemoGebucht();
   });
+})();
+
+/* ---- Feinschliff (ab zenday.js 0.8.0): Spotlight, Zähler, Einblenden,
+        Header-Schatten, Laufband. Alles optional, ohne Abhängigkeiten. ---- */
+(function () {
+  var doc = document.documentElement;
+  var ruhig = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  doc.classList.add('zd-js');
+
+  // Links mit data-zeige-tab="TAB-ID" öffnen einen Tab der Feature-Tabs und scrollen hin
+  // (ohne JavaScript springt der Link per href zum Panel, dann sind alle Panels sichtbar)
+  document.addEventListener('click', function (e) {
+    var link = e.target.closest && e.target.closest('[data-zeige-tab]');
+    if (!link) return;
+    var tab = document.getElementById(link.getAttribute('data-zeige-tab'));
+    if (!tab) return;
+    e.preventDefault();
+    tab.click();
+    var box = tab.closest('.zd-tabs') || tab;
+    box.scrollIntoView({ behavior: ruhig ? 'auto' : 'smooth', block: 'start' });
+    tab.focus({ preventScroll: true });
+  });
+
+  // Spotlight-Karten: Mausposition als CSS-Variablen
+  if (window.matchMedia('(hover: hover)').matches) {
+    document.querySelectorAll('.zd-karte--spot').forEach(function (k) {
+      k.addEventListener('pointermove', function (e) {
+        var r = k.getBoundingClientRect();
+        k.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+        k.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      });
+    });
+  }
+
+  // Header: Schatten, sobald gescrollt wurde
+  var header = document.querySelector('.zd-header');
+  if (header) {
+    var pruefe = function () { header.classList.toggle('zd-header--gescrollt', window.scrollY > 8); };
+    pruefe();
+    window.addEventListener('scroll', pruefe, { passive: true });
+  }
+
+  // Laufband: Liste verdoppeln, damit sie endlos läuft
+  if (!ruhig) {
+    document.querySelectorAll('.zd-laufband').forEach(function (band) {
+      var spur = band.querySelector('.zd-laufband__spur');
+      if (!spur || spur.dataset.verdoppelt) return;
+      Array.prototype.slice.call(spur.children).forEach(function (li) {
+        var kopie = li.cloneNode(true);
+        kopie.setAttribute('aria-hidden', 'true');
+        kopie.querySelectorAll('a').forEach(function (a) { a.tabIndex = -1; });
+        spur.appendChild(kopie);
+      });
+      spur.dataset.verdoppelt = '1';
+      band.classList.add('zd-laufband--laeuft');
+    });
+  }
+
+  // Zähler: zählt von 0 auf data-zaehlen hoch (Text im HTML bleibt der Endwert)
+  var zaehle = function (el) {
+    var ziel = parseFloat(el.getAttribute('data-zaehlen'));
+    if (isNaN(ziel) || ruhig) return;
+    var suffix = el.getAttribute('data-suffix') || '';
+    var start = null, dauer = 1400;
+    var fmt = function (n) { return Math.round(n).toLocaleString('de-DE') + suffix; };
+    var schritt = function (t) {
+      if (start === null) start = t;
+      var p = Math.min((t - start) / dauer, 1);
+      el.textContent = fmt(ziel * (1 - Math.pow(1 - p, 3)));
+      if (p < 1) requestAnimationFrame(schritt);
+    };
+    el.textContent = fmt(0);
+    requestAnimationFrame(schritt);
+  };
+
+  // Einblenden und Zähler beim Erreichen des Bildschirms starten
+  var gruppen = document.querySelectorAll('.zd-einblenden-gruppe');
+  gruppen.forEach(function (g) {
+    Array.prototype.forEach.call(g.children, function (kind, i) { kind.style.setProperty('--zd-verzoegerung', Math.min(i, 6) * 90 + 'ms'); });
+  });
+  var ziele = Array.prototype.slice.call(document.querySelectorAll('.zd-einblenden, .zd-einblenden-gruppe > *, [data-zaehlen]'));
+  if (!('IntersectionObserver' in window)) { ziele.forEach(function (el) { el.classList.add('ist-sichtbar'); }); return; }
+  var beobachter = new IntersectionObserver(function (eintraege) {
+    eintraege.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('ist-sichtbar');
+      if (e.target.hasAttribute('data-zaehlen')) zaehle(e.target);
+      beobachter.unobserve(e.target);
+    });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.15 });
+  ziele.forEach(function (el) { beobachter.observe(el); });
 })();
