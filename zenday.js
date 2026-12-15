@@ -1,4 +1,4 @@
-/* zenday.js — optionale Komfortfunktionen zu zenday.css (Version 0.9.1: Schritte mit Licht, Regler, Ausprobieren, Scroll-Geschichte; aktiver Menüpunkt je Bereich und Abschnitt, Tipp-Animation in Formularen, Feinschliff mit Spotlight, Zähler, Einblenden, Header-Schatten, Laufband)
+/* zenday.js — optionale Komfortfunktionen zu zenday.css (Version 0.9.2: FAQ-Hinweis, Schritte mit Licht, Regler, Ausprobieren, Scroll-Geschichte; aktiver Menüpunkt je Bereich und Abschnitt, Tipp-Animation in Formularen, Feinschliff mit Spotlight, Zähler, Einblenden, Header-Schatten, Laufband)
    Einbinden am Ende des <body>: <script src="/zenday.js" defer></script>
    Ohne dieses Skript funktioniert alles weiterhin, nur das Menü schließt sich nicht von selbst. */
 (function () {
@@ -539,6 +539,30 @@
       }, { threshold: 0.5 });
       b.observe(box);
     }
+  });
+
+  // FAQ: Hinweis mit „Alle öffnen“ über jeder Liste, erste Frage offen, wenn keine offen ist
+  document.querySelectorAll('.zd-faq').forEach(function (faq) {
+    var fragen = Array.prototype.slice.call(faq.querySelectorAll(':scope > details'));
+    if (fragen.length < 2) return;
+    if (!fragen.some(function (d) { return d.open; })) fragen[0].open = true;
+    var zeile = document.createElement('div');
+    zeile.className = 'zd-faq__hinweis';
+    zeile.innerHTML = '<span>Tippen Sie auf eine Frage, um die Antwort zu sehen.</span><button type="button" aria-expanded="false">Alle öffnen</button>';
+    var knopf = zeile.querySelector('button');
+    var aktualisieren = function () {
+      var alle = fragen.every(function (d) { return d.open; });
+      knopf.textContent = alle ? 'Alle schließen' : 'Alle öffnen';
+      knopf.setAttribute('aria-expanded', alle ? 'true' : 'false');
+    };
+    knopf.addEventListener('click', function () {
+      var alle = fragen.every(function (d) { return d.open; });
+      fragen.forEach(function (d) { d.open = !alle; });
+      aktualisieren();
+    });
+    fragen.forEach(function (d) { d.addEventListener('toggle', aktualisieren); });
+    faq.parentNode.insertBefore(zeile, faq);
+    aktualisieren();
   });
 
   // Schritte: nacheinander einblenden; Licht folgt der Maus (wie Spotlight-Karten)

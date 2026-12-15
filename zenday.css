@@ -1,6 +1,6 @@
 /* ==========================================================================
    zenday.css — Basis-Stylesheet für zenday-Webseiten und Landingpages
-   Version: 0.7.1 (Prototyp) · Stand: 2026-12-15
+   Version: 0.7.2 (Prototyp) · Stand: 2026-12-15
    Breakpoints (mobile first):
      Handy   < 640 px   eine Spalte, Menü als Klappmenü
      Tablet  ≥ 640 px   zwei Spalten, Menü weiter als Klappmenü
@@ -8,6 +8,7 @@
    Geräte: Die Seite passt sich allein an die Bildschirmgröße an (keine
      Geräteerkennung). Getestet von 320 px (kleinste Handys) bis 2560 px,
      hoch und quer, mit Touch und Maus.
+   Änderungen 0.7.2: FAQ mit Pill „Antwort“, Hinweiszeile, „Alle öffnen“, Hover-Rahmen
    Änderungen 0.7.1: Schritte mit Licht statt Verbindungslinie, Ziffern schimmern
    Änderungen 0.7.0: Ausprobieren-Bereich, Schieberegler, Bühne für Beispielansichten,
      Schritte als Weg, Scroll-Geschichte (20.16–20.20)
@@ -1198,19 +1199,37 @@ a.zd-bento__kachel:focus-visible { outline-offset: 4px; border-radius: var(--zd-
   background: var(--zd-violett-hell); font-weight: 600; box-shadow: inset 3px 0 0 var(--zd-violett);
 }
 
-/* FAQ zeigt deutlicher, dass sie aufklappt: Plus-Knopf mit Rand, Hover auf der ganzen Zeile */
+/* FAQ zeigt deutlich, dass sie aufklappt: Pill „Antwort ▾“ / „Schließen ▴“,
+   Karte hebt sich beim Hover mit violettem Rand und Schatten.
+   zenday.js setzt über jede Liste den Hinweis „Tippen Sie auf eine Frage …“ mit „Alle öffnen“
+   und öffnet die erste Frage, wenn keine offen ist. */
 .zd-faq summary::after {
-  width: 34px; height: 34px;
-  background-color: var(--zd-weiss); background-size: 15px;
+  content: "Antwort"; width: auto; height: 34px; padding: 0 2rem 0 0.9rem;
+  display: inline-flex; align-items: center;
+  border-radius: var(--zd-radius-pill);
+  font-size: var(--zd-fs-xs); font-weight: 600; color: var(--zd-anthrazit); white-space: nowrap;
+  background: var(--zd-weiss) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232B2F38' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") right 0.65rem center / 14px no-repeat;
   box-shadow: inset 0 0 0 1.5px var(--zd-linie-stark);
-  transition: transform var(--zd-dauer) var(--zd-kurve), background-color var(--zd-dauer), box-shadow var(--zd-dauer);
+  transform: none !important;
+  transition: background-color var(--zd-dauer), box-shadow var(--zd-dauer), color var(--zd-dauer);
 }
-.zd-faq details { transition: box-shadow var(--zd-dauer), border-color var(--zd-dauer); }
-.zd-faq details[open] summary::after { background-color: var(--zd-violett-hell); box-shadow: none; }
+.zd-faq details[open] summary::after {
+  content: "Schließen"; color: #6233B8;
+  background: var(--zd-violett-hell) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236233B8' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 15l6-6 6 6'/%3E%3C/svg%3E") right 0.65rem center / 14px no-repeat; box-shadow: none;
+}
+@media (max-width: 479px) {
+  .zd-faq summary::after, .zd-faq details[open] summary::after { content: ""; width: 34px; padding: 0; background-position: center; }
+}
+.zd-faq details { transition: box-shadow 250ms var(--zd-kurve), border-color 250ms, transform 250ms var(--zd-kurve); }
 @media (hover: hover) {
-  .zd-faq details:hover { border-color: var(--zd-linie-stark); box-shadow: var(--zd-schatten-s); }
-  .zd-faq details:not([open]):hover summary::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232B2F38' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M12 6v12M6 12h12'/%3E%3C/svg%3E"), var(--zd-verlauf-button); background-size: 15px, 100% 100%; background-position: center, center; background-repeat: no-repeat; box-shadow: none; transform: rotate(90deg); }
+  .zd-faq details:hover { border-color: transparent; box-shadow: 0 0 0 1.5px rgba(155, 92, 246, 0.45), 0 12px 30px rgba(155, 92, 246, 0.12); transform: translateY(-2px); }
+  .zd-faq details:not([open]):hover summary::after { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232B2F38' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") right 0.65rem center / 14px no-repeat, var(--zd-verlauf-button); box-shadow: none; }
+  .zd-faq details:not([open]):hover summary { color: var(--zd-anthrazit); }
 }
+.zd-faq__hinweis { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--zd-s-2) var(--zd-s-4); margin-bottom: var(--zd-s-3); font-size: var(--zd-fs-s); color: var(--zd-text-leise); }
+.zd-faq__hinweis button { min-height: 44px; padding: 0; border: 0; background: none; color: var(--zd-blau-tief); font-weight: 600; font-size: var(--zd-fs-s); }
+.zd-faq__hinweis button:hover { text-decoration: underline; }
+.zd-sektion--dunkel .zd-faq__hinweis { color: rgba(255, 255, 255, 0.7); }
 
 /* 20.13 Laufband für Vertrauenselemente (Praxisarten, Module, Partner)
    <div class="zd-laufband"><ul class="zd-laufband__spur"><li>…</li></ul></div>
