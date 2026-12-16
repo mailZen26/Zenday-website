@@ -1,4 +1,4 @@
-/* zenday.js — optionale Komfortfunktionen zu zenday.css (Version 0.11.0: Fächer, Glossar; animierte Beispielansicht, FAQ-Hinweis, Schritte mit Licht, Regler, Ausprobieren, Scroll-Geschichte; aktiver Menüpunkt je Bereich und Abschnitt, Tipp-Animation in Formularen, Feinschliff mit Spotlight, Zähler, Einblenden, Header-Schatten, Laufband)
+/* zenday.js — optionale Komfortfunktionen zu zenday.css (Version 0.12.0: Begrüßung nach Tageszeit, Scroll-Fortschritt; Fächer, Glossar; animierte Beispielansicht, FAQ-Hinweis, Schritte mit Licht, Regler, Ausprobieren, Scroll-Geschichte; aktiver Menüpunkt je Bereich und Abschnitt, Tipp-Animation in Formularen, Feinschliff mit Spotlight, Zähler, Einblenden, Header-Schatten, Laufband)
    Einbinden am Ende des <body>: <script src="/zenday.js" defer></script>
    Ohne dieses Skript funktioniert alles weiterhin, nur das Menü schließt sich nicht von selbst. */
 (function () {
@@ -788,5 +788,33 @@ window.zdGeschichte = function (app, schritte) {
   });
   document.addEventListener('click', zu);
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') zu(); });
+})();
+
+/* ---- Begrüßung nach Tageszeit und Scroll-Fortschritt (ab zenday.js 0.12.0) ---- */
+(function () {
+  // <span data-gruss>Guten Tag</span> → Guten Morgen / Guten Tag / Guten Abend nach Uhrzeit des Besuchers
+  var h = new Date().getHours();
+  var gruss = h >= 5 && h < 11 ? 'Guten Morgen' : h >= 11 && h < 17 ? 'Guten Tag' : 'Guten Abend';
+  document.querySelectorAll('[data-gruss]').forEach(function (el) { el.textContent = gruss; });
+
+  // [data-scroll-fortschritt]: setzt --p von 0 auf 1, während das Element durch den Bildschirm läuft
+  var ziele = Array.prototype.slice.call(document.querySelectorAll('[data-scroll-fortschritt]'));
+  if (!ziele.length) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;   // bleibt beim Endzustand (--p: 1 aus dem CSS)
+  var wartet = false;
+  var rechnen = function () {
+    wartet = false;
+    var vh = window.innerHeight;
+    ziele.forEach(function (el) {
+      var r = el.getBoundingClientRect();
+      var mitte = r.top + r.height / 2;
+      var p = (vh * 0.72 - mitte) / (vh * 0.32);   // 0, sobald das Element ganz im Bild ist; 1 kurz über der Mitte
+      el.style.setProperty('--p', Math.max(0, Math.min(1, p)).toFixed(3));
+    });
+  };
+  var anstossen = function () { if (!wartet) { wartet = true; requestAnimationFrame(rechnen); } };
+  window.addEventListener('scroll', anstossen, { passive: true });
+  window.addEventListener('resize', anstossen);
+  rechnen();
 })();
 

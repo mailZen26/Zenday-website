@@ -1,6 +1,6 @@
 /* ==========================================================================
    zenday.css — Basis-Stylesheet für zenday-Webseiten und Landingpages
-   Version: 0.9.0 (Prototyp) · Stand: 2026-12-16
+   Version: 0.10.0 (Prototyp) · Stand: 2026-12-16
    Breakpoints (mobile first):
      Handy   < 640 px   eine Spalte, Menü als Klappmenü
      Tablet  ≥ 640 px   zwei Spalten, Menü weiter als Klappmenü
@@ -8,6 +8,7 @@
    Geräte: Die Seite passt sich allein an die Bildschirmgröße an (keine
      Geräteerkennung). Getestet von 320 px (kleinste Handys) bis 2560 px,
      hoch und quer, mit Touch und Maus.
+   Änderungen 0.10.0: Ruhe-Moment (20.24), weiche Seitenübergänge (20.25)
    Änderungen 0.9.0: Fächer (20.22), Fachbegriffe mit Erklärung (20.23)
    Änderungen 0.8.0: animierte Beispielansicht (20.21)
    Änderungen 0.7.2: FAQ mit Pill „Antwort“, Hinweiszeile, „Alle öffnen“, Hover-Rahmen
@@ -1466,4 +1467,30 @@ a.zd-bento__kachel:focus-visible { outline-offset: 4px; border-radius: var(--zd-
 .zd-begriff__info b { display: block; color: var(--zd-weiss); font-weight: 700; margin-bottom: 2px; }
 .zd-begriff.ist-offen > .zd-begriff__info { display: block; animation: zd-einblenden var(--zd-dauer) var(--zd-kurve); }
 @media print { .zd-begriff { text-decoration: none; } }
+
+/* 20.24 Ruhe-Moment: fast leerer Abschnitt mit einem Satz, dahinter atmen die Ellipsen aus dem Logo
+   <section class="zd-ruhe"><div class="zd-ruhe__atem" aria-hidden="true"><i></i><i></i></div>
+     <div class="zd-container"><h2>…</h2><p>…</p></div></section> */
+.zd-ruhe { position: relative; isolation: isolate; overflow: hidden; display: grid; place-items: center; min-height: min(78vh, 640px); padding-block: var(--zd-sektion); text-align: center; }
+.zd-ruhe h2 { font-size: var(--zd-fs-h1); letter-spacing: -0.025em; }
+.zd-ruhe p { margin: var(--zd-s-4) auto 0; color: var(--zd-text-leise); font-size: var(--zd-fs-l); }
+.zd-ruhe__atem { position: absolute; inset: 0; z-index: -1; display: grid; place-items: center; pointer-events: none; }
+.zd-ruhe__atem i { grid-area: 1 / 1; display: block; border-radius: 50%; transform: rotate(-14deg); }
+.zd-ruhe__atem i:first-child { width: min(820px, 120vw); height: min(360px, 54vw); background: var(--zd-verlauf); opacity: 0.13; filter: blur(6px); }
+.zd-ruhe__atem i:last-child { width: min(980px, 140vw); height: min(440px, 64vw); border: 2px solid rgba(155, 92, 246, 0.22); }
+@media (prefers-reduced-motion: no-preference) {
+  .zd-ruhe__atem i:first-child { animation: zd-atmen 7s ease-in-out infinite; }
+  .zd-ruhe__atem i:last-child { animation: zd-atmen 7s ease-in-out -3.5s infinite; }
+}
+@keyframes zd-atmen { 0%, 100% { transform: rotate(-14deg) scale(0.94); } 50% { transform: rotate(-14deg) scale(1.06); } }
+
+/* 20.25 Weiche Übergänge zwischen Seiten (Chrome, Edge, Safari; sonst normaler Seitenwechsel) */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root) { animation: 180ms ease-out both zd-seite-raus; }
+  ::view-transition-new(root) { animation: 320ms var(--zd-kurve) both zd-seite-rein; }
+  .zd-header { view-transition-name: zd-header; }
+}
+@keyframes zd-seite-raus { to { opacity: 0; } }
+@keyframes zd-seite-rein { from { opacity: 0; transform: translateY(10px); } }
 

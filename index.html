@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/zenday.css?v=0.9.0">
+<link rel="stylesheet" href="/zenday.css?v=0.10.0">
 <style>
   /* Seitenspezifisch: nur was zenday.css noch nicht abdeckt.
      Bewusst nur heller Modus, so wie es die Marke vorsieht. */
@@ -305,6 +305,20 @@
   .mini .zd-blase { font-size: var(--zd-fs-xs); }
   .bento-funktionen .zd-bento__kachel--hoch .zd-bento__flaeche { flex: 1; }
   .bento-funktionen .zd-bento__kachel--hoch .mini { align-self: flex-end; }
+  /* Zettelchaos → Ordnung: --p läuft beim Scrollen von 0 (lose Zettel) auf 1 (aufgeräumte Liste) */
+  .ordnung { --p: 1; padding: var(--zd-s-5) 0; }
+  .ordnung__karte { display: grid; gap: var(--zd-s-2); padding: var(--zd-s-5); border-radius: var(--zd-radius-l); background: rgba(255, 255, 255, var(--p)); border: 1px solid rgba(43, 47, 56, calc(0.10 * var(--p))); box-shadow: 0 8px 24px rgba(43, 47, 56, calc(0.07 * var(--p))); }
+  .ordnung__kopf { display: flex; justify-content: space-between; align-items: center; gap: var(--zd-s-3); padding-bottom: var(--zd-s-3); opacity: calc(var(--p) * 2 - 1); color: var(--zd-anthrazit); }
+  .ordnung__zeile { --_ton: var(--zd-gelb-hell); display: grid; align-items: center; min-height: 64px; padding: var(--zd-s-3) var(--zd-s-4); border-radius: var(--zd-radius-s);
+    background: color-mix(in srgb, var(--_ton) calc((1 - var(--p)) * 100%), var(--zd-grund));
+    box-shadow: 0 6px 16px rgba(43, 47, 56, calc(0.12 * (1 - var(--p))));
+    transform: translate(calc(var(--x) * (1 - var(--p))), calc(var(--y) * (1 - var(--p)))) rotate(calc(var(--r) * (1 - var(--p)))); will-change: transform; }
+  .ordnung__zeile--koralle { --_ton: var(--zd-koralle-hell); } .ordnung__zeile--blau { --_ton: var(--zd-blau-hell); } .ordnung__zeile--tuerkis { --_ton: var(--zd-tuerkis-hell); } .ordnung__zeile--violett { --_ton: var(--zd-violett-hell); }
+  .ordnung__zeile > * { grid-area: 1 / 1; }
+  .ordnung__zettel { font-weight: 600; font-style: italic; color: var(--zd-anthrazit); opacity: calc(1 - var(--p) * 2); }
+  .ordnung__sauber { display: flex; justify-content: space-between; align-items: center; gap: var(--zd-s-3); opacity: calc(var(--p) * 2 - 1); color: var(--zd-anthrazit); font-size: var(--zd-fs-s); font-weight: 500; }
+  .ordnung__sauber small { display: block; font-weight: 400; color: var(--zd-text-leise); font-size: var(--zd-fs-xs); }
+  @media (max-width: 639px) { .ordnung__zeile { --x: 0px !important; } }
   .themenband { padding-block: var(--zd-s-5); border-block: 1px solid var(--zd-linie); background: var(--zd-weiss); }
 </style>
 </head>
@@ -389,7 +403,7 @@
 
         <div class="vorschau" role="img" aria-label="Beispielansicht aus zenday: Aufgaben werden erledigt, der QM-Stand steigt">
           <div class="zd-app" aria-hidden="true">
-            <div class="zd-app__kopf"><span class="zd-app__punkte"><i></i><i></i><i></i></span><strong>Heute fällig</strong><span class="zd-badge zd-badge--tuerkis">Praxis am Park</span></div>
+            <div class="zd-app__kopf"><span class="zd-app__punkte"><i></i><i></i><i></i></span><strong><span data-gruss>Guten Tag</span> · Heute fällig</strong><span class="zd-badge zd-badge--tuerkis">Praxis am Park</span></div>
             <div class="zd-app__inhalt">
               <div class="zd-app-zeile zd-app-zeile--fertig"><span class="zd-haken zd-haken--fertig"></span><span>Sterilisator: Chargenfreigabe dokumentieren<small>Aufbereitung · Lea</small></span><span class="zd-badge zd-badge--tuerkis">Erledigt</span></div>
               <div class="zd-app-zeile" data-held="roentgen"><span class="zd-haken"></span><span>Röntgen: Konstanzprüfung OPG<small>Röntgen · Dr. Weber</small></span><span class="zd-badge zd-badge--gelb">Heute</span></div>
@@ -433,6 +447,30 @@
         <li><span class="zd-laufband__element"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Notfallmanagement</span></li>
         <li><span class="zd-laufband__element"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>QM-Handbuch</span></li>
       </ul>
+    </div>
+  </section>
+
+  <!-- VOM ZETTELCHAOS ZUR RUHE -->
+  <section class="zd-sektion" id="ordnung">
+    <div class="zd-container">
+      <div class="zd-split">
+        <div class="zd-stack zd-einblenden">
+          <span class="zd-eyebrow">Vorher und nachher</span>
+          <h2>Vom Zettelchaos zur Ruhe im Kopf</h2>
+          <p>Post-its am Bildschirm, eine Excel-Liste, die nur eine Person versteht, und Fristen im Kopf. zenday macht daraus eine Liste, in der jede Aufgabe eine Frist und eine zuständige Person hat.</p>
+          <p class="zd-klein zd-leise">Scrollen Sie weiter und sehen Sie zu, wie sich die Zettel ordnen.</p>
+        </div>
+        <div class="ordnung" data-scroll-fortschritt role="img" aria-label="Fünf lose Notizzettel ordnen sich beim Scrollen zu einer Aufgabenliste mit Fristen und Zuständigen">
+          <div class="ordnung__karte" aria-hidden="true">
+            <div class="ordnung__kopf"><strong>Alles an einem Ort</strong><span class="zd-badge zd-badge--tuerkis">5 Aufgaben</span></div>
+            <div class="ordnung__zeile ordnung__zeile--gelb" style="--x:-30px; --y:-18px; --r:-7deg"><span class="ordnung__zettel">Steri-Validierung?? Wann war die zuletzt?</span><span class="ordnung__sauber"><span>Validierung Sterilisator<small>Mai · Lea Wagner</small></span><span class="zd-badge zd-badge--violett">geplant</span></span></div>
+            <div class="ordnung__zeile ordnung__zeile--koralle" style="--x:40px; --y:-7px; --r:5deg"><span class="ordnung__zettel">Röntgen-Konstanzprüfung: wer macht das eigentlich?</span><span class="ordnung__sauber"><span>Konstanzprüfung Röntgen<small>monatlich · Dr. Weber</small></span><span class="zd-badge zd-badge--blau">zugewiesen</span></span></div>
+            <div class="ordnung__zeile ordnung__zeile--blau" style="--x:-52px; --y:4px; --r:9deg"><span class="ordnung__zettel">Unterweisung: 3 Unterschriften fehlen!!</span><span class="ordnung__sauber"><span>Unterweisung Hygieneplan<small>12 von 12 unterschrieben</small></span><span class="zd-badge zd-badge--tuerkis">Erledigt</span></span></div>
+            <div class="ordnung__zeile ordnung__zeile--tuerkis" style="--x:56px; --y:13px; --r:-6deg"><span class="ordnung__zettel">Feuerlöscher prüfen (steht in Excel, Zeile 48)</span><span class="ordnung__sauber"><span>Feuerlöscher prüfen<small>in 12 Tagen</small></span><span class="zd-badge zd-badge--gelb">erinnert</span></span></div>
+            <div class="ordnung__zeile ordnung__zeile--violett" style="--x:-18px; --y:24px; --r:4deg"><span class="ordnung__zettel">Kühlschrank-Liste hängt am Kühlschrank</span><span class="ordnung__sauber"><span>Kühlschrank-Temperatur<small>täglich · Mara Klein</small></span><span class="zd-badge zd-badge--tuerkis">läuft</span></span></div>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -913,6 +951,15 @@
     </div>
   </section>
 
+  <!-- RUHE-MOMENT -->
+  <section class="zd-ruhe" aria-label="Ruhe im Kopf">
+    <div class="zd-ruhe__atem" aria-hidden="true"><i></i><i></i></div>
+    <div class="zd-container zd-einblenden">
+      <h2>Heute ist alles erledigt.</h2>
+      <p>So fühlt sich QM an, wenn es im Hintergrund läuft.</p>
+    </div>
+  </section>
+
   <!-- ABSCHLUSS -->
   <section class="zd-sektion zd-sektion--dunkel">
     <div class="zd-container zd-mitte zd-stack">
@@ -1128,7 +1175,7 @@
   document.addEventListener('visibilitychange', function () { document.hidden ? anhalten() : los(); });
 })();
 </script>
-<script src="/zenday.js?v=0.11.0" defer></script>
+<script src="/zenday.js?v=0.12.0" defer></script>
 <script src="/warteliste.js?v=1.0" defer></script>
 </body>
 </html>
