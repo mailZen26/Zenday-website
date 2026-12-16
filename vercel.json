@@ -129,6 +129,21 @@
       "source": "/youtube/",
       "destination": "/learning-lab/?utm_source=youtube&utm_medium=kanalprofil",
       "permanent": false
+    },
+    {
+      "source": "/yt10",
+      "destination": "/learning-lab/mini-apps/einarbeitungsplan-zahnarztpraxis/?utm_source=youtube&utm_medium=shorts&utm_campaign=short10",
+      "permanent": false
+    },
+    {
+      "source": "/yt10/",
+      "destination": "/learning-lab/mini-apps/einarbeitungsplan-zahnarztpraxis/?utm_source=youtube&utm_medium=shorts&utm_campaign=short10",
+      "permanent": false
+    },
+    {
+      "source": "/YT10",
+      "destination": "/learning-lab/mini-apps/einarbeitungsplan-zahnarztpraxis/?utm_source=youtube&utm_medium=shorts&utm_campaign=short10",
+      "permanent": false
     }
   ]
 }
