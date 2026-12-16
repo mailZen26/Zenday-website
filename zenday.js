@@ -611,3 +611,58 @@
   }, { rootMargin: '0px 0px -8% 0px', threshold: 0.15 });
   ziele.forEach(function (el) { beobachter.observe(el); });
 })();
+
+/* Quellen-Zuordnung (UTM), z. B. für YouTube-Kurzlinks wie zen-day.ai/yt3.
+   Liest utm_* aus der aufgerufenen Adresse (auf Danke-Seiten aus der vorherigen Seite derselben Domain).
+   Speichert nichts im Browser (kein Cookie, kein Storage).
+   1) Formular-Sendungen an Zapier bekommen die Felder utm_source, utm_medium, utm_campaign, utm_content, utm_term angehängt.
+   2) Interne Links und Calendly-Links bekommen die Werte beim Klick mit, damit auch die gebuchte Demo zugeordnet werden kann. */
+(function () {
+  var KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
+  var lies = function (suche) {
+    var p = new URLSearchParams(suche || ''), o = {}, n = 0;
+    KEYS.forEach(function (k) { var v = p.get(k); if (v) { o[k] = v.slice(0, 100); n++; } });
+    return n ? o : null;
+  };
+  var utm = lies(location.search);
+  if (!utm && document.referrer) {
+    try { var r = new URL(document.referrer); if (r.origin === location.origin) utm = lies(r.search); } catch (e) {}
+  }
+  if (!utm) return;
+  window.zdUtm = utm;
+
+  var anhaengen = function (b) {
+    Object.keys(utm).forEach(function (k) { if (!b.has(k)) b.append(k, utm[k]); });
+  };
+  var original = window.fetch;
+  if (original) {
+    window.fetch = function (eingabe, init) {
+      try {
+        var url = typeof eingabe === 'string' ? eingabe : (eingabe && eingabe.url) || '';
+        if (url.indexOf('hooks.zapier.com') > -1 && init && init.body) {
+          var b = init.body;
+          if ((typeof FormData !== 'undefined' && b instanceof FormData) || b instanceof URLSearchParams) anhaengen(b);
+          else if (typeof b === 'string') {
+            try { var j = JSON.parse(b); Object.keys(utm).forEach(function (k) { if (!(k in j)) j[k] = utm[k]; }); init.body = JSON.stringify(j); }
+            catch (e) { var sp = new URLSearchParams(b); anhaengen(sp); init.body = sp.toString(); }
+          }
+        }
+      } catch (e) {}
+      return original.apply(this, arguments);
+    };
+  }
+
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a) return;
+    try {
+      var ziel = new URL(a.href, location.href);
+      var intern = ziel.origin === location.origin, calendly = /(^|\.)calendly\.com$/.test(ziel.hostname);
+      if (!intern && !calendly) return;
+      if (intern && ziel.pathname === location.pathname && ziel.hash) return;
+      var geaendert = false;
+      Object.keys(utm).forEach(function (k) { if (!ziel.searchParams.has(k)) { ziel.searchParams.set(k, utm[k]); geaendert = true; } });
+      if (geaendert) a.href = ziel.toString();
+    } catch (err) {}
+  }, true);
+})();

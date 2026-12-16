@@ -29,6 +29,106 @@
       "source": "/begehungs-check",
       "destination": "/learning-lab/mini-apps/begehungs-check/",
       "permanent": true
+    },
+    {
+      "source": "/yt1",
+      "destination": "/learning-lab/mini-apps/begehungs-check/?utm_source=youtube&utm_medium=shorts&utm_campaign=short01",
+      "permanent": false
+    },
+    {
+      "source": "/yt1/",
+      "destination": "/learning-lab/mini-apps/begehungs-check/?utm_source=youtube&utm_medium=shorts&utm_campaign=short01",
+      "permanent": false
+    },
+    {
+      "source": "/YT1",
+      "destination": "/learning-lab/mini-apps/begehungs-check/?utm_source=youtube&utm_medium=shorts&utm_campaign=short01",
+      "permanent": false
+    },
+    {
+      "source": "/yt2",
+      "destination": "/ebooks/pflichtunterweisungen/?utm_source=youtube&utm_medium=shorts&utm_campaign=short02",
+      "permanent": false
+    },
+    {
+      "source": "/yt2/",
+      "destination": "/ebooks/pflichtunterweisungen/?utm_source=youtube&utm_medium=shorts&utm_campaign=short02",
+      "permanent": false
+    },
+    {
+      "source": "/YT2",
+      "destination": "/ebooks/pflichtunterweisungen/?utm_source=youtube&utm_medium=shorts&utm_campaign=short02",
+      "permanent": false
+    },
+    {
+      "source": "/yt3",
+      "destination": "/learning-lab/mini-apps/fristen-generator/?utm_source=youtube&utm_medium=shorts&utm_campaign=short03",
+      "permanent": false
+    },
+    {
+      "source": "/yt3/",
+      "destination": "/learning-lab/mini-apps/fristen-generator/?utm_source=youtube&utm_medium=shorts&utm_campaign=short03",
+      "permanent": false
+    },
+    {
+      "source": "/YT3",
+      "destination": "/learning-lab/mini-apps/fristen-generator/?utm_source=youtube&utm_medium=shorts&utm_campaign=short03",
+      "permanent": false
+    },
+    {
+      "source": "/yt6",
+      "destination": "/learning-lab/mini-apps/gefaehrdungsbeurteilung/?utm_source=youtube&utm_medium=shorts&utm_campaign=short06",
+      "permanent": false
+    },
+    {
+      "source": "/yt6/",
+      "destination": "/learning-lab/mini-apps/gefaehrdungsbeurteilung/?utm_source=youtube&utm_medium=shorts&utm_campaign=short06",
+      "permanent": false
+    },
+    {
+      "source": "/YT6",
+      "destination": "/learning-lab/mini-apps/gefaehrdungsbeurteilung/?utm_source=youtube&utm_medium=shorts&utm_campaign=short06",
+      "permanent": false
+    },
+    {
+      "source": "/yt8",
+      "destination": "/learning-lab/mini-apps/ausfall-risiko-check/?utm_source=youtube&utm_medium=shorts&utm_campaign=short08",
+      "permanent": false
+    },
+    {
+      "source": "/yt8/",
+      "destination": "/learning-lab/mini-apps/ausfall-risiko-check/?utm_source=youtube&utm_medium=shorts&utm_campaign=short08",
+      "permanent": false
+    },
+    {
+      "source": "/YT8",
+      "destination": "/learning-lab/mini-apps/ausfall-risiko-check/?utm_source=youtube&utm_medium=shorts&utm_campaign=short08",
+      "permanent": false
+    },
+    {
+      "source": "/yt9",
+      "destination": "/learning-lab/mini-apps/uebernahme-check/?utm_source=youtube&utm_medium=shorts&utm_campaign=short09",
+      "permanent": false
+    },
+    {
+      "source": "/yt9/",
+      "destination": "/learning-lab/mini-apps/uebernahme-check/?utm_source=youtube&utm_medium=shorts&utm_campaign=short09",
+      "permanent": false
+    },
+    {
+      "source": "/YT9",
+      "destination": "/learning-lab/mini-apps/uebernahme-check/?utm_source=youtube&utm_medium=shorts&utm_campaign=short09",
+      "permanent": false
+    },
+    {
+      "source": "/youtube",
+      "destination": "/learning-lab/?utm_source=youtube&utm_medium=kanalprofil",
+      "permanent": false
+    },
+    {
+      "source": "/youtube/",
+      "destination": "/learning-lab/?utm_source=youtube&utm_medium=kanalprofil",
+      "permanent": false
     }
   ]
 }
