@@ -159,6 +159,21 @@
       "source": "/YT11",
       "destination": "/learning-lab/mini-apps/notfallplan-empfang/?utm_source=youtube&utm_medium=shorts&utm_campaign=short11",
       "permanent": false
+    },
+    {
+      "source": "/yt12",
+      "destination": "/learning-lab/mini-apps/unterweisungs-matrix/?utm_source=youtube&utm_medium=shorts&utm_campaign=short12",
+      "permanent": false
+    },
+    {
+      "source": "/yt12/",
+      "destination": "/learning-lab/mini-apps/unterweisungs-matrix/?utm_source=youtube&utm_medium=shorts&utm_campaign=short12",
+      "permanent": false
+    },
+    {
+      "source": "/YT12",
+      "destination": "/learning-lab/mini-apps/unterweisungs-matrix/?utm_source=youtube&utm_medium=shorts&utm_campaign=short12",
+      "permanent": false
     }
   ]
 }
