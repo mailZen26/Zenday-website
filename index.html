@@ -119,8 +119,13 @@
   .garantie__siegel small { display: block; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
 
   /* Learning-Lab-Kachel */
-  .ebook { display: grid; grid-template-columns: 88px 1fr; gap: var(--zd-s-4); align-items: center; }
-  .ebook__cover { aspect-ratio: 3 / 4; max-width: 100%; border-radius: 10px; background: var(--zd-verlauf-zart); border: 1px solid var(--zd-linie); display: grid; place-items: end start; padding: 8px; font-size: 0.6rem; font-weight: 700; color: var(--zd-anthrazit); line-height: 1.2; }
+  .lab { display: grid; gap: var(--zd-s-5); align-items: center; }
+  .lab > * + * { margin-top: 0; }
+  .lab__bild { position: relative; display: grid; place-items: center; overflow: hidden; min-height: 168px; border-radius: var(--zd-radius); background: var(--zd-verlauf-zart); }
+  .lab__bild--tuerkis { background: var(--zd-tuerkis-hell); }
+  .lab__bild .zd-motiv--buch { width: 64%; margin-left: -32%; }
+  .lab__bild .zd-motiv--buch strong { font-size: 1.125rem; }
+  @media (min-width: 560px) { .lab { grid-template-columns: minmax(0, 260px) 1fr; } }
 </style>
 <script type="application/ld+json">
 {
@@ -908,15 +913,16 @@
           <div class="zd-reihe zd-mt-4"><a class="zd-btn zd-btn--sekundaer zd-btn--ring" href="/learning-lab/">Zum Learning Lab</a></div>
         </div>
         <div class="zd-stack">
-          <a class="zd-karte zd-karte--link zd-karte--gross zd-karte--spot" href="/learning-lab/mini-apps/begehungs-check/">
+          <a class="zd-karte zd-karte--link zd-karte--gross zd-karte--spot lab" href="/learning-lab/mini-apps/begehungs-check/">
+            <span class="lab__bild lab__bild--tuerkis"><span class="zd-motiv" aria-hidden="true"><span class="zd-motiv__zeile"><span class="zd-motiv__punkt"></span><span>Hygiene</span><span class="zd-badge zd-badge--tuerkis">im Plan</span></span><span class="zd-motiv__zeile"><span class="zd-motiv__punkt zd-motiv__punkt--gelb"></span><span>Röntgen</span><span class="zd-badge zd-badge--gelb">2 Lücken</span></span><span class="zd-motiv__zeile"><span class="zd-motiv__punkt zd-motiv__punkt--koralle"></span><span>Datenschutz</span><span class="zd-badge zd-badge--koralle">prüfen</span></span></span></span>
             <span class="zd-stack zd-stack--eng">
               <span class="zd-badge zd-badge--tuerkis">Mini-App · kostenlos</span>
               <strong class="zd-h4">Begehungs-Check: Wie begehungsbereit ist Ihre Praxis?</strong>
               <span class="zd-klein zd-leise">19 Fragen, 5 Minuten, eine Ampel pro Bereich. Lückenreport per E-Mail.</span>
             </span>
           </a>
-          <a class="zd-karte zd-karte--link zd-karte--gross zd-karte--spot ebook" href="/ebooks/compliance/">
-            <span class="ebook__cover" aria-hidden="true">Compliance Update 2024–2026</span>
+          <a class="zd-karte zd-karte--link zd-karte--gross zd-karte--spot lab" href="/ebooks/compliance/">
+            <span class="lab__bild"><span class="zd-motiv zd-motiv--buch" aria-hidden="true"><span class="zd-wortmarke"><b>zen</b><span>day</span></span><em>Leitfaden</em><strong>Compliance Update</strong><span>2024 bis 2026</span></span></span>
             <span class="zd-stack zd-stack--eng">
               <span class="zd-badge zd-badge--gelb">E-Book · 8 Seiten</span>
               <strong class="zd-h4">Compliance Update: Gesetzesänderungen 2024 bis 2026</strong>
