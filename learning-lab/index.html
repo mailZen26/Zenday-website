@@ -50,6 +50,8 @@
     .ll-punkt { width: 10px; height: 10px; border-radius: 50%; flex: none; }
     .ll-sprung__link--mini-app .ll-punkt { background: var(--zd-tuerkis); }
     .ll-sprung__link--leitfaden .ll-punkt { background: var(--zd-violett); }
+    .ll-sprung__link--blog .ll-punkt { background: var(--zd-blau); }
+    .ll-sprung__link--blog:hover, .ll-sprung__link--blog[aria-current="true"] { border-color: var(--zd-blau); background: var(--zd-blau-hell); }
     .ll-sprung__link--mini-app:hover, .ll-sprung__link--mini-app[aria-current="true"] { border-color: var(--zd-tuerkis); background: var(--zd-tuerkis-hell); }
     .ll-sprung__link--leitfaden:hover, .ll-sprung__link--leitfaden[aria-current="true"] { border-color: var(--zd-violett); background: var(--zd-violett-hell); }
     @media (max-width: 479px) { .ll-sprung__titel { display: none; } }
@@ -58,6 +60,8 @@
     .ll-bereich { border-top: 4px solid var(--ll-farbe); }
     .ll-bereich--mini-app { --ll-farbe: var(--zd-tuerkis); --ll-farbe-hell: var(--zd-tuerkis-hell); }
     .ll-bereich--leitfaden { --ll-farbe: var(--zd-violett); --ll-farbe-hell: var(--zd-violett-hell); }
+    .ll-bereich--blog { --ll-farbe: var(--zd-blau); --ll-farbe-hell: var(--zd-blau-hell); }
+    .ll-bereich--blog .ll-kachel__text { padding-top: var(--zd-s-5); }
     .ll-bereich__kopf .zd-icon { margin-bottom: var(--zd-s-2); }
     .ll-bereich__kopf .zd-eyebrow { color: var(--zd-anthrazit); }
     .ll-bereich .ll-kachel { border-top: 4px solid var(--ll-farbe); }
@@ -173,6 +177,7 @@
         <a href="/">Startseite</a>
         <a href="#mini-apps">Mini-Apps</a>
         <a href="#leitfaeden">Leitfäden</a>
+        <a href="#blog">Blog</a>
         <a href="#so-gehts">So funktioniert's</a>
         <a href="#ueber">Über zenday</a>
       </nav>
@@ -187,6 +192,7 @@
             <a href="/">Startseite</a>
             <a href="#mini-apps">Mini-Apps</a>
         <a href="#leitfaeden">Leitfäden</a>
+            <a href="#blog">Blog</a>
             <a href="#so-gehts">So funktioniert's</a>
             <a href="#ueber">Über zenday</a>
             <a class="zd-btn zd-btn--primaer zd-btn--voll" href="https://calendly.com/digitalesqm/demo-praesentation">Demo buchen</a>
@@ -255,6 +261,7 @@
         <span class="ll-sprung__titel">Springen zu:</span>
         <a class="ll-sprung__link ll-sprung__link--mini-app" href="#mini-apps"><span class="ll-punkt" aria-hidden="true"></span>Mini-Apps <span class="ll-sprung__zahl">11</span></a>
         <a class="ll-sprung__link ll-sprung__link--leitfaden" href="#leitfaeden"><span class="ll-punkt" aria-hidden="true"></span>Leitfäden &amp; E-Books <span class="ll-sprung__zahl">8</span></a>
+        <a class="ll-sprung__link ll-sprung__link--blog" href="#blog"><span class="ll-punkt" aria-hidden="true"></span>Blog <span class="ll-sprung__zahl">1</span></a>
       </div>
     </nav>
 
@@ -532,6 +539,28 @@
     </section>
 
 
+    <!-- BEREICH 3: BLOG. Neue Artikel: Kachel hier ergänzen (neueste zuerst) und Übersicht /learning-lab/blog/ pflegen -->
+    <section class="zd-sektion zd-sektion--weiss ll-bereich ll-bereich--blog" id="blog">
+      <div class="zd-container">
+        <div class="zd-sektion-kopf ll-bereich__kopf">
+          <span class="zd-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></span>
+          <span class="zd-eyebrow">Blog · Antworten mit Quelle</span>
+          <h2>Kurze Antworten auf Ihre QM-Fragen</h2>
+          <p>Fristen, Pflichten und Zuständigkeiten in der Zahnarztpraxis, mit Rechtsgrundlage und Stand. <a href="/learning-lab/blog/">Alle Artikel im Blog ansehen</a></p>
+        </div>
+        <div class="zd-grid zd-grid--3 ll-raster">
+          <a class="zd-karte zd-karte--link ll-kachel" id="blog-medizinproduktebuch" data-format="blog" href="/learning-lab/blog/medizinproduktebuch/">
+            <div class="ll-kachel__text">
+              <div class="zd-reihe"><span class="zd-badge zd-badge--blau">Blog · Ratgeber</span><span class="zd-badge">Geräte</span></div>
+              <h3>Medizinproduktebuch und Bestandsverzeichnis</h3>
+              <p>Welche Geräte Ihrer Praxis ins <strong>Bestandsverzeichnis</strong> und welche ins <strong>Medizinproduktebuch</strong> gehören, mit Pflichtangaben und Fristen nach MPBetreibV 2025.</p>
+              <p class="ll-kachel__fuer zd-klein">Für Praxisinhaber:innen, Praxismanager:innen und QM-Beauftragte</p>
+              <span class="ll-kachel__mehr">Artikel lesen →</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
     <!-- ÜBER ZENDAY -->
     <section class="zd-sektion zd-sektion--weiss" id="ueber">
       <div class="zd-container">
@@ -600,6 +629,7 @@
           <a href="/">Startseite</a>
           <a href="#mini-apps">Mini-Apps</a>
           <a href="#leitfaeden">Leitfäden</a>
+          <a href="/learning-lab/blog/">Blog</a>
           <a href="https://calendly.com/digitalesqm/demo-praesentation">Demo buchen</a>
         </div>
       </div>
