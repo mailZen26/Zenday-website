@@ -63,6 +63,11 @@
 - [Assistenz in der Zahnarztpraxis](https://www.zen-day.ai/ebooks/assistenz/)
 - [Terminmanagement am Empfang](https://www.zen-day.ai/ebooks/terminmanagement/)
 
+## Blog
+
+- [Blog-Übersicht](https://www.zen-day.ai/learning-lab/blog/): alle Artikel nach Themen-Cluster
+- [Medizinproduktebuch und Bestandsverzeichnis in der Zahnarztpraxis](https://www.zen-day.ai/learning-lab/blog/medizinproduktebuch/): welche Geräte ins Bestandsverzeichnis und welche ins Medizinproduktebuch gehören, mit Pflichtangaben und Fristen nach MPBetreibV 2025
+
 ## Partner
 
 - [Partner von zenday](https://www.zen-day.ai/partner/): Netzwerk für Einkauf, Abrechnung, Dokumentation, Patientenaufnahme und Praxisführung
