@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/zenday.css?v=0.7.2">
+<link rel="stylesheet" href="/zenday.css?v=0.8.0">
 <style>
   :root { color-scheme: light; }
   .zd-header { top: env(safe-area-inset-top, 0px); }
@@ -163,7 +163,7 @@
             <span>Mehr als 2.000 Nutzer</span>
           </div>
         </div>
-        <div class="zd-app" aria-label="Beispielansicht: Einarbeitung in zenday">
+        <div class="zd-app" data-geschichte aria-label="Beispielansicht: Einarbeitung in zenday">
           <div class="zd-app__kopf"><span class="zd-app__punkte"><i></i><i></i><i></i></span><strong>Neu im Team · Sophie Brandt</strong><span class="zd-badge zd-badge--violett">Woche 2</span></div>
           <div class="zd-app__inhalt">
             <div class="fortschritt__zeile"><span>Unterweisungen und Aufgaben</span><span>8 von 14</span></div>
@@ -494,7 +494,18 @@
   rechne();
 })();
 </script>
-<script src="/zenday.js?v=0.9.2" defer></script>
+<script>
+/* Beispielansicht im Hero: kleine Geschichte im Loop (zdGeschichte aus zenday.js) */
+window.addEventListener('DOMContentLoaded', function () {
+  zdGeschichte(document.querySelector('.zd-app[data-geschichte]'), [
+  { t: 1500, zeile: 1, dran: true },
+  { t: 2400, zeile: 1, fertig: true, badge: ['Erledigt', 'tuerkis'], wert: ['9 von 14', '64%'] },
+  { t: 3900, zeile: 2, dran: true },
+  { t: 4800, zeile: 2, fertig: true, klein: 'Gerätebibliothek · angesehen', badge: ['Erledigt', 'tuerkis'], wert: ['10 von 14', '71%'] }
+]);
+});
+</script>
+<script src="/zenday.js?v=0.10.0" defer></script>
 <script src="/warteliste.js?v=1.0" defer></script>
 </body>
 </html>
