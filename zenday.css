@@ -1,6 +1,6 @@
 /* ==========================================================================
    zenday.css — Basis-Stylesheet für zenday-Webseiten und Landingpages
-   Version: 0.8.0 (Prototyp) · Stand: 2026-12-15
+   Version: 0.9.0 (Prototyp) · Stand: 2026-12-16
    Breakpoints (mobile first):
      Handy   < 640 px   eine Spalte, Menü als Klappmenü
      Tablet  ≥ 640 px   zwei Spalten, Menü weiter als Klappmenü
@@ -8,6 +8,7 @@
    Geräte: Die Seite passt sich allein an die Bildschirmgröße an (keine
      Geräteerkennung). Getestet von 320 px (kleinste Handys) bis 2560 px,
      hoch und quer, mit Touch und Maus.
+   Änderungen 0.9.0: Fächer (20.22), Fachbegriffe mit Erklärung (20.23)
    Änderungen 0.8.0: animierte Beispielansicht (20.21)
    Änderungen 0.7.2: FAQ mit Pill „Antwort“, Hinweiszeile, „Alle öffnen“, Hover-Rahmen
    Änderungen 0.7.1: Schritte mit Licht statt Verbindungslinie, Ziffern schimmern
@@ -1410,4 +1411,59 @@ a.zd-bento__kachel:focus-visible { outline-offset: 4px; border-radius: var(--zd-
   .zd-geschichte.ist-lebendig { animation: zd-schweben 7s ease-in-out infinite; }
 }
 @keyframes zd-schweben { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+
+/* 20.22 Fächer: Auswahl als aufklappende Leiste (z. B. Praxisarten)
+   <div class="zd-faecher"><a class="zd-faecher__fach zd-faecher__fach--blau ist-aktiv" href="…">
+     <span class="zd-faecher__titel">Einzelpraxis</span>
+     <span class="zd-faecher__inhalt"><strong>…</strong><span>…</span><span class="zd-faecher__mehr">Ansehen</span></span></a>…</div>
+   Mit Maus ab 1024 px: schmale Streifen, der unter der Maus klappt auf. Sonst: Karten untereinander. */
+.zd-faecher { display: grid; gap: var(--zd-s-4); grid-template-columns: 1fr; }
+@media (min-width: 640px) { .zd-faecher { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.zd-faecher__fach {
+  --_ton: var(--zd-blau-hell); --_farbe: #1A4FA8;
+  position: relative; display: flex; flex-direction: column; gap: var(--zd-s-3);
+  padding: var(--zd-s-5); border-radius: var(--zd-radius-l);
+  background: var(--_ton); color: var(--zd-text); text-decoration: none; overflow: hidden;
+  transition: flex-grow 550ms var(--zd-kurve), box-shadow 300ms, background-color 300ms;
+}
+.zd-faecher__fach:hover { text-decoration: none; }
+.zd-faecher__fach--violett { --_ton: var(--zd-violett-hell); --_farbe: #6233B8; }
+.zd-faecher__fach--tuerkis { --_ton: var(--zd-tuerkis-hell); --_farbe: #0F6E68; }
+.zd-faecher__fach--gelb { --_ton: var(--zd-gelb-hell); --_farbe: #7A5A00; }
+.zd-faecher__fach--koralle { --_ton: var(--zd-koralle-hell); --_farbe: #A33A1E; }
+.zd-faecher__titel { font-size: var(--zd-fs-s); font-weight: 700; color: var(--_farbe); letter-spacing: 0.01em; white-space: nowrap; }
+.zd-faecher__inhalt { display: flex; flex-direction: column; gap: var(--zd-s-2); }
+.zd-faecher__inhalt strong { font-size: var(--zd-fs-h4); line-height: 1.25; color: var(--zd-anthrazit); }
+.zd-faecher__inhalt > span { font-size: var(--zd-fs-s); }
+.zd-faecher__mehr { display: inline-flex; align-items: center; gap: var(--zd-s-1); margin-top: var(--zd-s-2); font-weight: 600; color: var(--_farbe); }
+.zd-faecher__mehr::after { content: "→"; transition: transform var(--zd-dauer) var(--zd-kurve); }
+.zd-faecher__fach:hover .zd-faecher__mehr::after { transform: translateX(3px); }
+@media (min-width: 1024px) and (hover: hover) {
+  .zd-faecher { display: flex; gap: var(--zd-s-3); height: 340px; }
+  .zd-faecher__fach { flex: 1 1 0; min-width: 0; padding: var(--zd-s-5); justify-content: flex-end; }
+  .zd-faecher__fach.ist-aktiv { flex-grow: 4.2; background: var(--zd-weiss); box-shadow: 0 0 0 1.5px var(--_farbe), var(--zd-schatten); justify-content: space-between; }
+  .zd-faecher__fach::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 6px; background: var(--_farbe); opacity: 0.55; }
+  .zd-faecher__fach:not(.ist-aktiv) .zd-faecher__titel { writing-mode: vertical-rl; transform: rotate(180deg); align-self: flex-start; font-size: var(--zd-fs-m); }
+  .zd-faecher__inhalt { width: min(440px, 36vw); }
+  .zd-faecher__fach:not(.ist-aktiv) .zd-faecher__inhalt { position: absolute; opacity: 0; pointer-events: none; }
+  .zd-faecher__fach.ist-aktiv .zd-faecher__inhalt { animation: zd-auftauchen 500ms var(--zd-kurve) 150ms both; }
+  .zd-faecher__fach.ist-aktiv .zd-faecher__titel { font-size: var(--zd-fs-m); }
+  .zd-faecher__inhalt strong { font-size: var(--zd-fs-h3); }
+}
+
+/* 20.23 Fachbegriff mit Erklärung: zenday.js markiert Begriffe aus dem Glossar im Fließtext.
+   <span class="zd-begriff" tabindex="0">Konstanzprüfung<span class="zd-begriff__info" role="tooltip">…</span></span> */
+.zd-begriff { position: relative; cursor: help; text-decoration: underline dotted var(--zd-violett); text-decoration-thickness: 2px; text-underline-offset: 0.22em; border-radius: 4px; }
+.zd-begriff:hover, .zd-begriff.ist-offen { background: var(--zd-violett-hell); }
+.zd-begriff__info {
+  display: none; position: absolute; z-index: 30; left: 50%; bottom: calc(100% + 10px);
+  width: max-content; max-width: min(300px, 78vw); transform: translateX(calc(-50% + var(--_x, 0px)));
+  padding: var(--zd-s-3) var(--zd-s-4); border-radius: var(--zd-radius-s);
+  background: var(--zd-anthrazit); color: var(--zd-weiss);
+  font-size: var(--zd-fs-xs); font-weight: 400; line-height: 1.5; text-align: left; white-space: normal; hyphens: manual;
+  box-shadow: var(--zd-schatten-l); cursor: default;
+}
+.zd-begriff__info b { display: block; color: var(--zd-weiss); font-weight: 700; margin-bottom: 2px; }
+.zd-begriff.ist-offen > .zd-begriff__info { display: block; animation: zd-einblenden var(--zd-dauer) var(--zd-kurve); }
+@media print { .zd-begriff { text-decoration: none; } }
 

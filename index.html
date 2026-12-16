@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/zenday.css?v=0.8.0">
+<link rel="stylesheet" href="/zenday.css?v=0.9.0">
 <style>
   /* Seitenspezifisch: nur was zenday.css noch nicht abdeckt.
      Bewusst nur heller Modus, so wie es die Marke vorsieht. */
@@ -91,6 +91,7 @@
   .sf-weitere .zd-badge::before { content: "✓"; display: inline-block; width: 0; overflow: hidden; color: #0F6E68; transition: width var(--zd-dauer); }
   .sf-weitere--aktiv .zd-badge::before { width: 1em; }
   .sf-weitere .zd-badge:nth-of-type(2) { transition-delay: 90ms; } .sf-weitere .zd-badge:nth-of-type(3) { transition-delay: 180ms; } .sf-weitere .zd-badge:nth-of-type(4) { transition-delay: 270ms; }
+  .sf-punkt { position: fixed; z-index: 70; left: 0; top: 0; width: var(--g, 10px); height: var(--g, 10px); margin: calc(var(--g, 10px) / -2) 0 0 calc(var(--g, 10px) / -2); border-radius: 50%; background: var(--zd-verlauf); box-shadow: 0 0 12px 3px rgba(155, 92, 246, 0.45); pointer-events: none; }
   .sf-bilanz { margin-top: var(--zd-s-3); color: var(--zd-text-leise); }
   .sf-umschalter { display: inline-flex; gap: 2px; padding: 3px; margin-bottom: var(--zd-s-3); border-radius: var(--zd-radius-pill); background: var(--zd-weiss); border: 1px solid var(--zd-linie); }
   .sf-umschalter button { min-height: 40px; padding: 0 var(--zd-s-4); border: 0; border-radius: var(--zd-radius-pill); background: none; font-size: var(--zd-fs-s); font-weight: 600; color: var(--zd-text-leise); }
@@ -107,6 +108,7 @@
   .sf-suche { display: flex; align-items: center; min-height: 44px; color: var(--zd-text-leise); font-size: var(--zd-fs-s); }
   .tab-test { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; padding: 0.1em 0.5em; border-radius: var(--zd-radius-pill); background: var(--zd-violett-hell); color: var(--zd-violett); }
   .rolle { display: flex; flex-direction: column; gap: var(--zd-s-3); }
+  @media (min-width: 640px) { .rolle { display: grid; grid-template-columns: auto 1fr; column-gap: var(--zd-s-5); row-gap: var(--zd-s-1); align-items: center; } .rolle .zd-icon { grid-row: span 2; } .rolle > * + * { margin-top: 0; } }
   .zd-karte--link { display: flex; flex-direction: column; align-items: flex-start; gap: var(--zd-s-3); }
   .zd-karte--link > * + * { margin-top: 0; }
 
@@ -806,17 +808,17 @@
         <h2>Jede Praxis tickt anders</h2>
         <p>Eine Einzelpraxis braucht andere Funktionen als ein Verbund mit zehn Standorten. Wählen Sie, was zu Ihnen passt.</p>
       </div>
-      <div class="zd-grid zd-grid--3 zd-einblenden-gruppe">
-        <a class="zd-karte zd-karte--link zd-karte--spot" href="/praxis/einzelpraxis/"><span class="zd-badge zd-badge--blau">Einzelpraxis</span><strong class="zd-h4">„Ich muss alles selbst im Kopf haben.“</strong><span class="zd-klein zd-leise">Erinnerungen, Jahresvorschau und ein schneller Start.</span></a>
-        <a class="zd-karte zd-karte--link zd-karte--spot" href="/praxis/mehrbehandlerpraxis/"><span class="zd-badge zd-badge--violett">Mehrbehandlerpraxis</span><strong class="zd-h4">„Was mit vier Leuten lief, trägt mit zwölf nicht mehr.“</strong><span class="zd-klein zd-leise">Einarbeitung, Wissen im Team und klare Zuständigkeiten.</span></a>
-        <a class="zd-karte zd-karte--link zd-karte--spot" href="/praxis/grosspraxis-mvz/"><span class="zd-badge zd-badge--tuerkis">Großpraxis &amp; MVZ</span><strong class="zd-h4">„Zwischen den Schichten geht etwas verloren.“</strong><span class="zd-klein zd-leise">Schichtübergabe, Bereiche und Gesamtübersicht.</span></a>
-        <a class="zd-karte zd-karte--link zd-karte--spot" href="/praxis/mehrere-standorte/"><span class="zd-badge zd-badge--gelb">Mehrere Standorte</span><strong class="zd-h4">„Jeder Standort macht es anders.“</strong><span class="zd-klein zd-leise">Gemeinsame Standards und Status je Standort.</span></a>
-        <a class="zd-karte zd-karte--link zd-karte--spot" href="/praxis/praxisketten/"><span class="zd-badge zd-badge--koralle">Praxisketten &amp; Verbünde</span><strong class="zd-h4">„Jeder neue Standort fängt bei null an.“</strong><span class="zd-klein zd-leise">Wiederholbare Abläufe für Eröffnungen und Übernahmen.</span></a>
-        <div class="zd-karte rolle">
+      <div class="zd-faecher zd-einblenden">
+        <a class="zd-faecher__fach zd-faecher__fach--blau ist-aktiv" href="/praxis/einzelpraxis/"><span class="zd-faecher__titel">Einzelpraxis</span><span class="zd-faecher__inhalt"><strong>„Ich muss alles selbst im Kopf haben.“</strong><span>Erinnerungen, Jahresvorschau und ein schneller Start.</span><span class="zd-faecher__mehr">Ansehen</span></span></a>
+        <a class="zd-faecher__fach zd-faecher__fach--violett" href="/praxis/mehrbehandlerpraxis/"><span class="zd-faecher__titel">Mehrbehandlerpraxis</span><span class="zd-faecher__inhalt"><strong>„Was mit vier Leuten lief, trägt mit zwölf nicht mehr.“</strong><span>Einarbeitung, Wissen im Team und klare Zuständigkeiten.</span><span class="zd-faecher__mehr">Ansehen</span></span></a>
+        <a class="zd-faecher__fach zd-faecher__fach--tuerkis" href="/praxis/grosspraxis-mvz/"><span class="zd-faecher__titel">Großpraxis &amp; MVZ</span><span class="zd-faecher__inhalt"><strong>„Zwischen den Schichten geht etwas verloren.“</strong><span>Schichtübergabe, Bereiche und Gesamtübersicht.</span><span class="zd-faecher__mehr">Ansehen</span></span></a>
+        <a class="zd-faecher__fach zd-faecher__fach--gelb" href="/praxis/mehrere-standorte/"><span class="zd-faecher__titel">Mehrere Standorte</span><span class="zd-faecher__inhalt"><strong>„Jeder Standort macht es anders.“</strong><span>Gemeinsame Standards und Status je Standort.</span><span class="zd-faecher__mehr">Ansehen</span></span></a>
+        <a class="zd-faecher__fach zd-faecher__fach--koralle" href="/praxis/praxisketten/"><span class="zd-faecher__titel">Praxisketten &amp; Verbünde</span><span class="zd-faecher__inhalt"><strong>„Jeder neue Standort fängt bei null an.“</strong><span>Wiederholbare Abläufe für Eröffnungen und Übernahmen.</span><span class="zd-faecher__mehr">Ansehen</span></span></a>
+      </div>
+      <div class="zd-karte rolle zd-mt-6 zd-einblenden">
           <span class="zd-icon zd-icon--violett"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c2 .7 3.2 2.5 3.5 5.2"/></svg></span>
           <strong class="zd-h4">Für Praxismanagerinnen</strong>
           <span class="zd-klein">zenday ersetzt niemanden. Es ist Ihre rechte Hand, die erinnert, nachfasst und Aufgaben im Team verteilt.</span>
-        </div>
       </div>
     </div>
   </section>
@@ -971,6 +973,25 @@
   var ruhig = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var eigeneEingabe = false;
   var stellen = function (feld) { return document.querySelectorAll('[data-wert="' + feld.dataset.feld + '"]'); };
+  // Lichtpunkte fliegen vom Feld zu den Stellen im Dokument (nur Desktop, nicht bei reduzierter Bewegung)
+  var letzterStrahl = 0;
+  var strahl = function (feld) {
+    if (ruhig || !document.body.animate || window.innerWidth < 960 || doc.classList.contains('sf-ohne')) return;
+    var jetzt = Date.now(); if (jetzt - letzterStrahl < 380) return; letzterStrahl = jetzt;
+    var a = feld.getBoundingClientRect(), x0 = a.right - 14, y0 = a.top + a.height / 2;
+    stellen(feld).forEach(function (ziel) {
+      var z = ziel.getBoundingClientRect(), x1 = z.left + Math.min(z.width / 2, 40), y1 = z.top + z.height / 2;
+      [0, 70, 140].forEach(function (verz, n) {
+        var p = document.createElement('span'); p.className = 'sf-punkt'; p.style.setProperty('--g', (10 - n * 3) + 'px');
+        document.body.appendChild(p);
+        p.animate([
+          { transform: 'translate(' + x0 + 'px,' + y0 + 'px) scale(0.6)', opacity: 0 },
+          { transform: 'translate(' + (x0 + (x1 - x0) * 0.5) + 'px,' + (Math.min(y0, y1) - 26) + 'px) scale(1)', opacity: 1 - n * 0.25, offset: 0.5 },
+          { transform: 'translate(' + x1 + 'px,' + y1 + 'px) scale(0.5)', opacity: 0 }
+        ], { duration: 650, delay: verz, easing: 'cubic-bezier(0.2, 0.7, 0.2, 1)', fill: 'both' }).onfinish = function () { p.remove(); };
+      });
+    });
+  };
   var setze = function (feld, still, ohneToast) {
     var wert = feld.value.trim() || (feld === praxis ? praxis.dataset.beispiel : '…');
     stellen(feld).forEach(function (el) {
@@ -979,6 +1000,7 @@
       if (!still) { el.classList.remove('zd-feldwert--neu'); void el.offsetWidth; el.classList.add('zd-feldwert--neu'); }
     });
     if (still) return;
+    strahl(feld);
     weitere.classList.add('sf-weitere--aktiv');
     clearTimeout(timer); timer = setTimeout(function () { weitere.classList.remove('sf-weitere--aktiv'); }, 1400);
     // Handy/Tablet: Hinweis, wenn das Dokument nicht im Bild ist
@@ -1106,7 +1128,7 @@
   document.addEventListener('visibilitychange', function () { document.hidden ? anhalten() : los(); });
 })();
 </script>
-<script src="/zenday.js?v=0.10.0" defer></script>
+<script src="/zenday.js?v=0.11.0" defer></script>
 <script src="/warteliste.js?v=1.0" defer></script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-/* zenday.js — optionale Komfortfunktionen zu zenday.css (Version 0.10.0: animierte Beispielansicht, FAQ-Hinweis, Schritte mit Licht, Regler, Ausprobieren, Scroll-Geschichte; aktiver Menüpunkt je Bereich und Abschnitt, Tipp-Animation in Formularen, Feinschliff mit Spotlight, Zähler, Einblenden, Header-Schatten, Laufband)
+/* zenday.js — optionale Komfortfunktionen zu zenday.css (Version 0.11.0: Fächer, Glossar; animierte Beispielansicht, FAQ-Hinweis, Schritte mit Licht, Regler, Ausprobieren, Scroll-Geschichte; aktiver Menüpunkt je Bereich und Abschnitt, Tipp-Animation in Formularen, Feinschliff mit Spotlight, Zähler, Einblenden, Header-Schatten, Laufband)
    Einbinden am Ende des <body>: <script src="/zenday.js" defer></script>
    Ohne dieses Skript funktioniert alles weiterhin, nur das Menü schließt sich nicht von selbst. */
 (function () {
@@ -715,4 +715,78 @@ window.zdGeschichte = function (app, schritte) {
   }
   document.addEventListener('visibilitychange', function () { if (document.hidden) anhalten(); else los(); });
 };
+
+/* ---- Fächer und Glossar (ab zenday.js 0.11.0) ---- */
+(function () {
+  // Fächer: der Streifen unter der Maus (oder mit Tastaturfokus) klappt auf
+  document.querySelectorAll('.zd-faecher').forEach(function (leiste) {
+    var faecher = Array.prototype.slice.call(leiste.querySelectorAll('.zd-faecher__fach'));
+    var waehle = function (f) { faecher.forEach(function (x) { x.classList.toggle('ist-aktiv', x === f); }); };
+    faecher.forEach(function (f) {
+      f.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') waehle(f); });
+      f.addEventListener('focus', function () { waehle(f); });
+    });
+  });
+
+  // Glossar: Fachbegriffe im Fließtext bekommen beim ersten Vorkommen je Seite eine Erklärung.
+  // Abschalten für eine Seite: <body data-kein-glossar>. Für einen Bereich: data-kein-glossar am Element.
+  var GLOSSAR = [
+    ['Konstanzprüfung', /Konstanzprüfung(en)?/, 'Regelmäßige Prüfung, ob ein Röntgengerät bei gleicher Dosis gleichbleibend gute Bilder liefert.'],
+    ['Chargenfreigabe', /Chargenfreigabe(n)?/, 'Dokumentierte Bestätigung, dass ein Aufbereitungsdurchgang erfolgreich war und die Instrumente verwendet werden dürfen.'],
+    ['Thermodesinfektor', /Thermodesinfektor(s|en)?/, 'Reinigungs- und Desinfektionsgerät (RDG), das Instrumente maschinell reinigt und desinfiziert.'],
+    ['Validierung', /Validierung(en)?/, 'Nachweis, dass ein Aufbereitungsprozess, etwa im Sterilisator, dauerhaft das geforderte Ergebnis liefert.'],
+    ['Gefährdungsbeurteilung', /Gefährdungsbeurteilung(en)?/, 'Vom Arbeitsschutzgesetz verlangte Bewertung, welche Gefahren an einem Arbeitsplatz bestehen und wie das Team davor geschützt wird.'],
+    ['Praxisbegehung', /Praxisbegehung(en)?/, 'Kontrolle der Praxis durch eine Behörde, zum Beispiel das Gesundheitsamt oder die Gewerbeaufsicht.'],
+    ['DGUV Vorschrift 3', /DGUV Vorschrift 3/, 'Unfallverhütungsvorschrift zur regelmäßigen Prüfung elektrischer Anlagen und Geräte.'],
+    ['Bowie-Dick-Test', /Bowie-Dick-Tests?/, 'Test, der zeigt, ob der Dampf im Sterilisator die Beladung vollständig durchdringt.'],
+    ['Medizinproduktebuch', /Medizinproduktebuch/, 'Dokumentation zu bestimmten Medizinprodukten: Einweisungen, Prüfungen und Störungen.'],
+    ['Bestandsverzeichnis', /Bestandsverzeichnis(se)?/, 'Liste der aktiven Medizinprodukte der Praxis, unter anderem mit Typ, Seriennummer und Standort.'],
+    ['Pflichtunterweisung', /Pflichtunterweisung(en)?/, 'Vorgeschriebene, meist jährliche Unterweisung des Teams, etwa zu Hygiene, Arbeitsschutz und Datenschutz.'],
+    ['Semikritische Medizinprodukte', /semikritische[rnms]? Medizinprodukte?/, 'Medizinprodukte, die mit Schleimhaut oder krankhaft veränderter Haut in Berührung kommen.']
+  ];
+  var haupt = document.querySelector('main');
+  if (!haupt || document.body.hasAttribute('data-kein-glossar')) return;
+  var SPERRE = 'a, button, summary, label, h1, h2, h3, h4, nav, form, figure, script, style, .zd-app, .zd-badge, .zd-laufband, .zd-begriff, .zd-faq__hinweis, .zd-eyebrow, [data-kein-glossar], [contenteditable]';
+  // Begriffe, um die es auf der Seite selbst geht (stehen in der Hauptüberschrift), nicht erklären
+  var h1 = (document.querySelector('h1') || {}).textContent || '';
+  var offen = GLOSSAR.filter(function (g) { return !g[1].test(h1); }), nr = 0;
+  var knoten = [], walker = document.createTreeWalker(haupt, NodeFilter.SHOW_TEXT, null);
+  while (walker.nextNode()) knoten.push(walker.currentNode);
+  knoten.forEach(function (t) {
+    if (!offen.length || !t.nodeValue || t.nodeValue.length < 8) return;
+    var eltern = t.parentElement;
+    if (!eltern || !eltern.closest('p, li') || eltern.closest(SPERRE)) return;
+    for (var i = 0; i < offen.length; i++) {
+      var m = offen[i][1].exec(t.nodeValue);
+      if (!m) continue;
+      var rest = t.splitText(m.index); rest.splitText(m[0].length);
+      var span = document.createElement('span'), info = document.createElement('span'), id = 'zd-begriff-' + (++nr);
+      span.className = 'zd-begriff'; span.tabIndex = 0; span.setAttribute('aria-describedby', id);
+      info.className = 'zd-begriff__info'; info.id = id; info.setAttribute('role', 'tooltip');
+      var titel = document.createElement('b'); titel.textContent = offen[i][0];
+      info.appendChild(titel); info.appendChild(document.createTextNode(offen[i][2]));
+      rest.parentNode.replaceChild(span, rest); span.appendChild(rest); span.appendChild(info);
+      offen.splice(i, 1);
+      return;
+    }
+  });
+  var zu = function () { document.querySelectorAll('.zd-begriff.ist-offen').forEach(function (b) { b.classList.remove('ist-offen'); }); };
+  var auf = function (b) {
+    if (b.classList.contains('ist-offen')) return;
+    zu(); b.classList.add('ist-offen');
+    var info = b.lastElementChild; info.style.setProperty('--_x', '0px');
+    var r = info.getBoundingClientRect(), rand = 12, x = 0;
+    if (r.left < rand) x = rand - r.left; else if (r.right > window.innerWidth - rand) x = window.innerWidth - rand - r.right;
+    info.style.setProperty('--_x', x + 'px');
+  };
+  document.querySelectorAll('.zd-begriff').forEach(function (b) {
+    b.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') auf(b); });
+    b.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse' && document.activeElement !== b) zu(); });
+    b.addEventListener('focus', function () { auf(b); });
+    b.addEventListener('blur', zu);
+    b.addEventListener('click', function (e) { e.stopPropagation(); if (b.classList.contains('ist-offen') && e.detail && !b.matches(':hover')) zu(); else auf(b); });
+  });
+  document.addEventListener('click', zu);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') zu(); });
+})();
 
