@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/zenday.css?v=0.7.2">
+<link rel="stylesheet" href="/zenday.css?v=0.8.0">
 <style>
   :root { color-scheme: light; }
   .zd-header { top: env(safe-area-inset-top, 0px); }
@@ -163,7 +163,7 @@
             <span>Mehr als 2.000 Nutzer</span>
           </div>
         </div>
-        <div class="zd-app" aria-label="Zielbild: Standorte im Überblick">
+        <div class="zd-app" data-geschichte aria-label="Zielbild: Standorte im Überblick">
           <div class="zd-app__kopf"><span class="zd-app__punkte"><i></i><i></i><i></i></span><strong>Standorte im Überblick</strong><span class="zd-badge zd-badge--violett">In Planung</span></div>
           <div class="zd-app__inhalt">
             <div class="zd-app-zeile"><span class="zd-avatar zd-avatar--tuerkis">DU</span><span>Düsseldorf Mitte<small>Hygieneplan 2027 umgesetzt · 96 %</small></span><span class="zd-badge zd-badge--tuerkis">im Plan</span></div>
@@ -498,7 +498,20 @@
   rechne();
 })();
 </script>
-<script src="/zenday.js?v=0.9.2" defer></script>
+<script>
+/* Beispielansicht im Hero: kleine Geschichte im Loop (zdGeschichte aus zenday.js) */
+window.addEventListener('DOMContentLoaded', function () {
+  zdGeschichte(document.querySelector('.zd-app[data-geschichte]'), [
+  { t: 1500, zeile: 1, dran: true },
+  { t: 2300, zeile: 1, klein: 'Hygieneplan 2027 umgesetzt · 94 %', badge: ['2 offen', 'gelb'] },
+  { t: 3100, zeile: 1, ende: true, klein: 'Hygieneplan 2027 umgesetzt · 100 %', badge: ['im Plan', 'tuerkis'] },
+  { t: 4600, zeile: 2, dran: true, badge: ['Maßnahme läuft', 'gelb'] },
+  { t: 5400, zeile: 2, klein: 'Hygieneplan 2027 umgesetzt · 79 %' },
+  { t: 6200, zeile: 2, ende: true, klein: 'Hygieneplan 2027 umgesetzt · 86 %' }
+]);
+});
+</script>
+<script src="/zenday.js?v=0.10.0" defer></script>
 <script src="/warteliste.js?v=1.0" defer></script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-/* zenday.js — optionale Komfortfunktionen zu zenday.css (Version 0.9.2: FAQ-Hinweis, Schritte mit Licht, Regler, Ausprobieren, Scroll-Geschichte; aktiver Menüpunkt je Bereich und Abschnitt, Tipp-Animation in Formularen, Feinschliff mit Spotlight, Zähler, Einblenden, Header-Schatten, Laufband)
+/* zenday.js — optionale Komfortfunktionen zu zenday.css (Version 0.10.0: animierte Beispielansicht, FAQ-Hinweis, Schritte mit Licht, Regler, Ausprobieren, Scroll-Geschichte; aktiver Menüpunkt je Bereich und Abschnitt, Tipp-Animation in Formularen, Feinschliff mit Spotlight, Zähler, Einblenden, Header-Schatten, Laufband)
    Einbinden am Ende des <body>: <script src="/zenday.js" defer></script>
    Ohne dieses Skript funktioniert alles weiterhin, nur das Menü schließt sich nicht von selbst. */
 (function () {
@@ -666,3 +666,53 @@
     } catch (err) {}
   }, true);
 })();
+
+/* ---- Animierte Beispielansicht (ab zenday.js 0.10.0) ----
+   zdGeschichte(app, schritte): app = .zd-app, schritte = [{ t: ms, zeile: i, dran, fertig,
+   badge: [text, farbe], klein: text, wert: [text, '64%'], kopf: [text, farbe] }, …].
+   Läuft nur, solange die Ansicht im Bild und der Tab sichtbar ist; nicht bei reduzierter Bewegung. */
+window.zdGeschichte = function (app, schritte) {
+  if (!app || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var inhalt = app.querySelector('.zd-app__inhalt');
+  var kopfBadge = app.querySelector('.zd-app__kopf .zd-badge');
+  var original = inhalt.innerHTML, kopfOriginal = kopfBadge ? kopfBadge.outerHTML : null;
+  app.classList.add('zd-geschichte');
+  if (!app.getAttribute('role')) app.setAttribute('role', 'img');
+  inhalt.setAttribute('aria-hidden', 'true');
+  var timer = [], laeuft = false, sichtbar = false;
+  var setzeBadge = function (b, x) { if (b) { b.textContent = x[0]; b.className = 'zd-badge' + (x[1] ? ' zd-badge--' + x[1] : ''); } };
+  var tu = function (s) {
+    var z = typeof s.zeile === 'number' ? inhalt.querySelectorAll('.zd-app-zeile')[s.zeile] : null;
+    if (z && s.dran) z.classList.add('ist-dran');
+    if (z && s.fertig) {
+      z.classList.remove('ist-dran'); z.classList.add('zd-app-zeile--fertig');
+      var h = z.querySelector('.zd-haken'); if (h) h.classList.add('zd-haken--fertig');
+    }
+    if (z && s.ende) z.classList.remove('ist-dran');
+    if (z && s.badge) setzeBadge(z.querySelector('.zd-badge'), s.badge);
+    if (z && s.klein) { var k = z.querySelector('small'); if (k) k.textContent = s.klein; }
+    if (s.wert) {
+      var w = inhalt.querySelector('.fortschritt__zeile span:last-child'); if (w) w.textContent = s.wert[0];
+      var bal = inhalt.querySelector('.zd-balken span'); if (bal) bal.style.setProperty('--wert', s.wert[1]);
+    }
+    if (s.kopf) setzeBadge(kopfBadge, s.kopf);
+  };
+  var zuruecksetzen = function () {
+    inhalt.innerHTML = original;
+    if (kopfOriginal) { var neu = document.createElement('span'); neu.innerHTML = kopfOriginal; var n = neu.firstChild; kopfBadge.replaceWith(n); kopfBadge = n; }
+  };
+  var ende = schritte.reduce(function (m, s) { return Math.max(m, s.t); }, 0) + 4000;
+  var runde = function () {
+    schritte.forEach(function (s) { timer.push(setTimeout(function () { tu(s); }, s.t)); });
+    timer.push(setTimeout(function () { app.classList.add('ist-reset'); }, ende));
+    timer.push(setTimeout(function () { zuruecksetzen(); app.classList.remove('ist-reset'); }, ende + 600));
+    timer.push(setTimeout(runde, ende + 1500));
+  };
+  var anhalten = function () { timer.forEach(clearTimeout); timer = []; if (laeuft) zuruecksetzen(); laeuft = false; app.classList.remove('ist-lebendig', 'ist-reset'); };
+  var los = function () { if (laeuft || !sichtbar || document.hidden) return; laeuft = true; app.classList.add('ist-lebendig'); runde(); };
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (e) { sichtbar = e[0].isIntersecting; if (sichtbar) los(); else anhalten(); }, { threshold: 0.3 }).observe(app);
+  }
+  document.addEventListener('visibilitychange', function () { if (document.hidden) anhalten(); else los(); });
+};
+
