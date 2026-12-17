@@ -38,6 +38,12 @@
     .bl-kachel p { font-size: var(--zd-fs-s); }
     .bl-kachel__meta { color: var(--zd-text-leise); }
     .bl-kachel__mehr { margin-top: auto; padding-top: var(--zd-s-2); font-weight: 600; color: var(--zd-blau-tief); font-size: var(--zd-fs-s); }
+    @media (min-width: 960px) {
+      .bl-kachel--neu { grid-column: span 2; justify-content: center; padding: var(--zd-s-6); background: var(--zd-verlauf-zart); }
+      .bl-kachel--neu h3 { font-size: var(--zd-fs-h3); }
+      .bl-kachel--neu p { font-size: var(--zd-fs-m); }
+    }
+    .bl-hero .zd-pill-neu { margin-bottom: var(--zd-s-4); }
     .bl-filter { display: flex; flex-wrap: wrap; gap: var(--zd-s-2); }
     .bl-filter__btn { min-height: 44px; padding: 0 var(--zd-s-4); border-radius: var(--zd-radius-pill); border: 1px solid var(--zd-linie-stark); background: var(--zd-weiss); color: var(--zd-anthrazit); font-size: var(--zd-fs-s); font-weight: 500; }
     .bl-filter__btn[aria-pressed="true"] { background: var(--zd-anthrazit); border-color: var(--zd-anthrazit); color: var(--zd-weiss); }
@@ -128,7 +134,9 @@
 
   <main id="inhalt">
     <section class="zd-hero zd-hero--ellipse bl-hero">
+      <div class="zd-muster" aria-hidden="true"></div>
       <div class="zd-container">
+        <a class="zd-pill-neu" href="/learning-lab/blog/fachkunde-strahlenschutz-aktualisierung/"><span class="zd-pill-neu__marke">Neu</span>Fachkunde im Strahlenschutz aktualisieren<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <span class="zd-eyebrow">zenday Learning Lab · Blog</span>
         <h1>QM-Blog für Zahnarztpraxen</h1>
         <p class="zd-lead">Kurze, belegte Antworten auf die Fragen, die im Praxisalltag und vor der Begehung auftauchen: <strong>Medizinprodukte, Hygiene, Röntgen, Arbeitsschutz und Datenschutz</strong>. Jeder Artikel nennt Rechtsgrundlage, Quelle und Stand.</p>
@@ -152,15 +160,15 @@
             <button type="button" class="bl-filter__btn" data-cluster="geraete" aria-pressed="false">Geräte</button>
           </div>
         </div>
-        <div class="bl-raster">
-          <a class="zd-karte zd-karte--link bl-kachel" data-cluster="roentgen" href="/learning-lab/blog/fachkunde-strahlenschutz-aktualisierung/">
-            <div class="zd-reihe"><span class="zd-badge zd-badge--violett">Röntgen</span><span class="zd-badge">FAQ</span></div>
+        <div class="bl-raster zd-einblenden-gruppe">
+          <a class="zd-karte zd-karte--link zd-karte--spot bl-kachel bl-kachel--neu" data-cluster="roentgen" href="/learning-lab/blog/fachkunde-strahlenschutz-aktualisierung/">
+            <div class="zd-reihe"><span class="zd-badge zd-badge--gelb zd-badge--punkt">Neu</span><span class="zd-badge zd-badge--violett">Röntgen</span><span class="zd-badge">FAQ</span></div>
             <h3>Fachkunde im Strahlenschutz aktualisieren</h3>
             <p>Wie oft Zahnärzt:innen die Fachkunde und ZFA die Kenntnisse im Strahlenschutz aktualisieren müssen, welche Kurse zählen und was bei einer verpassten Frist passiert.</p>
             <p class="bl-kachel__meta zd-klein">17.12.2026 · Tilmann Förster</p>
             <span class="bl-kachel__mehr">Artikel lesen →</span>
           </a>
-          <a class="zd-karte zd-karte--link bl-kachel" data-cluster="geraete" href="/learning-lab/blog/medizinproduktebuch/">
+          <a class="zd-karte zd-karte--link zd-karte--spot bl-kachel" data-cluster="geraete" href="/learning-lab/blog/medizinproduktebuch/">
             <div class="zd-reihe"><span class="zd-badge zd-badge--blau">Geräte</span><span class="zd-badge">Ratgeber</span></div>
             <h3>Medizinproduktebuch und Bestandsverzeichnis in der Zahnarztpraxis</h3>
             <p>Welche Geräte ins Bestandsverzeichnis und welche ins Medizinproduktebuch gehören, mit Pflichtangaben und Fristen nach MPBetreibV 2025.</p>
