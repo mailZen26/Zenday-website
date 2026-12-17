@@ -129,6 +129,51 @@
       "source": "/youtube/",
       "destination": "/learning-lab/?utm_source=youtube&utm_medium=kanalprofil",
       "permanent": false
+    },
+    {
+      "source": "/yt10",
+      "destination": "/learning-lab/mini-apps/einarbeitungsplan-zahnarztpraxis/?utm_source=youtube&utm_medium=shorts&utm_campaign=short10",
+      "permanent": false
+    },
+    {
+      "source": "/yt10/",
+      "destination": "/learning-lab/mini-apps/einarbeitungsplan-zahnarztpraxis/?utm_source=youtube&utm_medium=shorts&utm_campaign=short10",
+      "permanent": false
+    },
+    {
+      "source": "/YT10",
+      "destination": "/learning-lab/mini-apps/einarbeitungsplan-zahnarztpraxis/?utm_source=youtube&utm_medium=shorts&utm_campaign=short10",
+      "permanent": false
+    },
+    {
+      "source": "/yt11",
+      "destination": "/learning-lab/mini-apps/notfallplan-empfang/?utm_source=youtube&utm_medium=shorts&utm_campaign=short11",
+      "permanent": false
+    },
+    {
+      "source": "/yt11/",
+      "destination": "/learning-lab/mini-apps/notfallplan-empfang/?utm_source=youtube&utm_medium=shorts&utm_campaign=short11",
+      "permanent": false
+    },
+    {
+      "source": "/YT11",
+      "destination": "/learning-lab/mini-apps/notfallplan-empfang/?utm_source=youtube&utm_medium=shorts&utm_campaign=short11",
+      "permanent": false
+    },
+    {
+      "source": "/yt12",
+      "destination": "/learning-lab/mini-apps/unterweisungs-matrix/?utm_source=youtube&utm_medium=shorts&utm_campaign=short12",
+      "permanent": false
+    },
+    {
+      "source": "/yt12/",
+      "destination": "/learning-lab/mini-apps/unterweisungs-matrix/?utm_source=youtube&utm_medium=shorts&utm_campaign=short12",
+      "permanent": false
+    },
+    {
+      "source": "/YT12",
+      "destination": "/learning-lab/mini-apps/unterweisungs-matrix/?utm_source=youtube&utm_medium=shorts&utm_campaign=short12",
+      "permanent": false
     }
   ]
 }
