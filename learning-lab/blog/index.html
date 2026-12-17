@@ -23,14 +23,30 @@
   <link rel="stylesheet" href="/zenday.css?v=0.11.1">
   <style>
     /* Seitenspezifisch: nur var(--zd-…) */
-    .bl-cluster { border-top: 4px solid var(--zd-blau); }
-    .bl-cluster + .bl-cluster { margin-top: 0; }
-    .bl-kachel { display: flex; flex-direction: column; gap: var(--zd-s-3); height: 100%; border-top: 4px solid var(--zd-blau); }
+    .bl-hero { padding-block: var(--zd-s-7) var(--zd-s-5); }
+    .bl-liste { padding-block: var(--zd-s-7); }
+    .bl-liste__kopf { margin-bottom: var(--zd-s-5); }
+    .bl-raster { display: grid; gap: var(--zd-s-4); grid-template-columns: 1fr; }
+    @media (min-width: 640px) { .bl-raster { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 960px) { .bl-raster { grid-template-columns: repeat(3, 1fr); } }
+    @media (min-width: 1200px) { .bl-raster { grid-template-columns: repeat(4, 1fr); } }
+    .bl-raster > * { min-width: 0; }
+    .bl-kachel { display: flex; flex-direction: column; gap: var(--zd-s-2); height: 100%; padding: var(--zd-s-5); }
+    .bl-kachel[hidden] { display: none; }
     .bl-kachel > * + * { margin-top: 0; }
-    .bl-kachel h3 { font-size: var(--zd-fs-h4); }
+    .bl-kachel h3 { font-size: var(--zd-fs-m); line-height: 1.3; }
     .bl-kachel p { font-size: var(--zd-fs-s); }
     .bl-kachel__meta { color: var(--zd-text-leise); }
     .bl-kachel__mehr { margin-top: auto; padding-top: var(--zd-s-2); font-weight: 600; color: var(--zd-blau-tief); font-size: var(--zd-fs-s); }
+    @media (min-width: 960px) {
+      .bl-kachel--neu { grid-column: span 2; justify-content: center; padding: var(--zd-s-6); background: var(--zd-verlauf-zart); }
+      .bl-kachel--neu h3 { font-size: var(--zd-fs-h3); }
+      .bl-kachel--neu p { font-size: var(--zd-fs-m); }
+    }
+    .bl-hero .zd-pill-neu { margin-bottom: var(--zd-s-4); }
+    .bl-filter { display: flex; flex-wrap: wrap; gap: var(--zd-s-2); }
+    .bl-filter__btn { min-height: 44px; padding: 0 var(--zd-s-4); border-radius: var(--zd-radius-pill); border: 1px solid var(--zd-linie-stark); background: var(--zd-weiss); color: var(--zd-anthrazit); font-size: var(--zd-fs-s); font-weight: 500; }
+    .bl-filter__btn[aria-pressed="true"] { background: var(--zd-anthrazit); border-color: var(--zd-anthrazit); color: var(--zd-weiss); }
     .bl-kachel:hover .bl-kachel__mehr { text-decoration: underline; }
   </style>
 <script type="application/ld+json">
@@ -117,8 +133,10 @@
   </header>
 
   <main id="inhalt">
-    <section class="zd-hero zd-hero--ellipse">
+    <section class="zd-hero zd-hero--ellipse bl-hero">
+      <div class="zd-muster" aria-hidden="true"></div>
       <div class="zd-container">
+        <a class="zd-pill-neu" href="/learning-lab/blog/fachkunde-strahlenschutz-aktualisierung/"><span class="zd-pill-neu__marke">Neu</span>Fachkunde im Strahlenschutz aktualisieren<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <span class="zd-eyebrow">zenday Learning Lab · Blog</span>
         <h1>QM-Blog für Zahnarztpraxen</h1>
         <p class="zd-lead">Kurze, belegte Antworten auf die Fragen, die im Praxisalltag und vor der Begehung auftauchen: <strong>Medizinprodukte, Hygiene, Röntgen, Arbeitsschutz und Datenschutz</strong>. Jeder Artikel nennt Rechtsgrundlage, Quelle und Stand.</p>
@@ -130,40 +148,31 @@
       </div>
     </section>
 
-    <!-- CLUSTER: Röntgen (neueste Artikel zuerst) -->
-    <section class="zd-sektion zd-sektion--weiss bl-cluster" id="roentgen">
+    <!-- ALLE ARTIKEL in einem Raster, neueste zuerst. Neuer Artikel: Kachel vorne einfügen, data-cluster setzen.
+         Neuer Cluster: zusätzlich einen Filter-Button mit demselben data-cluster-Wert ergänzen. -->
+    <section class="zd-sektion zd-sektion--weiss bl-liste" id="artikel" aria-labelledby="artikel-titel">
       <div class="zd-container">
-        <div class="zd-sektion-kopf">
-          <span class="zd-eyebrow">Cluster · Röntgen</span>
-          <h2>Röntgen und Strahlenschutz</h2>
-          <p>Fachkunde, Kenntnisse und Prüfungen rund um das Röntgen in Ihrer Praxis.</p>
+        <div class="zd-reihe zd-reihe--zwischen bl-liste__kopf">
+          <h2 id="artikel-titel" class="zd-h3">Alle Artikel</h2>
+          <div class="bl-filter" role="group" aria-label="Nach Thema filtern" hidden>
+            <button type="button" class="bl-filter__btn" data-cluster="alle" aria-pressed="true">Alle</button>
+            <button type="button" class="bl-filter__btn" data-cluster="roentgen" aria-pressed="false">Röntgen</button>
+            <button type="button" class="bl-filter__btn" data-cluster="geraete" aria-pressed="false">Geräte</button>
+          </div>
         </div>
-        <div class="zd-grid zd-grid--3">
-          <a class="zd-karte zd-karte--link bl-kachel" href="/learning-lab/blog/fachkunde-strahlenschutz-aktualisierung/">
-            <div class="zd-reihe"><span class="zd-badge zd-badge--blau">FAQ</span><span class="zd-badge">Röntgen</span></div>
+        <div class="bl-raster zd-einblenden-gruppe">
+          <a class="zd-karte zd-karte--link zd-karte--spot bl-kachel bl-kachel--neu" data-cluster="roentgen" href="/learning-lab/blog/fachkunde-strahlenschutz-aktualisierung/">
+            <div class="zd-reihe"><span class="zd-badge zd-badge--gelb zd-badge--punkt">Neu</span><span class="zd-badge zd-badge--violett">Röntgen</span><span class="zd-badge">FAQ</span></div>
             <h3>Fachkunde im Strahlenschutz aktualisieren</h3>
             <p>Wie oft Zahnärzt:innen die Fachkunde und ZFA die Kenntnisse im Strahlenschutz aktualisieren müssen, welche Kurse zählen und was bei einer verpassten Frist passiert.</p>
-            <p class="bl-kachel__meta zd-klein">17. Dezember 2026 · Tilmann Förster</p>
+            <p class="bl-kachel__meta zd-klein">17.12.2026 · Tilmann Förster</p>
             <span class="bl-kachel__mehr">Artikel lesen →</span>
           </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- CLUSTER: Geräte (neueste Artikel zuerst). Neuer Cluster = weitere Sektion nach diesem Muster -->
-    <section class="zd-sektion zd-sektion--weiss bl-cluster" id="geraete">
-      <div class="zd-container">
-        <div class="zd-sektion-kopf">
-          <span class="zd-eyebrow">Cluster · Geräte</span>
-          <h2>Geräte und Medizinprodukte</h2>
-          <p>Verzeichnisse, Prüffristen und Kontrollen für die Geräte Ihrer Praxis.</p>
-        </div>
-        <div class="zd-grid zd-grid--3">
-          <a class="zd-karte zd-karte--link bl-kachel" href="/learning-lab/blog/medizinproduktebuch/">
-            <div class="zd-reihe"><span class="zd-badge zd-badge--blau">Ratgeber</span><span class="zd-badge">Geräte</span></div>
+          <a class="zd-karte zd-karte--link zd-karte--spot bl-kachel" data-cluster="geraete" href="/learning-lab/blog/medizinproduktebuch/">
+            <div class="zd-reihe"><span class="zd-badge zd-badge--blau">Geräte</span><span class="zd-badge">Ratgeber</span></div>
             <h3>Medizinproduktebuch und Bestandsverzeichnis in der Zahnarztpraxis</h3>
             <p>Welche Geräte ins Bestandsverzeichnis und welche ins Medizinproduktebuch gehören, mit Pflichtangaben und Fristen nach MPBetreibV 2025.</p>
-            <p class="bl-kachel__meta zd-klein">16. Dezember 2026 · Tilmann Förster</p>
+            <p class="bl-kachel__meta zd-klein">16.12.2026 · Tilmann Förster</p>
             <span class="bl-kachel__mehr">Artikel lesen →</span>
           </a>
         </div>
@@ -218,6 +227,21 @@
       </div>
     </div>
   </footer>
+  <script>
+    (function () {
+      var filter = document.querySelector('.bl-filter'); if (!filter) return;
+      var knoepfe = filter.querySelectorAll('.bl-filter__btn');
+      var kacheln = document.querySelectorAll('.bl-kachel[data-cluster]');
+      filter.hidden = false;
+      knoepfe.forEach(function (k) {
+        k.addEventListener('click', function () {
+          var c = k.getAttribute('data-cluster');
+          knoepfe.forEach(function (x) { x.setAttribute('aria-pressed', x === k ? 'true' : 'false'); });
+          kacheln.forEach(function (t) { t.hidden = c !== 'alle' && t.getAttribute('data-cluster') !== c; });
+        });
+      });
+    })();
+  </script>
   <script src="/zenday.js?v=0.12.2" defer></script>
 </body>
 </html>
