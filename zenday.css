@@ -1,6 +1,6 @@
 /* ==========================================================================
    zenday.css — Basis-Stylesheet für zenday-Webseiten und Landingpages
-   Version: 0.11.0 (Prototyp) · Stand: 2026-12-16
+   Version: 0.11.1 (Prototyp) · Stand: 2026-12-16
    Breakpoints (mobile first):
      Handy   < 640 px   eine Spalte, Menü als Klappmenü
      Tablet  ≥ 640 px   zwei Spalten, Menü weiter als Klappmenü
@@ -8,6 +8,7 @@
    Geräte: Die Seite passt sich allein an die Bildschirmgröße an (keine
      Geräteerkennung). Getestet von 320 px (kleinste Handys) bis 2560 px,
      hoch und quer, mit Touch und Maus.
+   Änderungen 0.11.1: CTA-Leiste blendet sich beim Haupt-Button aus, Punktraster auf dem Handy nur oben rechts, Verlaufswort in der H1 fließt
    Änderungen 0.11.0: Kachel-Motive (20.26)
    Änderungen 0.10.0: Ruhe-Moment (20.24), weiche Seitenübergänge (20.25)
    Änderungen 0.9.0: Fächer (20.22), Fachbegriffe mit Erklärung (20.23)
@@ -1526,4 +1527,20 @@ a.zd-bento__kachel:focus-visible { outline-offset: 4px; border-radius: var(--zd-
 .zd-motiv--buch em { margin-top: 2.4em; font-style: normal; font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--zd-violett); }
 .zd-motiv--buch strong { font-size: clamp(1.25rem, 1rem + 1.2vw, 1.75rem); line-height: 1.05; letter-spacing: -0.02em; hyphens: manual; }
 .zd-motiv--buch > span:last-child { font-weight: 500; color: var(--zd-text-leise); }
+
+/* 20.27 CTA-Leiste nur, wenn der Haupt-Button nicht im Bild ist (zenday.js setzt zd-cta-leiste--weg).
+   Punktraster auf dem Handy nur oben rechts, damit es nicht durch den Fließtext scheint. */
+.zd-cta-leiste { transition: transform 300ms var(--zd-kurve), opacity 300ms var(--zd-kurve); }
+.zd-cta-leiste--weg { transform: translateY(110%); opacity: 0; pointer-events: none; }
+@media (max-width: 639px) {
+  .zd-muster {
+    -webkit-mask-image: radial-gradient(ellipse 70% 30% at 100% 0%, #000 10%, transparent 70%);
+    mask-image: radial-gradient(ellipse 70% 30% at 100% 0%, #000 10%, transparent 70%);
+  }
+}
+/* Verlaufswort fließt ganz langsam */
+@media (prefers-reduced-motion: no-preference) {
+  h1 .zd-text-verlauf, .zd-h1 .zd-text-verlauf { background-size: 200% 100%; animation: zd-verlauf-fliessen 9s ease-in-out infinite alternate; }
+}
+@keyframes zd-verlauf-fliessen { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
 

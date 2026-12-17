@@ -1,4 +1,4 @@
-/* zenday.js — optionale Komfortfunktionen zu zenday.css (Version 0.12.0: Begrüßung nach Tageszeit, Scroll-Fortschritt; Fächer, Glossar; animierte Beispielansicht, FAQ-Hinweis, Schritte mit Licht, Regler, Ausprobieren, Scroll-Geschichte; aktiver Menüpunkt je Bereich und Abschnitt, Tipp-Animation in Formularen, Feinschliff mit Spotlight, Zähler, Einblenden, Header-Schatten, Laufband)
+/* zenday.js — optionale Komfortfunktionen zu zenday.css (Version 0.12.2: CTA-Leiste ohne Doppelung; Begrüßung nach Tageszeit, Scroll-Fortschritt; Fächer, Glossar; animierte Beispielansicht, FAQ-Hinweis, Schritte mit Licht, Regler, Ausprobieren, Scroll-Geschichte; aktiver Menüpunkt je Bereich und Abschnitt, Tipp-Animation in Formularen, Feinschliff mit Spotlight, Zähler, Einblenden, Header-Schatten, Laufband)
    Einbinden am Ende des <body>: <script src="/zenday.js" defer></script>
    Ohne dieses Skript funktioniert alles weiterhin, nur das Menü schließt sich nicht von selbst. */
 (function () {
@@ -816,5 +816,20 @@ window.zdGeschichte = function (app, schritte) {
   window.addEventListener('scroll', anstossen, { passive: true });
   window.addEventListener('resize', anstossen);
   rechnen();
+})();
+
+/* ---- CTA-Leiste ohne Doppelung (ab zenday.js 0.12.2) ----
+   Die feste Leiste am unteren Rand verschwindet, solange ein Haupt-Button der Seite im Bild ist. */
+(function () {
+  var leiste = document.querySelector('.zd-cta-leiste');
+  if (!leiste || !('IntersectionObserver' in window)) return;
+  var knoepfe = Array.prototype.slice.call(document.querySelectorAll('main .zd-btn--primaer'));
+  if (!knoepfe.length) return;
+  var sichtbar = new Set();
+  var beob = new IntersectionObserver(function (eintraege) {
+    eintraege.forEach(function (e) { if (e.isIntersecting) sichtbar.add(e.target); else sichtbar.delete(e.target); });
+    leiste.classList.toggle('zd-cta-leiste--weg', sichtbar.size > 0);
+  }, { rootMargin: '0px 0px -90px 0px' });
+  knoepfe.forEach(function (k) { beob.observe(k); });
 })();
 

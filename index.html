@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/zenday.css?v=0.11.0">
+<link rel="stylesheet" href="/zenday.css?v=0.11.1">
 <style>
   /* Seitenspezifisch: nur was zenday.css noch nicht abdeckt.
      Bewusst nur heller Modus, so wie es die Marke vorsieht. */
@@ -27,6 +27,20 @@
 
   /* Produktvorschau im Hero */
   .vorschau { position: relative; }
+  /* Handy: Vorschau rückt zwischen Text und Buttons, damit sie im ersten Bild anläuft;
+     der Hauptbutton sitzt dann in der festen Leiste unten. Zweitbutton wird ein schlanker Link. */
+  @media (max-width: 639px) {
+    .zd-hero .zd-split { gap: var(--zd-s-6); }
+    .zd-hero .zd-split > .zd-stack--weit { display: contents; }
+    .zd-hero .zd-split > .zd-stack--weit > .zd-stack { order: 1; }
+    .zd-hero .vorschau { order: 2; margin-bottom: 0; }
+    .zd-hero .vorschau .zd-app__kopf .zd-badge { display: none; }
+    .zd-hero .zd-split > .zd-stack--weit > .zd-reihe { order: 3; }
+    .zd-hero .zd-split > .zd-stack--weit > .zd-vertrauen { order: 4; }
+    .zd-hero .zd-lead { font-size: var(--zd-fs-m); }
+    .zd-hero .zd-btn--sekundaer.zd-btn--gross { min-height: 44px; border: 0; background: none; box-shadow: none; color: var(--zd-blau-tief); font-size: var(--zd-fs-m); }
+    .zd-hero .zd-btn--sekundaer.zd-btn--gross::after { content: " →"; }
+  }
   /* Hero-Vorschau: kleine Geschichte im Loop (Aufgaben werden erledigt, QM-Stand steigt) */
   .vorschau .zd-app { will-change: transform; }
   @media (prefers-reduced-motion: no-preference) {
@@ -1181,7 +1195,7 @@
   document.addEventListener('visibilitychange', function () { document.hidden ? anhalten() : los(); });
 })();
 </script>
-<script src="/zenday.js?v=0.12.1" defer></script>
+<script src="/zenday.js?v=0.12.2" defer></script>
 <script src="/warteliste.js?v=1.0" defer></script>
 </body>
 </html>
