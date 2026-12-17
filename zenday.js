@@ -256,7 +256,7 @@
   var GOOGLE_LABEL_DEMO = 'EaMpCIL-87AZEKqKi-IB';   // Conversion „Demo booked“
   /* Google Analytics 4: lädt im selben Schritt wie Google Ads, also erst nach „Akzeptieren“.
      Leer = GA4 aus. Mess-ID aus GA4 > Verwaltung > Datenstreams > zen-day.ai. */
-  var GA4_ID = 'G-CKPCECBYWM';
+  var GA4_ID = 'G-LSZJ51RLES';
   window.zdDemoGebucht = function () {
     if (typeof window.gtag === 'function') window.gtag('event', 'conversion', { send_to: GOOGLE_ADS_ID + '/' + GOOGLE_LABEL_DEMO });
     if (typeof window.fbq === 'function') window.fbq('trackCustom', 'DemoGebucht');
