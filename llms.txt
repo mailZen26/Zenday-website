@@ -66,6 +66,7 @@
 ## Blog
 
 - [Blog-Übersicht](https://www.zen-day.ai/learning-lab/blog/): alle Artikel nach Themen-Cluster
+- [QM in der Zahnarztpraxis: Was die QM-Richtlinie des G-BA verlangt](https://www.zen-day.ai/learning-lab/blog/qm-zahnarztpraxis/): welche Grundelemente, 14 Methoden und Instrumente und Anwendungsbereiche die QM-Richtlinie des G-BA für Vertragszahnarztpraxen vorschreibt, welche Fristen gelten und wie die KZV den Umsetzungsstand per Stichprobe abfragt
 - [Hygieneplan für die Zahnarztpraxis: Pflichtinhalte und Aufbau](https://www.zen-day.ai/learning-lab/blog/hygieneplan-zahnarztpraxis/): was ein Hygieneplan in der Zahnarztpraxis nach TRBA 250 und § 23 IfSG enthalten muss, wie der Musterhygieneplan von BZÄK und DAHZ angepasst wird, wie oft er zu aktualisieren ist und was das Gesundheitsamt prüft
 - [Fachkunde im Strahlenschutz aktualisieren: Fristen und Kurse für die Zahnarztpraxis](https://www.zen-day.ai/learning-lab/blog/fachkunde-strahlenschutz-aktualisierung/): wie oft Zahnärzt:innen die Fachkunde und ZFA die Kenntnisse im Strahlenschutz nach §§ 48 und 49 StrlSchV aktualisieren müssen, welche Kurse zählen und was bei einer verpassten Frist passiert
 - [Medizinproduktebuch und Bestandsverzeichnis in der Zahnarztpraxis](https://www.zen-day.ai/learning-lab/blog/medizinproduktebuch/): welche Geräte ins Bestandsverzeichnis und welche ins Medizinproduktebuch gehören, mit Pflichtangaben und Fristen nach MPBetreibV 2025
