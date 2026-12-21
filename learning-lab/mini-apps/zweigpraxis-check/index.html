@@ -26,6 +26,14 @@
 
   /* ---------- Landing ---------- */
   .lp-hero h1 { max-width: 15ch; }
+  .lp-hero-video { position: relative; max-width: 520px; width: 100%; justify-self: end; border-radius: var(--zd-radius); overflow: hidden; border: 1px solid var(--zd-linie); box-shadow: var(--zd-schatten-l); background: var(--zd-linie); aspect-ratio: 1 / 1; }
+  .lp-hero-video video { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .lp-ton { position: absolute; right: var(--zd-s-3); bottom: var(--zd-s-3); width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--zd-linie); background: var(--zd-weiss); color: var(--zd-anthrazit); display: grid; place-items: center; box-shadow: var(--zd-schatten-s); }
+  .lp-ton svg { width: 20px; height: 20px; stroke: currentColor; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .lp-ton .lp-ton__an { display: none; }
+  .lp-ton[aria-pressed="true"] .lp-ton__an { display: block; }
+  .lp-ton[aria-pressed="true"] .lp-ton__aus { display: none; }
+  @media (max-width: 959px) { .lp-hero-video { justify-self: center; margin-inline: auto; } }
 
   .lp-beispiel__kopf { display: flex; justify-content: space-between; align-items: center; gap: var(--zd-s-3); flex-wrap: wrap; }
   .lp-zeilen { list-style: none; padding: 0; display: grid; gap: 0; }
@@ -126,6 +134,7 @@
   .sv-standards strong { display: block; font-size: var(--zd-fs-m); }
   .sv-standards span { color: var(--zd-text-leise); }
   .lp-hero h1 { max-width: 17ch; }
+  .zp-beispiel { max-width: 560px; margin: var(--zd-s-7) auto 0; }
   #ergebnis-titel, .bc-frage { outline: none; }
   #ergebnis-titel:focus-visible, .bc-frage:focus-visible { outline: none; }
   .zp-gewicht { white-space: nowrap; font-weight: 600; color: var(--zd-violett); font-variant-numeric: tabular-nums; }
@@ -308,20 +317,16 @@
             <span>Speziell für Zahnarztpraxen entwickelt</span>
           </div>
         </div>
-        <div class="zd-karte zd-karte--gross zd-stack">
-          <div class="lp-vorschau__kopf"><strong>So sieht Ihr Ergebnis aus</strong><span class="zd-badge">Beispiel</span></div>
-          <div class="zp-stand">
-            <div class="zp-stand__zahl">65 <small>von 100 Punkten</small></div>
-            <div class="zp-skala" aria-hidden="true"><span style="width:65%"></span><i></i></div>
-            <p class="zd-klein zd-leise">Der Strich markiert den Orientierungswert von 75 Punkten.</p>
-          </div>
-          <ul class="lp-zeilen">
-            <li><span class="lp-punkt" data-status="gruen"></span><b>Nachfrage und Räume</b><span class="zd-leise">83 %</span></li>
-            <li><span class="lp-punkt" data-status="gelb"></span><b>Personal und Vertretung</b><span class="zd-leise">50 %</span></li>
-            <li><span class="lp-punkt" data-status="gruen"></span><b>Investition und Liquidität</b><span class="zd-leise">83 %</span></li>
-            <li><span class="lp-punkt" data-status="gelb"></span><b>IT, Geräte, Aufbereitung</b><span class="zd-leise">67 %</span></li>
-            <li><span class="lp-punkt" data-status="rot"></span><b>Abläufe und Leitung</b><span class="zd-leise">33 %</span></li>
-          </ul>
+        <div class="lp-hero-video">
+          <video id="lp-erklaervideo" muted playsinline loop preload="metadata"
+                 poster="/learning-lab/mini-apps/zweigpraxis-check/assets/video-poster.jpg" width="1080" height="1080"
+                 aria-label="Kurzvideo (55 Sekunden): Wie der Zweigpraxis-Check zeigt, ob Ihre Praxis bereit für einen zweiten Standort ist">
+            <source src="/learning-lab/mini-apps/zweigpraxis-check/assets/erklaervideo.mp4" type="video/mp4">
+          </video>
+          <button type="button" class="lp-ton" id="lp-ton" aria-pressed="false" aria-label="Ton einschalten">
+            <svg class="lp-ton__aus" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4V5z"/><path d="M22 9l-6 6M16 9l6 6"/></svg>
+            <svg class="lp-ton__an" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+          </button>
         </div>
       </div>
     </div>
@@ -385,6 +390,23 @@
         <li class="zd-schritt"><h3>Punktestand ansehen</h3><p>Sofort und ohne Anmeldung: Punkte, Ampel je Bereich und der Stand Ihrer 3 Voraussetzungen.</p></li>
         <li class="zd-schritt"><h3>Fahrplan erhalten</h3><p>Ihre offenen Punkte, sortiert nach „vor der Zusage“ und „vor der Eröffnung“, plus Termine für die ersten 90 Tage.</p></li>
       </ol>
+      <div class="zp-beispiel">
+        <div class="zd-karte zd-karte--gross zd-stack">
+          <div class="lp-vorschau__kopf"><strong>So sieht Ihr Ergebnis aus</strong><span class="zd-badge">Beispiel</span></div>
+          <div class="zp-stand">
+            <div class="zp-stand__zahl">65 <small>von 100 Punkten</small></div>
+            <div class="zp-skala" aria-hidden="true"><span style="width:65%"></span><i></i></div>
+            <p class="zd-klein zd-leise">Der Strich markiert den Orientierungswert von 75 Punkten.</p>
+          </div>
+          <ul class="lp-zeilen">
+            <li><span class="lp-punkt" data-status="gruen"></span><b>Nachfrage und Räume</b><span class="zd-leise">83 %</span></li>
+            <li><span class="lp-punkt" data-status="gelb"></span><b>Personal und Vertretung</b><span class="zd-leise">50 %</span></li>
+            <li><span class="lp-punkt" data-status="gruen"></span><b>Investition und Liquidität</b><span class="zd-leise">83 %</span></li>
+            <li><span class="lp-punkt" data-status="gelb"></span><b>IT, Geräte, Aufbereitung</b><span class="zd-leise">67 %</span></li>
+            <li><span class="lp-punkt" data-status="rot"></span><b>Abläufe und Leitung</b><span class="zd-leise">33 %</span></li>
+          </ul>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -544,6 +566,42 @@
 <div class="zd-cta-leiste" id="cta-leiste"><button type="button" class="zd-btn zd-btn--primaer js-start">Zweigpraxis-Check starten</button></div>
 
 <script src="/zenday.js?v=0.12.2" defer></script>
+<script>
+// Hero-Video: startet stumm, wenn sichtbar; Ton-Button; meldet Start, 50 % und 100 % an den Meta Pixel (falls geladen)
+(function () {
+  var v = document.getElementById('lp-erklaervideo'), ton = document.getElementById('lp-ton');
+  if (!v) return;
+  var ruhig = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var gemeldet = {};
+  var melden = function (schritt) {
+    if (gemeldet[schritt] || typeof window.fbq !== 'function') return; gemeldet[schritt] = true;
+    if (typeof window.fbq === 'function') window.fbq('trackCustom', 'Video' + schritt, { content_name: 'zweigpraxis-check' });
+  };
+  if (ruhig) { v.controls = true; }
+  else if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (eintraege) {
+      eintraege.forEach(function (e) {
+        if (e.isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+        else v.pause();
+      });
+    }, { threshold: 0.5 }).observe(v);
+  }
+  ton.addEventListener('click', function () {
+    v.muted = !v.muted;
+    ton.setAttribute('aria-pressed', String(!v.muted));
+    ton.setAttribute('aria-label', v.muted ? 'Ton einschalten' : 'Ton ausschalten');
+    if (!v.muted && v.paused) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+  });
+  document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('.js-start, #btn-fortsetzen')) v.pause(); });
+  v.addEventListener('play', function () { melden('Start'); });
+  v.addEventListener('timeupdate', function () {
+    melden('Start'); if (!v.duration) return;
+    var anteil = v.currentTime / v.duration;
+    if (anteil >= 0.5) melden('50');
+    if (anteil >= 0.97) melden('100');
+  });
+})();
+</script>
 <script>
 (function () {
   /* ===================== KONFIGURATION ===================== */
