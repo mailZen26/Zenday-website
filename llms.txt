@@ -45,6 +45,7 @@
 - [Gefährdungsbeurteilung](https://www.zen-day.ai/learning-lab/mini-apps/gefaehrdungsbeurteilung/): Entwurf einer Gefährdungsbeurteilung für die Zahnarztpraxis
 - [Übernahme-Check](https://www.zen-day.ai/learning-lab/mini-apps/uebernahme-check/): Prüfpunkte bei der Praxisübernahme
 - [Standort-Vergleich](https://www.zen-day.ai/learning-lab/mini-apps/standort-vergleich/): wie einheitlich mehrere Standorte zehn QM-Standards umsetzen, mit Ampel je Standort
+- [Zweigpraxis-Check](https://www.zen-day.ai/learning-lab/mini-apps/zweigpraxis-check/): ob eine Zahnarztpraxis bereit für einen zweiten Standort ist, mit Punktestand, Ampel und Fahrplan
 - [Ausfall-Risiko-Check](https://www.zen-day.ai/learning-lab/mini-apps/ausfall-risiko-check/): welche Abläufe an einer Person hängen
 - [Nachhalte-Rechner](https://www.zen-day.ai/learning-lab/mini-apps/nachhalte-rechner/): wie viel Führungszeit pro Jahr ins Erinnern und Nachhalten geht, mit Delegations-Ampel und Abgabeplan
 - [Maßnahmenplan nach der Begehung](https://www.zen-day.ai/learning-lab/mini-apps/massnahmenplan-begehung/): aus den Feststellungen der Begehung ein Plan mit Fristen, Zuständigkeiten, Zwischenterminen und Nachweisen
