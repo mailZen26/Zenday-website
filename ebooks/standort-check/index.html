@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Standort-Check: Audit-Checkliste für Dentalketten | zenday</title>
+  <meta name="description" content="Audit-Checkliste für Dentalketten und Zahnarzt-MVZ: 12 Prüfpunkte je Standort, Excel-Vorlage und Maßnahmenplan für die Zentrale. Kostenlos.">
+<link rel="canonical" href="https://www.zen-day.ai/ebooks/standort-check/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:title" content="Welcher Ihrer Standorte braucht Sie zuerst?">
+  <meta property="og:description" content="12 Prüfpunkte, ein Stichtag, eine Maßnahmenliste für die Zentrale. Kostenlos für Dentalketten und Verbünde.">
+  <meta property="og:image" content="https://www.zen-day.ai/ebooks/standort-check/assets/og.jpg">
+  <meta property="og:url" content="https://www.zen-day.ai/ebooks/standort-check/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/zenday.css?v=0.11.1">
+  <style>
+    /* Seitenspezifisch: nur var(--zd-…) */
+    .lp-formkopf { display: flex; gap: var(--zd-s-4); align-items: center; margin-bottom: var(--zd-s-5); }
+    .lp-formkopf img { width: 64px; flex: none; border-radius: 6px; box-shadow: var(--zd-schatten); }
+    .lp-formkopf h2 { font-size: var(--zd-fs-h4); }
+    .lp-formkopf p { font-size: var(--zd-fs-s); color: var(--zd-text-leise); margin-top: var(--zd-s-1); }
+    .lp-cover { max-width: 300px; margin-inline: auto; border-radius: var(--zd-radius-s); box-shadow: var(--zd-schatten-l); transform: rotate(-2deg); }
+    .lp-vorschau { margin: 0; }
+    .lp-vorschau img { width: 100%; border-radius: var(--zd-radius-s); border: 1px solid var(--zd-linie); box-shadow: var(--zd-schatten); }
+    .lp-vorschau figcaption { margin-top: var(--zd-s-3); font-size: var(--zd-fs-s); color: var(--zd-text-leise); text-align: center; }
+    .lp-hinweis-klein { font-size: var(--zd-fs-xs); color: var(--zd-text-leise); }
+    .lp-reframe { margin-top: var(--zd-s-7); padding-left: var(--zd-s-5); border-left: 4px solid var(--zd-violett); }
+    .lp-reframe p { font-size: var(--zd-fs-l); line-height: 1.5; color: var(--zd-anthrazit); }
+    .lp-absender { display: grid; grid-template-columns: 64px 1fr; gap: var(--zd-s-4); align-items: center; }
+    .lp-absender img { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; }
+    .lp-schritte { --zd-schritte-spalten: 3; }
+    .zd-sektion--dunkel .zd-lead { color: inherit; }
+    #form-error { margin-top: var(--zd-s-2); }
+    @media (max-width: 639px) {
+      .lp-cover { max-width: 220px; }
+      .lp-vorschauen { grid-template-columns: repeat(3, 1fr); gap: var(--zd-s-3); }
+      .lp-vorschau figcaption { font-size: var(--zd-fs-xs); }
+    }
+    /* Lange Wörter in Spans/Bildunterschriften (in zenday.css 0.3 nicht abgedeckt) */
+    .zd-kennzahl__label, figcaption { hyphens: auto; -webkit-hyphens: auto; overflow-wrap: anywhere; }
+    .lp-erklaer { border-radius: var(--zd-radius); overflow: hidden; border: 1px solid var(--zd-linie); box-shadow: var(--zd-schatten-l); background: var(--zd-linie); aspect-ratio: 1; max-width: 480px; }
+    .lp-erklaer video { display: block; width: 100%; height: 100%; object-fit: cover; }
+  </style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://www.zen-day.ai/#organisation",
+   "name": "Ventria GmbH",
+   "url": "https://www.zen-day.ai/",
+   "sameAs": [
+    "https://www.zen-day.de/",
+    "https://www.instagram.com/zenday.software/",
+    "https://www.youtube.com/channel/UCzG-8JCvCIP1Ikm0UA80Biw",
+    "https://www.linkedin.com/company/zenday-software/",
+    "https://www.facebook.com/zenday.qm/"
+   ]
+  },
+  {
+   "@type": "DigitalDocument",
+   "@id": "https://www.zen-day.ai/ebooks/standort-check/#leitfaden",
+   "name": "Standort-Check für Dentalketten",
+   "description": "Audit-Checkliste für Dentalketten und Zahnarzt-MVZ: 12 Prüfpunkte je Standort, Excel-Vorlage und Maßnahmenplan für die Zentrale. Kostenlos.",
+   "url": "https://www.zen-day.ai/ebooks/standort-check/",
+   "inLanguage": "de-DE",
+   "isAccessibleForFree": true,
+   "encodingFormat": "application/pdf",
+   "publisher": {
+    "@id": "https://www.zen-day.ai/#organisation"
+   },
+   "audience": {
+    "@type": "Audience",
+    "audienceType": "Dentalketten, Praxisverbünde und Zahnarzt-MVZ: Geschäftsführung, COO, zentrale QM-Leitung, Regionalleitung"
+   },
+   "dateModified": "2026-12-21"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Startseite",
+     "item": "https://www.zen-day.ai/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Learning Lab",
+     "item": "https://www.zen-day.ai/learning-lab/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Standort-Check für Dentalketten",
+     "item": "https://www.zen-day.ai/ebooks/standort-check/"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://www.zen-day.ai/ebooks/standort-check/#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Was kostet der Standort-Check?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Nichts. Nach dem Absenden des Formulars öffnet sich direkt die Download-Seite."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Wie lange dauert der Check?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Der Leitfaden verteilt ihn auf 30 Tage: eine Woche vorbereiten, eine prüfen, eine entscheiden, eine nachprüfen. Die gemeinsame Runde mit den Standorten ist auf 45 Minuten angelegt."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Wir haben mehr als 3 Standorte. Passt das?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Ja. Die Excel-Vorlage vergleicht bis zu 3 Standorte je Datei. Der Leitfaden empfiehlt, mit 3 Praxen zu beginnen und weitere danach aufzunehmen."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Ersetzt der Check ein internes Audit?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Nein. Er ist eine Selbsteinschätzung mit Belegen. Er zeigt, wo Sie genauer hinschauen sollten, und eignet sich als Vorbereitung auf das interne Audit."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Wie unterscheidet er sich vom Standort-Vergleich im Learning Lab?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Der Standort-Vergleich zeigt online, ob Ihre Standorte dieselben Standards haben. Der Standort-Check prüft anhand von Belegen, ob kritische Abläufe zum Stichtag funktionieren."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Was passiert mit meinen Daten?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Wir nutzen Ihre Angaben, um Ihnen den Standort-Check bereitzustellen und uns kurz telefonisch bei Ihnen zu melden. Weitere Praxis-Tipps per E-Mail erhalten Sie nur, wenn Sie das ausdrücklich ankreuzen. Details finden Sie in der Datenschutzerklärung."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body class="zd-mit-cta-leiste">
+  <a class="zd-skip-link" href="#inhalt">Zum Inhalt springen</a>
+
+  <header class="zd-header">
+    <div class="zd-container zd-header__innen">
+      <a class="zd-wortmarke" href="/" aria-label="zenday Startseite"><b>zen</b><span>day</span></a>
+    </div>
+  </header>
+
+  <main id="inhalt">
+
+    <!-- 1 · Hero mit Formular -->
+    <section class="zd-hero zd-hero--ellipse">
+      <div class="zd-container">
+        <div class="zd-split zd-split--text-breit">
+          <div class="zd-stack">
+            <span class="zd-eyebrow">Für Dentalketten und Praxisverbünde</span>
+            <h1>Welcher Ihrer Standorte <span class="zd-text-verlauf">braucht Sie zuerst?</span></h1>
+            <p class="zd-lead">Der <strong>Standort-Check</strong> ist eine Audit-Checkliste für Dentalketten: 12 Prüfpunkte, ein gemeinsamer Stichtag und ein Maßnahmenplan für die Zentrale. Als Leitfaden und Excel-Vorlage.</p>
+            <div class="lp-erklaer">
+              <video id="lp-erklaervideo" muted playsinline loop controls preload="none"
+                     poster="/ebooks/standort-check/assets/video-poster.jpg" width="1080" height="1080"
+                     aria-label="Kurzvideo (50 Sekunden): Wie der Standort-Check zeigt, welche Praxis zuerst an der Reihe ist">
+                <source src="/ebooks/standort-check/assets/erklaervideo.mp4" type="video/mp4">
+              </video>
+            </div>
+          </div>
+
+          <div class="zd-formular-box" id="formular">
+            <div class="lp-formkopf">
+              <img src="/ebooks/standort-check/assets/cover.jpg" alt="Titelseite des E-Books „Standort-Check für Dentalketten“" width="760" height="1074">
+              <div>
+                <h2>Standort-Check kostenlos erhalten</h2>
+                <p>PDF und Excel-Vorlage. Download direkt nach dem Absenden.</p>
+              </div>
+            </div>
+
+            <form data-tipp-animation class="zd-formular" id="lead-form" novalidate>
+              <div class="zd-feld">
+                <label for="f-vorname">Vorname<span class="zd-pflicht" aria-hidden="true">*</span></label>
+                <input data-tipp-beispiel="z. B. Anna" class="zd-input" id="f-vorname" name="vorname" type="text" autocomplete="given-name" required>
+              </div>
+              <div class="zd-feld">
+                <label for="f-email">E-Mail<span class="zd-pflicht" aria-hidden="true">*</span></label>
+                <input data-tipp-beispiel="z. B. anna@dentalgruppe.de" class="zd-input" id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required>
+              </div>
+              <div class="zd-feld">
+                <label for="f-telefon">Telefon<span class="zd-pflicht" aria-hidden="true">*</span></label>
+                <input data-tipp-beispiel="z. B. 0211 123 45 67" class="zd-input" id="f-telefon" name="telefon" type="tel" autocomplete="tel" inputmode="tel" pattern="[0-9+()\/ -]{6,}" required>
+                <span class="zd-feld__hilfe">Für kurze Rückfragen zum Check oder zu zenday.</span>
+              </div>
+              <div class="zd-feld">
+                <label for="f-rolle">Ihre Rolle<span class="zd-pflicht" aria-hidden="true">*</span></label>
+                <select class="zd-select" id="f-rolle" name="rolle" required>
+                  <option value="" selected disabled>Bitte wählen</option>
+                  <option>Geschäftsführung / Inhaber:in</option>
+                  <option>Operative Leitung / COO</option>
+                  <option>Zentrale QM-Leitung</option>
+                  <option>Regional- oder Standortleitung</option>
+                  <option>Andere</option>
+                </select>
+              </div>
+              <div class="zd-feld">
+                <label for="f-standorte">Standorte insgesamt</label>
+                <select class="zd-select" id="f-standorte" name="standorte_gesamt">
+                  <option value="" selected>Bitte wählen</option>
+                  <option>1</option><option>2</option><option>3 bis 5</option><option>6 bis 10</option><option>mehr als 10</option>
+                </select>
+              </div>
+
+              <!-- Honeypot gegen Spam -->
+              <div aria-hidden="true">
+                <label class="zd-sr-only" for="f-website">Website</label>
+                <input class="zd-sr-only" id="f-website" name="website" type="text" tabindex="-1" autocomplete="off">
+              </div>
+              <input type="hidden" name="ebook" value="standort-check">
+              <input type="hidden" name="persona" value="kette-zentrale">
+              <input type="hidden" name="quelle" value="organisch">
+              <input type="hidden" name="utm_source">
+              <input type="hidden" name="utm_medium">
+              <input type="hidden" name="utm_campaign">
+              <input type="hidden" name="utm_content">
+
+              <label class="zd-check">
+                <input type="checkbox" name="consent" value="ja">
+                <span>Ja, ich möchte weitere Praxis-Tipps von zenday per E-Mail erhalten. Abmeldung jederzeit möglich.</span>
+              </label>
+
+              <button class="zd-btn zd-btn--primaer zd-btn--voll" type="submit">Standort-Check kostenlos erhalten</button>
+              <p class="zd-feld__fehler" id="form-error" role="alert" hidden>Das hat leider nicht geklappt. Bitte versuchen Sie es erneut oder schreiben Sie an support@zen-day.de.</p>
+              <p class="lp-hinweis-klein">Kostenlos. Wir melden uns kurz telefonisch. Mehr in der <a href="https://www.zen-day.ai/datenschutz">Datenschutzerklärung</a>.</p>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 2 · Vertrauensleiste -->
+    <section class="zd-sektion zd-sektion--weiss" aria-label="zenday in Zahlen">
+      <div class="zd-container">
+        <div class="zd-grid zd-grid--3">
+          <div class="zd-kennzahl"><span class="zd-kennzahl__wert">200+</span><span class="zd-kennzahl__label">Praxisstandorte arbeiten mit zenday</span></div>
+          <div class="zd-kennzahl"><span class="zd-kennzahl__wert">2.000+</span><span class="zd-kennzahl__label">Nutzer in Praxisteams</span></div>
+          <div class="zd-kennzahl"><span class="zd-kennzahl__wert">25+</span><span class="zd-kennzahl__label">Begehungen mit Praxen begleitet</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 · Ist das für Sie? + Reframe -->
+    <section class="zd-sektion">
+      <div class="zd-container">
+        <div class="zd-sektion-kopf"><span class="zd-eyebrow">Ist das für Sie?</span><h2>Kennen Sie eine dieser Situationen?</h2></div>
+        <div class="zd-grid zd-grid--3">
+          <div class="zd-karte"><span class="zd-icon zd-icon--violett"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><h3 class="zd-h4">Status gibt es nur per Telefon</h3><p>Vor jedem Termin mit der Geschäftsführung fragen Sie die Standorte einzeln ab. Jeder antwortet in seinem eigenen Format.</p></div>
+          <div class="zd-karte"><span class="zd-icon zd-icon--tuerkis"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 8h8M8 12h8M8 16h4"/></svg></span><h3 class="zd-h4">„Erledigt“ steht in der Liste</h3><p>Den Beleg dazu findet niemand. Ob die Aufgabe wirklich abgeschlossen ist, klärt sich erst beim nächsten Audit.</p></div>
+          <div class="zd-karte"><span class="zd-icon zd-icon--koralle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V9l8-5 8 5v12M9 21v-6h6v6"/></svg></span><h3 class="zd-h4">Der neue Standort fängt bei null an</h3><p>Übernahme oder Eröffnung: Was in den anderen Praxen schon gelöst ist, wird dort noch einmal erarbeitet.</p></div>
+        </div>
+        <div class="lp-reframe">
+          <p>Praxis Mitte erfüllt 82 % der Prüfpunkte, Praxis West 83 %. Trotzdem ist Mitte zuerst dran, denn dort ist <strong>ein kritischer Punkt noch ungeprüft</strong>. Eine Quote allein zeigt Ihnen das nicht.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 · Antwort-zuerst (SEO/KI-Suche) -->
+    <section class="zd-sektion zd-sektion--weiss">
+      <div class="zd-container">
+        <div class="zd-sektion-kopf">
+          <span class="zd-eyebrow">Die 12 Prüfpunkte</span>
+          <h2>Was gehört in eine Audit-Checkliste für mehrere Praxisstandorte?</h2>
+          <p>Eine Audit-Checkliste für mehrere Zahnarztpraxen prüft an jedem Standort dieselben Punkte zum selben Stichtag und verlangt für jeden erfüllten Punkt einen Beleg. Der Standort-Check von zenday umfasst 12 Prüfpunkte: 8 kritische für den laufenden Betrieb und 4 organisatorische.</p>
+        </div>
+        <div class="zd-grid zd-grid--2">
+          <div class="zd-karte"><h3 class="zd-h4">Aufgaben, Fassungen, Audits</h3><ul class="zd-checkliste"><li>Kritische Aufgaben und Fristen</li><li>Wirksame SOP-Versionen</li><li>Auditbefunde und Nachprüfung</li></ul></div>
+          <div class="zd-karte"><h3 class="zd-h4">Team und Schichten</h3><ul class="zd-checkliste"><li>Qualifikation vor Einsatz</li><li>Vertretung in kritischen Schichten</li><li>Quittierte Schichtübergaben</li></ul></div>
+          <div class="zd-karte"><h3 class="zd-h4">Geräte, Instrumente, Software</h3><ul class="zd-checkliste"><li>Freigabe kritischer Geräte</li><li>Instrumentenversorgung</li><li>Ausfall der Praxissoftware</li></ul></div>
+          <div class="zd-karte"><h3 class="zd-h4">Änderungen, Kennzahlen, Neustart</h3><ul class="zd-checkliste"><li>Rollout zentraler Änderungen</li><li>Kennzahlen und Standortreview</li><li>Abnahme vor Betriebsstart</li></ul></div>
+        </div>
+        <div class="zd-mitte zd-mt-8"><a class="zd-btn zd-btn--primaer zd-btn--gross" href="#formular">Standort-Check kostenlos erhalten</a></div>
+      </div>
+    </section>
+
+    <!-- 5 · Was Sie erhalten -->
+    <section class="zd-sektion">
+      <div class="zd-container">
+        <div class="zd-split">
+          <div class="zd-stack">
+            <span class="zd-eyebrow">Was Sie erhalten</span>
+            <h2>Leitfaden und Excel-Vorlage für die Zentrale</h2>
+            <ul class="zd-checkliste">
+              <li><strong>Leitfaden, 15 Seiten:</strong> jeder Prüfpunkt mit typischem Beleg, nächstem Schritt und Vorschlag für die Zuständigkeit.</li>
+              <li><strong>Excel-Vorlage:</strong> vergleicht bis zu 3 Standorte und sortiert offene Punkte nach Priorität und Termin.</li>
+              <li><strong>Plan für die ersten 30 Tage:</strong> vom Stichtag bis zur Nachprüfung, Woche für Woche.</li>
+              <li><strong>Tagesordnung für die Verbundrunde:</strong> 45 Minuten, in denen jede kritische Lücke Rolle und Termin bekommt.</li>
+              <li><strong>Staffelung für neue Standorte:</strong> was vor dem ersten Behandlungstag stehen sollte und was danach folgt.</li>
+              <li><strong>2 Arbeitsblätter</strong> zum Ausdrucken, falls Sie vor Ort lieber auf Papier prüfen.</li>
+            </ul>
+          </div>
+          <img class="lp-cover" src="/ebooks/standort-check/assets/cover.jpg" alt="Titelseite des zenday-Leitfadens „Standort-Check für Dentalketten“" width="760" height="1075" loading="lazy">
+        </div>
+
+        <div class="zd-sektion-kopf zd-mt-8"><h3>So läuft der Check ab</h3></div>
+        <ol class="zd-schritte lp-schritte" role="list">
+          <li class="zd-schritt"><div><h4>Stichtag setzen</h4><p class="zd-klein">Sie wählen bis zu 3 Praxen und geben ein gemeinsames Datum vor.</p></div></li>
+          <li class="zd-schritt"><div><h4>Vor Ort prüfen</h4><p class="zd-klein">Die Standorte gehen die 12 Punkte durch und tragen die Fundstelle des Belegs ein.</p></div></li>
+          <li class="zd-schritt"><div><h4>Gemeinsam entscheiden</h4><p class="zd-klein">Kritische Lücken stehen oben. Sie vergeben Rolle und Termin.</p></div></li>
+        </ol>
+
+        <div class="zd-grid zd-grid--3 lp-vorschauen zd-mt-8">
+          <figure class="lp-vorschau"><img src="/ebooks/standort-check/assets/vorschau-pruefpunkte.jpg" alt="Leseprobe: Prüfpunkte K04 bis K06 zu Team und Schichten" width="640" height="905" loading="lazy"><figcaption>Prüfpunkte mit Beleg</figcaption></figure>
+          <figure class="lp-vorschau"><img src="/ebooks/standort-check/assets/vorschau-massnahmen.jpg" alt="Leseprobe: Reihenfolge der Maßnahmen von „Sofort klären“ bis „Prüfung offen“" width="640" height="905" loading="lazy"><figcaption>Vom Befund zur Maßnahme</figcaption></figure>
+          <figure class="lp-vorschau"><img src="/ebooks/standort-check/assets/vorschau-arbeitsblatt.jpg" alt="Leseprobe: Arbeitsblatt mit 12 Prüfpunkten für 3 Standorte" width="640" height="905" loading="lazy"><figcaption>Arbeitsblatt für 3 Standorte</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6 · Warum jetzt -->
+    <section class="zd-sektion zd-sektion--zart">
+      <div class="zd-container zd-container--schmal zd-stack">
+        <span class="zd-eyebrow">Wann er sich lohnt</span>
+        <h2>Vor der nächsten Eröffnung wissen, was schon trägt</h2>
+        <ul class="zd-checkliste">
+          <li><strong>Vor einer Übernahme oder Eröffnung:</strong> Sie sehen, welcher Standort als Vorlage für den nächsten taugt.</li>
+          <li><strong>Nach einem Wechsel in der Standortleitung:</strong> Sie halten fest, was belegt ist und was mit der Person gegangen ist.</li>
+          <li><strong>Vor dem nächsten internen Audit:</strong> Offene Befunde haben eine Zuständigkeit, bevor jemand danach fragt.</li>
+        </ul>
+        <p>Wenn Sie 2 Wochen nicht erreichbar wären: Welche Standorte wüssten dann, was offen ist?</p>
+      </div>
+    </section>
+
+    <!-- 7 · Absender -->
+    <section class="zd-sektion">
+      <div class="zd-container zd-container--schmal">
+        <div class="zd-karte zd-karte--gross zd-stack">
+          <div class="lp-absender">
+            <img src="/assets/tilmann-foerster.jpg" width="480" height="480" loading="lazy" alt="Tilmann Förster, Gründer von zenday">
+            <div><strong>Tilmann Förster</strong><br><span class="zd-leise zd-klein">Gründer von zenday</span></div>
+          </div>
+          <p>zenday ist digitales Qualitätsmanagement, speziell für Zahnarztpraxen entwickelt. Der Standort-Check stammt aus unserer Arbeit an Betriebsstandards und Standortabnahmen für Gruppen. Sie können ihn auch ohne zenday einsetzen.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8 · FAQ -->
+    <section class="zd-sektion zd-sektion--weiss">
+      <div class="zd-container zd-container--schmal">
+        <div class="zd-sektion-kopf"><span class="zd-eyebrow">Häufige Fragen</span><h2>Gut zu wissen</h2></div>
+        <div class="zd-faq">
+          <details><summary>Was kostet der Standort-Check?</summary><p>Nichts. Nach dem Absenden des Formulars öffnet sich direkt die Download-Seite.</p></details>
+          <details><summary>Wie lange dauert der Check?</summary><p>Der Leitfaden verteilt ihn auf 30 Tage: eine Woche vorbereiten, eine prüfen, eine entscheiden, eine nachprüfen. Die gemeinsame Runde mit den Standorten ist auf 45 Minuten angelegt.</p></details>
+          <details><summary>Wir haben mehr als 3 Standorte. Passt das?</summary><p>Ja. Die Excel-Vorlage vergleicht bis zu 3 Standorte je Datei. Der Leitfaden empfiehlt, mit 3 Praxen zu beginnen und weitere danach aufzunehmen.</p></details>
+          <details><summary>Ersetzt der Check ein internes Audit?</summary><p>Nein. Er ist eine Selbsteinschätzung mit Belegen. Er zeigt, wo Sie genauer hinschauen sollten, und eignet sich als Vorbereitung auf das interne Audit.</p></details>
+          <details><summary>Wie unterscheidet er sich vom Standort-Vergleich im Learning Lab?</summary><p>Der <a href="/learning-lab/mini-apps/standort-vergleich/">Standort-Vergleich</a> zeigt online, ob Ihre Standorte dieselben Standards haben. Der Standort-Check prüft anhand von Belegen, ob kritische Abläufe zum Stichtag funktionieren.</p></details>
+          <details><summary>Was passiert mit meinen Daten?</summary><p>Wir nutzen Ihre Angaben, um Ihnen den Standort-Check bereitzustellen und uns kurz telefonisch bei Ihnen zu melden. Weitere Praxis-Tipps per E-Mail erhalten Sie nur, wenn Sie das ausdrücklich ankreuzen. Details finden Sie in der <a href="https://www.zen-day.ai/datenschutz">Datenschutzerklärung</a>.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9 · Abschluss-CTA -->
+    <section class="zd-sektion zd-sektion--dunkel">
+      <div class="zd-container zd-container--schmal zd-mitte zd-stack">
+        <h2>Beginnen Sie mit 3 Standorten und einem Stichtag</h2>
+        <p class="zd-lead">Leitfaden und Excel-Vorlage bekommen Sie sofort als Download.</p>
+        <div class="zd-reihe zd-reihe--mitte zd-reihe--stapeln"><a class="zd-btn zd-btn--primaer zd-btn--gross" href="#formular">Standort-Check kostenlos erhalten</a></div>
+      </div>
+    </section>
+  </main>
+
+
+  <footer class="zd-footer">
+    <div class="zd-container">
+      <div class="zd-grid zd-grid--3">
+        <div class="zd-stack zd-stack--eng">
+          <a class="zd-wortmarke" href="/"><b>zen</b><span>day</span></a>
+          <p>Qualitätsmanagement für Zahnarztpraxen.</p>
+        </div>
+        <div class="zd-stack zd-stack--eng">
+          <strong>Kontakt</strong>
+          <a href="mailto:support@zen-day.de">support@zen-day.de</a>
+          <a href="https://calendly.com/digitalesqm/demo-praesentation">Demo-Termin buchen</a>
+        </div>
+        <div class="zd-stack zd-stack--eng">
+          <strong>Ventria GmbH</strong>
+          <span>Malkastenstraße 8, 40211 Düsseldorf</span>
+        </div>
+      </div>
+      <div class="zd-footer__unten">
+        <span>© 2026 Ventria GmbH</span>
+        <ul class="zd-footer__social" aria-label="zenday in sozialen Netzwerken">
+          <li><a href="https://www.instagram.com/zenday.software/" target="_blank" rel="noopener" aria-label="zenday auf Instagram"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg></a></li>
+          <li><a href="https://www.youtube.com/channel/UCzG-8JCvCIP1Ikm0UA80Biw" target="_blank" rel="noopener" aria-label="zenday auf YouTube"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4a2.5 2.5 0 0 0-1.8 1.8A26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15V9l5.2 3z"/></svg></a></li>
+          <li><a href="https://www.linkedin.com/company/zenday-software/" target="_blank" rel="noopener" aria-label="zenday auf LinkedIn"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M20 3H4a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1V4a1 1 0 0 0-1-1zM8.3 18H5.7V9.8h2.6zM7 8.7a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zM18.3 18h-2.6v-4c0-1 0-2.2-1.3-2.2s-1.6 1-1.6 2.1V18h-2.6V9.8h2.5v1.1a2.7 2.7 0 0 1 2.4-1.3c2.6 0 3.2 1.7 3.2 3.9z"/></svg></a></li>
+        </ul>
+        <ul class="zd-footer__links">
+          <li><a href="https://www.zen-day.ai/impressum">Impressum</a></li>
+          <li><a href="https://www.zen-day.ai/datenschutz">Datenschutz</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <div class="zd-cta-leiste">
+    <a class="zd-btn zd-btn--primaer" href="#formular">Standort-Check kostenlos erhalten</a>
+  </div>
+
+  <script src="/zenday.js?v=0.12.2" defer></script>
+  <script>
+  (function () {
+    // Zapier-Workflow „zenday-landingpage-leads“ (Catch Hook → Sheet „FB Leads“ → Slack #leads)
+    var FORM_ENDPOINT = 'https://hooks.zapier.com/hooks/catch/5504389/C5lwaBt49fBLCqbw/';
+    var DANKE = '/ebooks/standort-check/danke/';
+    var form = document.getElementById('lead-form');
+    var err = document.getElementById('form-error');
+    var params = new URLSearchParams(location.search);
+
+    ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'].forEach(function (k) {
+      var el = form.querySelector('[name="' + k + '"]');
+      if (el) el.value = params.get(k) || '';
+    });
+    if (params.get('utm_medium') === 'paid') form.querySelector('[name="quelle"]').value = 'meta-paid';
+
+    var markieren = function () {
+      form.querySelectorAll('[required]').forEach(function (f) {
+        f.setAttribute('aria-invalid', f.checkValidity() ? 'false' : 'true');
+      });
+    };
+    form.addEventListener('input', function (e) {
+      if (e.target.getAttribute('aria-invalid') === 'true' && e.target.checkValidity()) e.target.setAttribute('aria-invalid', 'false');
+    });
+
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      err.hidden = true;
+      markieren();
+      if (!form.reportValidity()) return;
+
+      var btn = form.querySelector('button[type=submit]');
+      var data = new URLSearchParams(new FormData(form));
+      if (data.get('website')) { location.href = DANKE; return; } // Honeypot
+      data.delete('website');
+      data.set('consent', form.querySelector('[name=consent]').checked ? 'ja' : 'nein');
+      data.set('zeitstempel', new Date().toISOString());
+      data.set('seite', location.href.split('?')[0]);
+
+      btn.disabled = true;
+      btn.textContent = 'Wird gesendet …';
+      // urlencoded = einfache Anfrage ohne CORS-Preflight, Zapier liest die Felder einzeln
+      fetch(FORM_ENDPOINT, { method: 'POST', body: data })
+        .then(function (r) {
+          if (!r.ok) throw new Error('Status ' + r.status);
+          if (window.zdLeadMerken) window.zdLeadMerken('standort-check');
+          location.href = DANKE;
+        })
+        .catch(function () {
+          err.hidden = false;
+          btn.disabled = false;
+          btn.textContent = 'Standort-Check kostenlos erhalten';
+        });
+    });
+  })();
+  // Erklärvideo im Hero: startet stumm, sobald es sichtbar ist; meldet Start, 50 % und 100 % an den Meta Pixel (falls geladen)
+  (function () {
+    var v = document.getElementById('lp-erklaervideo');
+    if (!v) return;
+    var ruhig = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var gemeldet = {};
+    var melden = function (schritt) {
+      if (gemeldet[schritt] || typeof window.fbq !== 'function') return;
+      gemeldet[schritt] = true;
+      if (typeof window.fbq === 'function') window.fbq('trackCustom', 'Video' + schritt, { content_name: 'standort-check' });
+    };
+    if ('IntersectionObserver' in window && !ruhig) {
+      new IntersectionObserver(function (eintraege) {
+        eintraege.forEach(function (e) {
+          if (e.isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+          else v.pause();
+        });
+      }, { threshold: 0.5 }).observe(v);
+    }
+    v.addEventListener('play', function () { melden('Start'); });
+    v.addEventListener('timeupdate', function () {
+      melden('Start');
+      if (!v.duration) return;
+      var anteil = v.currentTime / v.duration;
+      if (anteil >= 0.5) melden('50');
+      if (anteil >= 0.97) melden('100');
+    });
+  })();
+  </script>
+  <script src="/zd-warteliste-cta.js?v=1.0" defer></script>
+</body>
+</html>

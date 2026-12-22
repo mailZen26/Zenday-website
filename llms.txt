@@ -53,6 +53,7 @@
 
 ## Kostenlose Leitfäden (E-Books)
 
+- [Standort-Check für Dentalketten](https://www.zen-day.ai/ebooks/standort-check/): Audit-Checkliste mit 12 Prüfpunkten je Praxisstandort, Excel-Vorlage und Maßnahmenplan für die Zentrale
 - [Begehung der Zahnarztpraxis](https://www.zen-day.ai/ebooks/begehung/): Prüfpunkte von Gesundheitsamt und Aufsichtsbehörde in 12 Checklisten
 - [Pflichtunterweisungen](https://www.zen-day.ai/ebooks/pflichtunterweisungen/): die 6 jährlichen Unterweisungen mit Nachweisbögen
 - [Compliance Update 2024–2026](https://www.zen-day.ai/ebooks/compliance/): Gesetzesänderungen für Zahnarztpraxen
